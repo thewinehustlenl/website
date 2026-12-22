@@ -1648,25 +1648,6 @@
     "description": ""
   },
   {
-    "handle": "caino-longo-alan-de-val",
-    "name": "Caiño Longo",
-    "producer": "bodegas-alan-de-val",
-    "kind": "red",
-    "region": "DO Valdeorras",
-    "size": "750ml",
-    "image": null,
-    "options": [
-      {
-        "id": "caino-longo-alan-de-val",
-        "label": null,
-        "price": 3995,
-        "stock": null
-      }
-    ],
-    "facts": [],
-    "description": ""
-  },
-  {
     "handle": "las-carcavas-atalaque",
     "name": "Las Cárcavas",
     "producer": "atalaque",

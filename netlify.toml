@@ -27,3 +27,9 @@
   from = "/pages/the-blog"
   to = "/blogs/noticias/"
   status = 301
+
+# Same wine as As Queimadas, listed twice in the old shop.
+[[redirects]]
+  from = "/products/caino-longo-alan-de-val"
+  to = "/products/pedrazais-caino-alan-de-val/"
+  status = 301

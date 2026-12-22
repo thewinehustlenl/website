@@ -16,7 +16,7 @@ En Stripe, activa iDEAL | Wero y tarjeta en los métodos de pago, y activa el av
 Todo está en `data/products.json`. Los precios van en céntimos (`1350` son 13,50 €).
 
 - `stock: 12` permite vender hasta 12 por pedido. `stock: 0` muestra "Sold out". `stock: null` no pone límite de stock.
-- `price: 0` muestra "Coming soon" y no se puede comprar.
+- `price: 0` no se puede comprar: muestra "Coming soon", o "Sold out" sin precio si además `stock` es `0`.
 - **El stock no baja solo con cada venta.** Hay que actualizarlo en el archivo.
 
 El envío y la oferta del Verdejo están en `lib/pricing.mjs`. Las bodegas, el blog y los textos legales están en los demás archivos de `data/`. Las fotos van en `static/img/`.

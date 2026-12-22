@@ -18,6 +18,7 @@ const by = Object.fromEntries(producers.map(p => [p.handle, p]));
 const winesOf = h => products.filter(p => p.producer === h);
 const canBuy = p => p.options.some(o => limitOf(o) > 0);
 const priced = p => p.options[0].price > 0;
+const soldOut = p => p.options.every(o => o.stock === 0);
 // Leave out photos that are not in static/img yet.
 const body = h => h.replace(/<p><img src="\/img\/([^"]+)"[^>]*><\/p>/g, (m, f) => has(f) ? m : '');
 
@@ -44,7 +45,7 @@ const shot = (p, eager) => has(p.image)
   ? `<img src="/img/${p.image}" alt="${esc(`${p.name}, ${by[p.producer].name}`)}"${eager ? '' : ' loading="lazy"'}>` : bottle(p.kind, by[p.producer].name);
 
 const card = p => {
-  const o = p.options[0], buy = canBuy(p), soon = !priced(p), maker = by[p.producer].name;
+  const o = p.options[0], buy = canBuy(p), soon = !priced(p) && !soldOut(p), maker = by[p.producer].name;
   const search = `${p.name} ${maker} ${p.region} ${p.facts.map(f => f[1]).join(' ')}`;
   const action = !buy ? `<span class="out">${soon ? 'Coming soon' : 'Sold out'}</span>`
     : p.options.length > 1 ? `<a class="btn small" href="/products/${p.handle}/">Choose</a>`
@@ -52,7 +53,7 @@ const card = p => {
   return `<li class="card" data-kind="${p.kind || ''}" data-region="${esc(p.region)}" data-price="${o.price}" data-in="${buy ? 1 : 0}" data-text="${esc(search)}">
 <a class="shot k-${p.kind || 'none'}" href="/products/${p.handle}/" tabindex="-1" aria-hidden="true">${shot(p)}</a>
 <h3><a href="/products/${p.handle}/">${esc(p.name)}</a></h3><p class="by">${esc(maker)}${p.region ? `<br>${esc(p.region)}` : ''}</p>
-<div class="buy"><span class="price">${soon ? 'Price soon' : (p.options.length > 1 ? 'From ' : '') + euro(o.price)}</span>${action}</div></li>`;
+<div class="buy"><span class="price">${priced(p) ? (p.options.length > 1 ? 'From ' : '') + euro(o.price) : soon ? 'Price soon' : ''}</span>${action}</div></li>`;
 };
 
 const NAV = [['/collections/', 'Wines'], ['/producers/', 'Wineries'], ['/pages/about-us/', 'Our story'], ['/blogs/noticias/', 'Blog'], ['/pages/contact/', 'Contact']];
@@ -172,14 +173,14 @@ for (const p of products) {
     : `<input type="hidden" name="option" value="${p.options[0].id}">`;
   const action = buy
     ? `<label class="qty">Quantity<input id="quantity" type="number" name="quantity" value="1" min="1" max="${limitOf(p.options[0])}" inputmode="numeric"></label><button class="btn">Add to order</button>`
-    : `<p class="out">${priced(p) ? 'Sold out right now' : 'Coming soon'}. <a href="/pages/contact/">Ask us when it lands</a></p>`;
+    : `<p class="out">${soldOut(p) ? 'Sold out right now' : 'Coming soon'}. <a href="/pages/contact/">Ask us when it lands</a></p>`;
   page(`/products/${p.handle}/`, {
     title: `${p.name}, ${maker.name}`, description: desc, image: p.image,
     data: priced(p) ? { '@context': 'https://schema.org', '@type': 'Product', name: `${p.name}, ${maker.name}`, description: desc.slice(0, 500), brand: { '@type': 'Brand', name: maker.name },
       ...(has(p.image) && { image: `${SITE}/img/${p.image}` }),
       offers: p.options.map(o => ({ '@type': 'Offer', price: (o.price / 100).toFixed(2), priceCurrency: 'EUR', url: `${SITE}/products/${p.handle}/`, availability: `https://schema.org/${limitOf(o) ? 'InStock' : 'OutOfStock'}` })) } : null,
     main: `<section class="product"><div class="shot k-${p.kind || 'none'}">${shot(p, true)}</div><div class="info"><p class="crumb"><a href="/collections/${maker.handle}/">${esc(maker.name)}</a></p><h1>${esc(p.name)}</h1>
-<form class="order" data-order>${chooser}<p class="price">${priced(p) ? euro(p.options[0].price) : 'Price soon'}</p>${action}</form>
+<form class="order" data-order>${chooser}${priced(p) ? `<p class="price">${euro(p.options[0].price)}</p>` : soldOut(p) ? '' : '<p class="price">Price soon</p>'}${action}</form>
 ${p.handle.startsWith('americo-verdejo') ? '<p class="offer">Take 6 and we knock €9 off your order.</p>' : ''}<dl>${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${p.description ? `<div class="prose">${p.description}</div>` : ''}</div></section>
 ${more.length ? `<section class="band"><h2>More from ${esc(maker.name)}</h2><ul class="grid">${more.map(card).join('')}</ul></section>` : ''}`,
   });
