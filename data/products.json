@@ -1,0 +1,1992 @@
+[
+  {
+    "handle": "maestro-vina-axarkia-bodegas-dimobe",
+    "name": "Maestro — Viña Axarkía",
+    "producer": "bodegas-dimobe",
+    "kind": "sweet",
+    "region": "DO Málaga",
+    "size": "500ml",
+    "image": "untitleddesign-12.webp",
+    "options": [
+      {
+        "id": "maestro-vina-axarkia-bodegas-dimobe",
+        "label": null,
+        "price": 1600,
+        "stock": 43
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Málaga"
+      ],
+      [
+        "Grape",
+        "Moscatel de Alejandría (Axarquía)"
+      ],
+      [
+        "Style",
+        "Sweet (natural), unoaked"
+      ],
+      [
+        "ABV",
+        "15%"
+      ],
+      [
+        "Residual sugar",
+        "110 g/l"
+      ],
+      [
+        "Serve at",
+        "8–10°C"
+      ],
+      [
+        "Bottle",
+        "500 ml"
+      ]
+    ],
+    "description": "<p><strong>Forget what you think you know about sweet Málaga wine.</strong> Maestro isn't that thick, syrupy thing someone once poured you for dessert. It's the opposite: pale, fresh, light on its feet. Young Moscatel de Alejandría from the slate slopes of the Axarquía, where the vines cling to near-vertical hillsides that have to be picked by hand.</p>\n<p>Sweet, yes — but with backbone. Ripe fruit on the nose, a tropical edge, a hint of flowers. This is the easiest way into Málaga's sweet wines, and proof that this corner of Spain has far more to say than it's given credit for.</p>\n<p><em>Serve cold, with hard cheese, fruit, or on its own when the sun's out.</em></p>\n\n<p><strong>What's \"Maestro\"?</strong> A traditional Málaga style where grape must is fortified with wine alcohol <em>before</em> fermentation, so the wine keeps its natural sweetness and freshness without long ageing.</p>"
+  },
+  {
+    "handle": "pajarete-bodegas-dimobe",
+    "name": "Pajarete",
+    "producer": "bodegas-dimobe",
+    "kind": "sweet",
+    "region": "DO Málaga",
+    "size": "750ml",
+    "image": "untitleddesign-10.webp",
+    "options": [
+      {
+        "id": "pajarete-bodegas-dimobe",
+        "label": null,
+        "price": 2300,
+        "stock": 16
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Málaga"
+      ],
+      [
+        "Grapes",
+        "Moscatel de Alejandría · Pedro Ximénez"
+      ],
+      [
+        "Style",
+        "Sweet, oxidative ageing"
+      ],
+      [
+        "Ageing",
+        "~6 years in century-old American oak (criaderas y soleras)"
+      ],
+      [
+        "ABV",
+        "15%"
+      ],
+      [
+        "Residual sugar",
+        "140 g/l"
+      ],
+      [
+        "Serve at",
+        "10–12°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Two grapes, two mountains, six years of patience.</strong> Pajarete blends Moscatel from the Axarquía with Pedro Ximénez from the Montes de Málaga — both grown on steep slate soils where farming is done by hand because machines simply can't get there.</p>\n<p>Then it waits. Around six years ageing oxidatively in century-old American oak casks, in the traditional <em>criaderas y soleras</em> system. The result is mahogany in the glass, powerful and complex on the nose — fine wood, spice, ripe fruit — and wide, long and toasted on the palate, with that signature note of roasted nuts.</p>\n<p><em>A wine for slowing down. Try it with aged cheese, dark chocolate, or a long conversation after dinner.</em></p>\n\n<p><strong>What's \"Pajarete\"?</strong> A historic Andalusian sweet style, halfway between a young sweet wine and a fully aged one — sweet but never cloying, carried by oxidative ageing.</p>"
+  },
+  {
+    "handle": "zumbral-bodegas-dimobe",
+    "name": "Zumbral",
+    "producer": "bodegas-dimobe",
+    "kind": "sweet",
+    "region": "DO Málaga",
+    "size": "750ml",
+    "image": "untitleddesign-13-ad90b8fa-7a19-4bdd-8cc1-ae8330577d6c.webp",
+    "options": [
+      {
+        "id": "zumbral-bodegas-dimobe",
+        "label": null,
+        "price": 2300,
+        "stock": 45
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Málaga"
+      ],
+      [
+        "Grape",
+        "Moscatel de Alejandría (sun-dried)"
+      ],
+      [
+        "Style",
+        "Sweet (naturally raisined)"
+      ],
+      [
+        "Ageing",
+        "2 years in underground vats + 3 years in century-old American oak"
+      ],
+      [
+        "ABV",
+        "15%"
+      ],
+      [
+        "Residual sugar",
+        "300 g/l"
+      ],
+      [
+        "Serve at",
+        "12–14°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Málaga's most awarded sweet wine — and you can taste why.</strong> Zumbral is pure Moscatel de Alejandría from the Axarquía, hand-picked and then sun-dried on <em>paseros</em> for around 15 days until the grapes concentrate into something deep and intense.</p>\n<p>It ages slowly: two years underground in stone vats, then three more in century-old American oak. Dark amber in the glass, with a powerful nose of dried fruit, raisins, toast and honey. Sweet on the palate — seriously sweet — but never heavy, thanks to an acidity that keeps the whole thing balanced and the finish long.</p>\n<p><em>The classic Málaga dessert wine, done properly. Pour it with blue cheese, dark chocolate desserts, or simply as the last glass of the night.</em></p>\n\n<p><strong>Why sun-dried?</strong> Laying the grapes out in the sun (<em>asoleo</em>) concentrates their sugars before pressing — the traditional way Málaga has made its great sweet wines for centuries.</p>"
+  },
+  {
+    "handle": "seco-trasanejo-px-bodegas-dimobe",
+    "name": "Seco Trasañejo PX",
+    "producer": "bodegas-dimobe",
+    "kind": "sweet",
+    "region": "DO Málaga",
+    "size": "750ml",
+    "image": "untitleddesign-14.webp",
+    "options": [
+      {
+        "id": "seco-trasanejo-px-bodegas-dimobe",
+        "label": null,
+        "price": 2750,
+        "stock": 12
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Málaga"
+      ],
+      [
+        "Grape",
+        "Pedro Ximénez (Montes de Málaga)"
+      ],
+      [
+        "Style",
+        "Dry, oxidative ageing"
+      ],
+      [
+        "Ageing",
+        "~20 years in century-old American oak"
+      ],
+      [
+        "ABV",
+        "18%"
+      ],
+      [
+        "Serve at",
+        "10–12°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>The surprise of the lineup: a Pedro Ximénez that's bone dry.</strong> When people hear \"PX\" they expect syrup. This is the opposite — around 20 years of oxidative ageing turn it into something powerful, saline and dry, with a freshness that catches you off guard.</p>\n<p>Old gold in the glass with bright amber edges. Intense on the nose: roasted coffee, fine wood, toasted almonds. The palate is strong but fresh, beautifully balanced acidity, with saline notes and a long, long finish. As good before a meal as it is to linger over afterwards.</p>\n<p><em>One for the curious. Serve with cured ham, hard cheese, almonds, or anything umami-rich.</em></p>\n\n<p><strong>What's \"Trasañejo\"?</strong> A DO Málaga term for wines aged more than 5 years — and here it's around 20. \"Seco\" means dry, the rare counterpoint to Málaga's famous sweet wines.</p>"
+  },
+  {
+    "handle": "rujaq-andalusi-trasanejo-bodegas-dimobe",
+    "name": "Rujaq Andalusí Trasañejo",
+    "producer": "bodegas-dimobe",
+    "kind": "sweet",
+    "region": "DO Málaga",
+    "size": "500ml",
+    "image": "untitleddesign-11.webp",
+    "options": [
+      {
+        "id": "rujaq-andalusi-trasanejo-bodegas-dimobe",
+        "label": null,
+        "price": 3000,
+        "stock": 16
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Málaga"
+      ],
+      [
+        "Grape",
+        "Moscatel de Alejandría (sun-dried, Axarquía)"
+      ],
+      [
+        "Style",
+        "Sweet, oxidative ageing"
+      ],
+      [
+        "Ageing",
+        "20 years in American oak casks"
+      ],
+      [
+        "ABV",
+        "15%"
+      ],
+      [
+        "Residual sugar",
+        "300 g/l"
+      ],
+      [
+        "Serve at",
+        "12–14°C"
+      ],
+      [
+        "Bottle",
+        "500 ml"
+      ]
+    ],
+    "description": "<p><strong>The top of the range, and a wine with history in its name.</strong> \"Rujaq Andalusí\" nods to Al-Andalus — this is Málaga's heritage in a glass. Pure Moscatel de Alejandría from the slate hillsides of the Axarquía, hand-harvested and sun-dried on <em>paseros</em> until the grapes are packed with sugar, then pressed in the traditional <em>capacha</em> press for a slow, slow fermentation.</p>\n<p>Then 20 years in American oak casks. Deep amber with iodine-tinged edges, a nose of candied fruit and spice, and a palate that's rich, persistent and beautifully balanced. This is a sipping wine — the kind you pour a small glass of and let unfold.</p>\n<p><em>Serve with dark chocolate, dried fruit and nuts, or on its own as the centrepiece of the evening.</em></p>\n\n<p><strong>Why the name?</strong> \"Rujaq Andalusí\" reaches back to the Moorish roots of Andalusian winemaking — a reminder that Málaga has been making sweet wine for well over a thousand years.</p>"
+  },
+  {
+    "handle": "mencia-alan-de-val",
+    "name": "Mencía",
+    "producer": "bodegas-alan-de-val",
+    "kind": "red",
+    "region": "DO Valdeorras",
+    "size": "750ml",
+    "image": "alan-de-val-mencia.webp",
+    "options": [
+      {
+        "id": "mencia-alan-de-val",
+        "label": null,
+        "price": 1350,
+        "stock": 160
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Valdeorras (Galicia)"
+      ],
+      [
+        "Grape",
+        "100% Mencía"
+      ],
+      [
+        "Style",
+        "Young red, unoaked · stainless steel"
+      ],
+      [
+        "ABV",
+        "13.5%"
+      ],
+      [
+        "Serve at",
+        "14–16°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Galicia in a glass and proof that the Atlantic reaches even the inland valleys.</strong></p>\n<p>This is Alan de Val's youngest red, but don't let \"young\" fool you: it's serious wine from a family that's been working these slopes since before phylloxera.</p>\n<p>100% Mencía, hand-harvested from the family's own vineyards on the hillsides of A Rúa, in the Valdeorras valley carved by the river Sil. Medium-bodied, bright cherry-red with violet edges. The nose is all red and black fruit ripe,  with subtle spice, liquorice, dried flowers and a whisper of fine leather. Fresh and elegant at the same time.</p>\n<p>Named best red in Galicia (Acio de Ouro) at the 2024 Galician wine competition, not bad for the \"entry\" wine.</p>\n<p><em>Serve slightly cool, around 14–16°C. Brilliant with grilled meat, stews, cured cheese, or a plate of Galician charcuterie.</em></p>"
+  },
+  {
+    "handle": "godello-alan-de-val",
+    "name": "Godello",
+    "producer": "bodegas-alan-de-val",
+    "kind": "white",
+    "region": "DO Valdeorras",
+    "size": "750ml",
+    "image": "alan-de-val-godello.webp",
+    "options": [
+      {
+        "id": "godello-alan-de-val",
+        "label": null,
+        "price": 1350,
+        "stock": 0
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Valdeorras (Galicia)"
+      ],
+      [
+        "Grape",
+        "100% Godello"
+      ],
+      [
+        "Style",
+        "Young white, unoaked · stainless steel"
+      ],
+      [
+        "ABV",
+        "13.5%"
+      ],
+      [
+        "Serve at",
+        "8–10°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>The white that put Valdeorras on the map — and one of Galicia's great secrets.</strong> Godello is Galicia's answer to a serious white: mineral, structured, nothing like the easy stereotype of Spanish whites.</p>\n<p>100% Godello from the family's own vines in A Rúa, fermented at controlled temperature in stainless steel. Bright lemon-yellow with green flashes. The nose is intense and elegant — ripe white fruit, fresh citrus, aromatic herbs and white flowers. Mineral and long on the palate, with the tension that only Godello grown on these slate-and-granite soils can give.</p>\n<p>A multiple gold-medal winner and 91 points in Guía Peñín. Drink it and you'll understand why Godello is having a moment.</p>\n<p><em>Serve at 8–10°C — cool, but not ice-cold, or you'll lose the aromatics. Perfect with seafood, grilled fish, rice dishes, sushi or fresh cheese.</em></p>"
+  },
+  {
+    "handle": "rosado-alan-de-val",
+    "name": "Rosado",
+    "producer": "bodegas-alan-de-val",
+    "kind": "rose",
+    "region": "DO Valdeorras",
+    "size": "750ml",
+    "image": "untitleddesign-2-ae5a2ca6-6b1d-4fe2-931d-1d3c7416bc0d.webp",
+    "options": [
+      {
+        "id": "rosado-alan-de-val",
+        "label": null,
+        "price": 1350,
+        "stock": 150
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Valdeorras (Galicia)"
+      ],
+      [
+        "Grape",
+        "[To confirm]"
+      ],
+      [
+        "Style",
+        "Dry rosé, stainless steel"
+      ],
+      [
+        "ABV",
+        "13.5%"
+      ],
+      [
+        "Serve at",
+        "8–10°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>The one for the terrace when the sun's out.</strong> A Galician rosé from Valdeorras — fresh, bright and easy to love, but with the same honest, estate-grown character as the rest of Alan de Val's range.</p>\n<p>Made from the family's own vineyards in A Rúa, in the valley carved by the river Sil. Pale, luminous pink in the glass. Expect fresh red fruit — strawberry, redcurrant — with a clean, mouth-watering finish. Not sweet, not heavy: a proper dry rosé built for drinking, not just looking at.</p>\n<p><em>Serve well chilled, 8–10°C. Made for aperitivo, salads, rice, grilled veg, or simply a sunny afternoon.</em></p>"
+  },
+  {
+    "handle": "pedrazais-godello-alan-de-val",
+    "name": "Pedrazáis Godello",
+    "producer": "bodegas-alan-de-val",
+    "kind": "white",
+    "region": "DO Valdeorras",
+    "size": "750ml",
+    "image": "untitleddesign-1-0061c898-3ff5-4635-8ded-f620445ef5cb.webp",
+    "options": [
+      {
+        "id": "pedrazais-godello-alan-de-val",
+        "label": null,
+        "price": 2100,
+        "stock": 36
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Valdeorras (Galicia)"
+      ],
+      [
+        "Grape",
+        "100% Godello (Finca Pedrazáis)"
+      ],
+      [
+        "Style",
+        "White, 3 months on fine lees"
+      ],
+      [
+        "ABV",
+        "13.5%"
+      ],
+      [
+        "Serve at",
+        "9–11°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ],
+      [
+        "Production",
+        "~6,500 bottles/year, numbered"
+      ]
+    ],
+    "description": "<p><strong>One of the most sought-after whites in all of Valdeorras — and barely 6,500 bottles a year.</strong> This is Godello with the volume turned up: single-vineyard, from the Pedrazáis plot where the family built its winery, on soils that give the wine a deep minerality and layers of subtle aroma.</p>\n<p>100% Godello, hand-harvested from the Finca Pedrazáis. Fermented slowly at just 12°C for around 30 days, then aged three months on its fine lees — which is where it gets its extra body, texture and length. Limited, numbered production.</p>\n<p>Everything the young Godello promises, taken a step further: still mineral and fresh, but rounder, deeper and built to age a little.</p>\n<p><em>Don't serve below 9°C. A serious partner for grilled shellfish, baked fish, lobster rice, or a complex salad with fruit.</em></p>"
+  },
+  {
+    "handle": "pedrazais-mencia-alan-de-val",
+    "name": "Pedrazáis Mencía",
+    "producer": "bodegas-alan-de-val",
+    "kind": "red",
+    "region": "DO Valdeorras",
+    "size": "750ml",
+    "image": "untitleddesign-3-90f900f2-18b2-4053-a848-4db802c42320.webp",
+    "options": [
+      {
+        "id": "pedrazais-mencia-alan-de-val",
+        "label": null,
+        "price": 2100,
+        "stock": 44
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Valdeorras (Galicia)"
+      ],
+      [
+        "Grape",
+        "100% Mencía (Finca Pedrazáis)"
+      ],
+      [
+        "Style",
+        "Red, oak-aged"
+      ],
+      [
+        "ABV",
+        "14%"
+      ],
+      [
+        "Serve at",
+        "15–17°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>The Pedrazáis plot's red — Mencía with structure and a touch of oak.</strong> Same special single vineyard as its white sibling, but here the Mencía is given time in barrel to build depth without losing what makes Galician reds so distinctive: freshness and lift.</p>\n<p>100% Mencía from the Finca Pedrazáis, hand-harvested and aged in oak. Deeper and more structured than the young Mencía — darker fruit, fine spice, a mineral backbone from those Pedrazáis soils, and silky tannins. Still unmistakably Atlantic: elegant, never heavy.</p>\n<p><em>Serve at 15–17°C. Made for roast meat, game, mushroom dishes, and aged cheeses.</em></p>\n\n<p>Oak ageing confirmed; exact months to be fine-tuned against the current vintage's back label.</p>"
+  },
+  {
+    "handle": "castes-nobres-alan-de-val",
+    "name": "Castes Nobres",
+    "producer": "bodegas-alan-de-val",
+    "kind": "red",
+    "region": "DO Valdeorras",
+    "size": "750ml",
+    "image": "untitleddesign-3.webp",
+    "options": [
+      {
+        "id": "castes-nobres-alan-de-val",
+        "label": null,
+        "price": 2100,
+        "stock": 15
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Valdeorras (Galicia)"
+      ],
+      [
+        "Grapes",
+        "Brancellao, Caíño, Sousón (native varieties)"
+      ],
+      [
+        "Style",
+        "Red, native-variety blend"
+      ],
+      [
+        "ABV",
+        "13.5%"
+      ],
+      [
+        "Serve at",
+        "15–16°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>The wine that rescued three grapes from near-extinction.</strong> \"Castes Nobres\" means \"noble varieties\" in Galician — and that's exactly what this is: a blend of three native Galician grapes that almost disappeared, brought back by a family that refused to let them go.</p>\n<p>Brancellao, Caíño and Sousón — hand-harvested from the family's own vines. Alan de Val were pioneers in recovering Brancellao in particular, a grape once widespread in Valdeorras that had all but vanished by the end of the 19th century. The result is a red unlike anything you'll taste from the usual Spanish regions: aromatic, fresh, with bright acidity, red fruit, wild herbs and a distinctly Atlantic soul.</p>\n<p><em>Serve at 15–16°C. A brilliant match for grilled fish, octopus, roast poultry and Galician cuisine in general.</em></p>\n\n<p><strong>Why it matters:</strong> recovering near-lost native grapes is exactly the kind of \"there's so much more to Spanish wine\" story we love to pour.</p>"
+  },
+  {
+    "handle": "escada-alan-de-val",
+    "name": "Escada",
+    "producer": "bodegas-alan-de-val",
+    "kind": "red",
+    "region": "DO Valdeorras",
+    "size": "750ml",
+    "image": "alan-de-val-escada.webp",
+    "options": [
+      {
+        "id": "escada-alan-de-val",
+        "label": null,
+        "price": 2100,
+        "stock": 15
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Valdeorras (Galicia)"
+      ],
+      [
+        "Grape",
+        "100% Garnacha Tintorera"
+      ],
+      [
+        "Style",
+        "Full-bodied red"
+      ],
+      [
+        "ABV",
+        "14%"
+      ],
+      [
+        "Serve at",
+        "16°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Galicia's adopted grape, done right.</strong> Garnacha Tintorera isn't originally from Valdeorras — but the family adopted it, adapted it to their valley, and now treat it as their own. Escada is the proof it belongs here.</p>\n<p>100% Garnacha Tintorera (Alicante Bouschet) from the family's own vines — one of the rare red grapes whose flesh is red too, giving deep colour and real intensity. Expect a dark, full-bodied red: ripe black fruit, a warm spiced edge, and more power than the lighter Atlantic reds, while keeping Valdeorras freshness underneath.</p>\n<p><em>Serve at 16°C. Built for grilled and roast red meat, stews, and hard mature cheeses.</em></p>"
+  },
+  {
+    "handle": "escada-lembranza-alan-de-val",
+    "name": "Escada Lembranza",
+    "producer": "bodegas-alan-de-val",
+    "kind": "red",
+    "region": "DO Valdeorras",
+    "size": "750ml",
+    "image": "escada-lembranzas.webp",
+    "options": [
+      {
+        "id": "escada-lembranza-alan-de-val",
+        "label": null,
+        "price": 2600,
+        "stock": 0
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Valdeorras (Galicia)"
+      ],
+      [
+        "Grape",
+        "100% Garnacha Tintorera (premium selection)"
+      ],
+      [
+        "Style",
+        "Full-bodied red, higher-tier selection"
+      ],
+      [
+        "ABV",
+        "14.5%"
+      ],
+      [
+        "Serve at",
+        "16–17°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Escada, taken up a level.</strong> \"Lembranza\" means \"memory\" in Galician — the wine the family makes to be remembered. Same grape as Escada, but a stricter selection and more ambition in the cellar.</p>\n<p>100% Garnacha Tintorera from the best fruit of the family's own vines. Deeper, more concentrated and more structured than its younger sibling: intense dark fruit, fine spice, a layer of complexity that rewards a bit of patience in the glass. Powerful but balanced, with the freshness that marks everything from Valdeorras.</p>\n<p><em>Serve at 16–17°C, ideally decanted. One for the table's main event — roast and grilled red meat, game, mature cheese.</em></p>\n\n<p>Selection tier confirmed; any oak-ageing detail to be fine-tuned against the current vintage's back label.</p>"
+  },
+  {
+    "handle": "a-costina-alan-de-val",
+    "name": "A Costiña 2020",
+    "producer": "bodegas-alan-de-val",
+    "kind": "red",
+    "region": "DO Valdeorras",
+    "size": "750ml",
+    "image": "untitleddesign-4.webp",
+    "options": [
+      {
+        "id": "a-costina-alan-de-val",
+        "label": null,
+        "price": 4500,
+        "stock": 15
+      }
+    ],
+    "facts": [],
+    "description": "<h4 dir=\"ltr\">Brancellao · DO Valdeorras</h4>\n<p dir=\"ltr\">This is one of the most sought-after reds in Galicia, and for good reason. A Costiña is made entirely from Brancellao, a grape that came within a breath of disappearing forever and that this family rescued from oblivion. It's delicate, floral and fresh, the opposite of what most people expect from a red: here, elegance leads, not power.</p>\n<p dir=\"ltr\">It's worth it for what it represents. Tiny production, numbered bottles, a grape that was almost lost, and a single hillside that gives it its name. It's a collector's wine without the collector's-wine pose.</p>\n<p dir=\"ltr\">Reach for it when you want something different and full of soul: a quiet dinner, a bottle for someone who has tried everything, or simply the pleasure of drinking a variety almost no one else bottles.</p>\n<h3 dir=\"ltr\">What makes it special</h3>\n<p dir=\"ltr\">Alan de Val is a family winery in A Rúa, Valdeorras, founded in 1993 by the three Sánchez Rodríguez brothers, building on generations of parents and grandparents devoted to vineyards, nurseries and winemaking. From the start they made a rule that still defines them: they work only their own vineyards.</p>\n<p dir=\"ltr\">Their real mission is rescue. Brancellao was once the most widely planted grape in Valdeorras, then it nearly vanished at the end of the 19th century, too fragile against disease and phylloxera. Alan de Val were the pioneers who brought it back. A Costiña is the wine that proves it was worth saving.</p>\n<p dir=\"ltr\">The name is the place. The wine comes entirely from a single vineyard called A Costiña, set on a south-facing mountain slope so this sometimes-delicate variety can ripen fully. Valdeorras sits in the valley of the river Sil, on hard-draining slate and granite that pushes roots deep, with a climate caught between Atlantic damp and continental swings. Everything is picked by hand.</p>\n<h3 dir=\"ltr\">Tasting profile</h3>\n<p dir=\"ltr\"><strong>Colour:</strong> Pale, luminous red, more translucent than most reds.</p>\n<p dir=\"ltr\"><strong>Nose:</strong> Aromatic and floral, red berries, violets, a light herbal freshness.</p>\n<p dir=\"ltr\"><strong>Palate:</strong> Fine and delicate, with bright acidity and a mineral, almost weightless feel. There's real energy here rather than weight.</p>\n<p dir=\"ltr\"><strong>Finish:</strong> Fresh and clean, with lingering red fruit and a saline lift.</p>\n<h3 dir=\"ltr\">Winemaking</h3>\n<p dir=\"ltr\">Made entirely from Brancellao grown in the A Costiña vineyard, hand-harvested. Aged 18 to 20 months in French oak barrels, with very limited production and numbered bottles. The oak is there to hold and shape a fragile variety, not to mask it. Current vintage: 2020. [Fermentation detail, native yeast and whole-cluster use to confirm with winery.]</p>\n<h3 dir=\"ltr\">Food pairing</h3>\n<p dir=\"ltr\">Its freshness and delicacy make it a fine partner for lighter dishes. Try it with roast chicken, pork loin, or roasted vegetables, where its bright fruit lifts the plate rather than overpowering it. It also works beautifully with soft and semi-cured cheeses. Serve it slightly cool and it's genuinely food-friendly across a whole meal.</p>\n<h3 dir=\"ltr\">Serving temperature</h3>\n<p dir=\"ltr\">Serve at 14 to 16°C, a touch cooler than a typical red. That gentle chill keeps the aromatics and freshness sharp. A short time in the glass lets the floral side open out.</p>\n<h3 dir=\"ltr\">Ageing potential</h3>\n<p dir=\"ltr\">Delicate doesn't mean short-lived. The acidity and mineral backbone give it room to develop over the next 5 to 8 years, where the primary red fruit and florals settle into something more savoury and complex. Lovely now for its energy, rewarding later for its depth. </p>\n<h3 dir=\"ltr\">Technical details</h3>\n<div dir=\"ltr\">\n<table>\n<thead>\n<tr>\n<th scope=\"col\"></th>\n<th scope=\"col\"></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Wine</td>\n<td>A Costiña</td>\n</tr>\n<tr>\n<td>Winery</td>\n<td>Alan de Val</td>\n</tr>\n<tr>\n<td>Grape</td>\n<td>100% Brancellao</td>\n</tr>\n<tr>\n<td>Appellation</td>\n<td>DO Valdeorras</td>\n</tr>\n<tr>\n<td>Region</td>\n<td>Galicia, Ourense</td>\n</tr>\n<tr>\n<td>Country</td>\n<td>Spain</td>\n</tr>\n<tr>\n<td>Vintage</td>\n<td>2020</td>\n</tr>\n<tr>\n<td>Farming</td>\n<td>Own vineyards, hand-harvested</td>\n</tr>\n<tr>\n<td>Ageing</td>\n<td>18–20 months French oak</td>\n</tr>\n<tr>\n<td>Production</td>\n<td>Limited, numbered bottles</td>\n</tr>\n<tr>\n<td>Bottle</td>\n<td>750 ml</td>\n</tr>\n</tbody>\n</table>\n</div>\n<h3 dir=\"ltr\">Who is this wine for</h3>\n<p dir=\"ltr\">For the curious drinker who has moved past big and bold and wants finesse, freshness and a story. For lovers of delicate, aromatic reds and cool-climate styles who like the idea of drinking a grape that almost disappeared. And for anyone who values rarity that's real: numbered bottles, one hillside, a variety brought back from the edge.</p>"
+  },
+  {
+    "handle": "pedrazais-caino-alan-de-val",
+    "name": "As Queimadas",
+    "producer": "bodegas-alan-de-val",
+    "kind": "red",
+    "region": "DO Valdeorras",
+    "size": "750ml",
+    "image": "alan-de-val-caino-longo.webp",
+    "options": [
+      {
+        "id": "pedrazais-caino-alan-de-val",
+        "label": null,
+        "price": 4500,
+        "stock": 20
+      }
+    ],
+    "facts": [],
+    "description": "<h2 dir=\"ltr\">As Queimadas 2021 · Alan de Val</h2>\n<h4 dir=\"ltr\">Caíño Longo · DO Valdeorras</h4>\n<p dir=\"ltr\">If A Costiña is delicacy, this is tension and nerve. As Queimadas is a rare single-vineyard red made entirely from Caíño Longo, one of the Galician grapes that were almost lost and that this family set out to bring back. It's structured, mineral and vibrant, a wine with genuine character for anyone after something you won't find on just any shelf.</p>\n<p dir=\"ltr\">It's worth it because there is so little of it: this bottling runs to only around 600 to 650 numbered bottles a vintage. Single-variety Caíño is a rarity even in Galicia, few growers take on a grape this demanding, and this one has already been named Best Aged Red at the Atlantic awards. It's a wine that will keep growing in the bottle.</p>\n<p dir=\"ltr\">Reach for it when you want to impress someone who knows their wine, add spark to a serious meal, or simply discover what a grape most people will never taste actually tastes like.</p>\n<h3 dir=\"ltr\">What makes it special</h3>\n<p dir=\"ltr\">Alan de Val is a family winery in A Rúa, Valdeorras, founded in 1993 by the three Sánchez Rodríguez brothers, from a family devoted for generations to vineyards, nurseries and winemaking. Their guiding rule still defines them: they work only their own vineyards, and they've built their name recovering Galician grapes that almost disappeared. They were among the first in Valdeorras to bottle these near-lost varieties on their own.</p>\n<p dir=\"ltr\">Caíño is one of those grapes. Naturally high in acidity and demanding to grow, it fell out of favour precisely because it asks for patience and the right site. But that acidity is its gift: it gives the wine freshness, structure and real capacity to age. Alan de Val have long been willing to make serious wines for keeping, wines that aren't the easy, typical choice in Valdeorras, and this is one of them.</p>\n<p dir=\"ltr\">The name is the place. The wine comes entirely from their As Queimadas vineyard in A Rúa. Valdeorras lies in the valley of the river Sil, on hard-draining slate and granite that force roots deep in search of water. The climate is a meeting point, Atlantic humidity from the west, continental swings from the interior, which lets the fruit ripen slowly while holding onto its bright acidity. All hand-harvested into small 14-kilo crates.</p>\n<h3 dir=\"ltr\">Tasting profile</h3>\n<p dir=\"ltr\"><strong>Colour:</strong> Cherry red with a ruby rim, medium depth.</p>\n<p dir=\"ltr\"><strong>Nose:</strong> Vivid and layered, red forest fruit like redcurrant and raspberry alongside darker blackberry and blueberry, with a mineral note and hints of leather and tobacco.</p>\n<p dir=\"ltr\"><strong>Palate:</strong> Soft on entry then intense and structured, with mouth-watering acidity and fine tannins that promise a long life. Mineral, silky and elegant rather than heavy, with real drive.</p>\n<p dir=\"ltr\"><strong>Finish:</strong> Long and fresh, with a mineral, gently savoury echo.</p>\n<h3 dir=\"ltr\">Winemaking</h3>\n<p dir=\"ltr\">Made entirely from Caíño Longo, hand-harvested in 14-kilo crates from the As Queimadas vineyard. Alcoholic and malolactic fermentation take place in temperature-controlled stainless steel, followed by around 15 months in 500-litre oak barrels. Production is limited and the bottles are numbered, roughly 600 to 650 per vintage. The larger-format barrel gives gentle support without covering the wine's natural structure and acidity. [Current vintage in stock to confirm: 2020 and 2021 are both in the market.]</p>\n<h3 dir=\"ltr\">Food pairing</h3>\n<p dir=\"ltr\">That fresh acidity makes it a natural at the table. It's excellent with grilled pork, roast chicken, or sausages, cutting through richness and resetting the palate with every sip. It also loves roasted vegetables and firm, mature cheeses. This is a wine that makes food taste better, so keep the cooking honest and let it do its job.</p>\n<h3 dir=\"ltr\">Serving temperature</h3>\n<p dir=\"ltr\">Serve at 15 to 16°C. A slight chill keeps its acidity and minerality crisp. Give it some air, in the glass or a quick decant, and the red fruit and mineral notes open up.</p>\n<h3 dir=\"ltr\">Ageing potential</h3>\n<p dir=\"ltr\">This is built to last. High acidity and fine, firm tannins are exactly what a wine needs to age well, and the winery makes it as a wine for keeping. Over the next 6 to 10 years expect the vivid red fruit to turn more savoury and earthy, the tannins to soften, and the leather and tobacco notes to grow. Rewarding now for its energy, better still with patience.</p>\n<h3 dir=\"ltr\">Technical details</h3>\n<div dir=\"ltr\">\n<table>\n<thead>\n<tr>\n<th scope=\"col\"></th>\n<th scope=\"col\"></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Wine</td>\n<td>As Queimadas</td>\n</tr>\n<tr>\n<td>Winery</td>\n<td>Alan de Val</td>\n</tr>\n<tr>\n<td>Grape</td>\n<td>100% Caíño Longo</td>\n</tr>\n<tr>\n<td>Appellation</td>\n<td>DO Valdeorras</td>\n</tr>\n<tr>\n<td>Region</td>\n<td>Galicia, Ourense</td>\n</tr>\n<tr>\n<td>Country</td>\n<td>Spain</td>\n</tr>\n<tr>\n<td>Farming</td>\n<td>Own vineyards, hand-harvested</td>\n</tr>\n<tr>\n<td>Fermentation</td>\n<td>Stainless steel, temperature-controlled</td>\n</tr>\n<tr>\n<td>Ageing</td>\n<td>~15 months in 500-litre oak barrels</td>\n</tr>\n<tr>\n<td>Production</td>\n<td>~600–650 numbered bottles</td>\n</tr>\n<tr>\n<td>Bottle</td>\n<td>750 ml</td>\n</tr>\n</tbody>\n</table>\n</div>\n<h3 dir=\"ltr\">Who is this wine for</h3>\n<p dir=\"ltr\">For the collector and the curious, the drinker who chases grapes almost no one else bottles. For lovers of high-acid, structured, ageworthy reds who want freshness over power. And for anyone who likes the idea of tasting a piece of Galician history that was very nearly lost for good.</p>"
+  },
+  {
+    "handle": "americo-joven-bodegas-diez-gomez",
+    "name": "Américo Joven",
+    "producer": "bodegas-diez-gomez",
+    "kind": "red",
+    "region": "DO Toro",
+    "size": "750ml",
+    "image": "untitleddesign-6.webp",
+    "options": [
+      {
+        "id": "americo-joven-bodegas-diez-gomez",
+        "label": null,
+        "price": 1200,
+        "stock": 50
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Toro (Castilla y León)"
+      ],
+      [
+        "Grape",
+        "100% Tinta de Toro"
+      ],
+      [
+        "Style",
+        "Young red, unoaked"
+      ],
+      [
+        "ABV",
+        "14.5%"
+      ],
+      [
+        "Serve at",
+        "15–16°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Toro, unfiltered — the wine that first crossed the Atlantic.</strong> Legend has it Toro was the only wine that survived the long voyage in Columbus's ships without spoiling. This is your way in: young Tinta de Toro, all fruit and energy, no oak to get in the way.</p>\n<p>100% Tinta de Toro (the local clone of Tempranillo) from family vineyards planted ungrafted, on their own roots, some over 100 years old, under the influence of the river Duero. Deep, dark and vivid in the glass, with ripe black fruit, a juicy body and the bold, sun-drenched character that made Toro famous — but in its most approachable, drink-now form.</p>\n<p><em>Serve at 15–16°C. Made for grilled meat, chorizo, stews and anything off the barbecue.</em></p>\n\n<p><strong>The Américo range</strong> honours Amerigo Vespucci, granted Castilian citizenship in Toro in 1505 — the man the American continent is named after. These wines are aged in Spanish oak (Quercus pyrenaica).</p>"
+  },
+  {
+    "handle": "americo-verdejo-sobre-lias-bodegas-diez-gomez",
+    "name": "Américo Verdejo sobre Lías",
+    "producer": "bodegas-diez-gomez",
+    "kind": "white",
+    "region": "DO Toro",
+    "size": "750ml",
+    "image": "untitleddesign-5.webp",
+    "options": [
+      {
+        "id": "americo-verdejo-sobre-lias-bodegas-diez-gomez",
+        "label": null,
+        "price": 1300,
+        "stock": 192
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Toro (Castilla y León)"
+      ],
+      [
+        "Grape",
+        "100% Verdejo"
+      ],
+      [
+        "Style",
+        "White, aged on fine lees"
+      ],
+      [
+        "ABV",
+        "13%"
+      ],
+      [
+        "Serve at",
+        "8–10°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Toro isn't just about big reds — meet its white side.</strong> Verdejo grown in Toro, given time on its lees to build texture and depth. A fresher, more surprising face of a region everyone thinks they already know.</p>\n<p>100% Verdejo from the family's own Toro vineyards, aged <em>sobre lías</em> (on the fine lees). Pale and bright, with stone fruit, citrus and a subtle herbal, aniseed lift typical of good Verdejo — but rounder and creamier thanks to the lees ageing. Fresh acidity keeps it clean and moreish.</p>\n<p><em>Serve at 8–10°C. Great with seafood, grilled vegetables, rice, poultry and soft cheeses.</em></p>\n\n<p><strong>The Américo range</strong> honours Amerigo Vespucci, granted Castilian citizenship in Toro in 1505 — the man the American continent is named after.</p>"
+  },
+  {
+    "handle": "americo-roble-espanol-bodegas-diez-gomez",
+    "name": "Américo Roble Español",
+    "producer": "bodegas-diez-gomez",
+    "kind": "red",
+    "region": "DO Toro",
+    "size": "750ml",
+    "image": "untitleddesign-7.webp",
+    "options": [
+      {
+        "id": "americo-roble-espanol-bodegas-diez-gomez",
+        "label": null,
+        "price": 1700,
+        "stock": 62
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Toro (Castilla y León)"
+      ],
+      [
+        "Grape",
+        "100% Tinta de Toro"
+      ],
+      [
+        "Style",
+        "Oak-aged red (Spanish oak, Quercus pyrenaica)"
+      ],
+      [
+        "ABV",
+        "14.5%"
+      ],
+      [
+        "Serve at",
+        "16–17°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Toro with a Spanish accent — literally.</strong> Where most oak-aged wines lean on French or American barrels, the Américo range is aged in <em>Spanish</em> oak (Quercus pyrenaica, the local rebollo). It's rare, it's regional, and it gives the wine a character you won't find elsewhere.</p>\n<p>100% Tinta de Toro from ungrafted, own-rooted family vines — many over a century old. Time in Spanish oak wraps the region's powerful dark fruit in gentle spice and toast, softening Toro's muscle without taming its soul. Full-bodied, structured, warm, but balanced.</p>\n<p><em>Serve at 16–17°C. Built for roast lamb, grilled red meat, game and mature cheeses.</em></p>\n\n<p><strong>The Américo range</strong> honours Amerigo Vespucci, granted Castilian citizenship in Toro in 1505 — the man the American continent is named after. Toro wine was also the first to cross the Atlantic with Columbus.</p>"
+  },
+  {
+    "handle": "jota-de-to-verdejo-barrica-bodegas-diez-gomez",
+    "name": "Jota de To Verdejo Barrica",
+    "producer": "bodegas-diez-gomez",
+    "kind": "white",
+    "region": "DO Toro",
+    "size": "750ml",
+    "image": "untitleddesign-8.webp",
+    "options": [
+      {
+        "id": "jota-de-to-verdejo-barrica-bodegas-diez-gomez",
+        "label": null,
+        "price": 1850,
+        "stock": 0
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Toro (Castilla y León)"
+      ],
+      [
+        "Grape",
+        "100% Verdejo"
+      ],
+      [
+        "Style",
+        "Barrel-aged white (French oak)"
+      ],
+      [
+        "ABV",
+        "13%"
+      ],
+      [
+        "Serve at",
+        "10–12°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>A barrel-aged white with rhythm.</strong> The Jota range is named after the Jota — the traditional dance of Zamora — and made in French oak (where the Américo range uses Spanish oak). This is Verdejo with ambition: fermented and/or aged in barrel for a richer, more serious white.</p>\n<p>100% Verdejo from the family's Toro vines. French oak adds body, a creamy texture and notes of toast and vanilla, layered over Verdejo's stone fruit and herbal freshness. A white for the dinner table, not just the aperitif — one that drinkers who \"only like reds\" tend to fall for.</p>\n<p><em>Serve at 10–12°C. Pairs with roast fish, poultry, creamy rice, and richer dishes.</em></p>\n\n<p><strong>The Jota range</strong> is named after Zamora's traditional dance and aged in French oak — the winery's more festive, folklore-inspired line. Each label even carries a wine-mixology recipe.</p>"
+  },
+  {
+    "handle": "jota-de-to-viuda-rica-bodegas-diez-gomez",
+    "name": "Jota de To Viuda Rica",
+    "producer": "bodegas-diez-gomez",
+    "kind": "red",
+    "region": "DO Toro",
+    "size": "750ml",
+    "image": "untitleddesign-9.webp",
+    "options": [
+      {
+        "id": "jota-de-to-viuda-rica-bodegas-diez-gomez",
+        "label": null,
+        "price": 3500,
+        "stock": 3
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DO Toro (Castilla y León)"
+      ],
+      [
+        "Grape",
+        "100% Tinta de Toro (old vines)"
+      ],
+      [
+        "Style",
+        "Crianza, min. 12 months French & American oak"
+      ],
+      [
+        "ABV",
+        "15%"
+      ],
+      [
+        "Serve at",
+        "16–17°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>The jewel of the cellar — old vines, French oak, and a bottle built to celebrate.</strong> \"Viuda Rica\" (the rich widow) is Díez Gómez's flagship red: a selection from the oldest family vines, aged in French oak and bottled in a beautiful Burgundy-style bottle inspired by festivity, friendship and the joy of the Jota.</p>\n<p>100% Tinta de Toro from old-vine, ungrafted plots (the family works parcels of 40, 80 and over 140 years old). Aged a minimum of 12 months in French (80%) and American (20%) oak, medium toast. Deep cherry-red with garnet edges. The nose layers black fruit, blueberry and dried plum over well-integrated oak — cocoa, coffee, toast — while keeping a surprising freshness. Structured, ripe and long: Toro at its most refined.</p>\n<p><em>Serve at 16–17°C, decanted. A wine for the big occasion — roast and braised meats, game, strong cheeses, long dinners.</em></p>\n\n<p><strong>The Jota range</strong> is named after Zamora's traditional dance — the winery's festive, folklore-inspired line, aged in French oak.</p>"
+  },
+  {
+    "handle": "navajas-tinto-joven-bodegas-navajas",
+    "name": "Navajas Tinto Joven",
+    "producer": "bodegas-navajas",
+    "kind": "red",
+    "region": "DOCa Rioja",
+    "size": "750ml",
+    "image": "untitleddesign-16.webp",
+    "options": [
+      {
+        "id": "navajas-tinto-joven-bodegas-navajas",
+        "label": null,
+        "price": 1100,
+        "stock": 0
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DOCa Rioja"
+      ],
+      [
+        "Grape",
+        "100% Tempranillo"
+      ],
+      [
+        "Style",
+        "Young red, unoaked"
+      ],
+      [
+        "ABV",
+        "13.5%"
+      ],
+      [
+        "Serve at",
+        "14–16°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Rioja, stripped back to pure fruit.</strong> No oak, no fuss just young Tempranillo doing what it does best in the region that made it famous.</p>\n<p>100% Tempranillo from Bodegas Navajas' vineyards around Navarrete, in Rioja. Bright cherry-red, bursting with fresh red fruit  strawberry, raspberry with a juicy, easy-drinking body. This is the honest, everyday face of Rioja: the bottle you open on a Tuesday without thinking twice.</p>\n<p><em>Serve slightly cool, 14–16°C. Perfect with charcuterie, pasta, pizza, grilled veg and casual dinners.</em></p>"
+  },
+  {
+    "handle": "navajas-blanco-joven-bodegas-navajas",
+    "name": "Navajas Blanco Joven",
+    "producer": "bodegas-navajas",
+    "kind": "white",
+    "region": "DOCa Rioja",
+    "size": "750ml",
+    "image": "untitleddesign-14-737c7bdc-61a8-4b12-ba04-f5709750eb43.webp",
+    "options": [
+      {
+        "id": "navajas-blanco-joven-bodegas-navajas",
+        "label": null,
+        "price": 1100,
+        "stock": 72
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DOCa Rioja"
+      ],
+      [
+        "Grapes",
+        "Tempranillo Blanco, Viura, Sauvignon Blanc"
+      ],
+      [
+        "Style",
+        "Young white, unoaked"
+      ],
+      [
+        "ABV",
+        "13%"
+      ],
+      [
+        "Serve at",
+        "8–10°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Not the Rioja white you're expecting.</strong> A modern blend that mixes tradition with a twist — including Sauvignon Blanc, which is rare in Rioja and gives this wine an extra aromatic kick.</p>\n<p>A blend of Tempranillo Blanco, Viura and Sauvignon Blanc from Bodegas Navajas in Navarrete. Pale, bright and fresh, with citrus, white flowers, green apple and a zesty, aromatic lift. Crisp and clean, built for easy drinking and sunny days.</p>\n<p><em>Serve well chilled, 8–10°C. Great as an aperitif, or with seafood, salads, goat cheese and light dishes.</em></p>"
+  },
+  {
+    "handle": "navajas-rosado-joven-bodegas-navajas",
+    "name": "Navajas Rosado Joven",
+    "producer": "bodegas-navajas",
+    "kind": "rose",
+    "region": "DOCa Rioja",
+    "size": "750ml",
+    "image": "untitleddesign-15.webp",
+    "options": [
+      {
+        "id": "navajas-rosado-joven-bodegas-navajas",
+        "label": null,
+        "price": 1100,
+        "stock": 0
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DOCa Rioja"
+      ],
+      [
+        "Grapes",
+        "Garnacha, Viura"
+      ],
+      [
+        "Style",
+        "Dry rosé, unoaked"
+      ],
+      [
+        "ABV",
+        "13%"
+      ],
+      [
+        "Serve at",
+        "8–10°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>A proper Rioja rosé  dry, fresh and food-friendly.</strong> Made from Garnacha, the grape that gives Spanish rosé its backbone, rounded out with a splash of Viura for freshness.</p>\n<p>A blend of Garnacha and Viura from Bodegas Navajas in Navarrete. Bright raspberry-pink, with fresh red berries, a hint of citrus and a clean, crisp finish. Not sweet, not heavy  a serious, dry rosé built for the table and the terrace alike.</p>\n<p><em>Serve well chilled, 8–10°C. Perfect with rice dishes, grilled fish, salads, tapas and warm afternoons.</em></p>"
+  },
+  {
+    "handle": "navajas-crianza-bodegas-navajas",
+    "name": "Navajas Crianza",
+    "producer": "bodegas-navajas",
+    "kind": "red",
+    "region": "DOCa Rioja",
+    "size": "750ml",
+    "image": "untitleddesign-17-8e312f2f-d1ab-4755-b791-65e3e763a326.webp",
+    "options": [
+      {
+        "id": "navajas-crianza-bodegas-navajas",
+        "label": null,
+        "price": 1400,
+        "stock": 0
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DOCa Rioja"
+      ],
+      [
+        "Grape",
+        "100% Tempranillo"
+      ],
+      [
+        "Style",
+        "Crianza, min. 12 months in French & American oak"
+      ],
+      [
+        "ABV",
+        "14%"
+      ],
+      [
+        "Serve at",
+        "16–17°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>The one everyone means when they say \"a good Rioja\".</strong> Navajas Crianza is the winery's calling card — a benchmark for value in the region, and the bottle their regulars keep coming back for.</p>\n<p>100% Tempranillo from the vineyards around Navarrete, aged a minimum of 12 months in French and American oak, then rested in bottle before release. Ruby red, with ripe red and black fruit wrapped in gentle vanilla, spice and a touch of leather. Smooth, balanced and classically Rioja — the reassuring taste of oak and time done right.</p>\n<p><em>Serve at 16–17°C. A natural with cured meats, cheese, red meat and game.</em></p>"
+  },
+  {
+    "handle": "navajas-blanco-crianza-bodegas-navajas",
+    "name": "Navajas Blanco Crianza",
+    "producer": "bodegas-navajas",
+    "kind": "white",
+    "region": "DOCa Rioja",
+    "size": "750ml",
+    "image": "untitleddesign-19.webp",
+    "options": [
+      {
+        "id": "navajas-blanco-crianza-bodegas-navajas",
+        "label": null,
+        "price": 1400,
+        "stock": 0
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DOCa Rioja"
+      ],
+      [
+        "Grapes",
+        "Viura, Chardonnay"
+      ],
+      [
+        "Style",
+        "Barrel-aged white"
+      ],
+      [
+        "ABV",
+        "13%"
+      ],
+      [
+        "Serve at",
+        "10–12°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>A white with oak and ambition the classic barrel-aged Rioja white, updated.</strong> Barrel-aged whites are a Rioja tradition, and this one pairs the region's native Viura with Chardonnay for extra body and roundness.</p>\n<p>A blend of Viura and Chardonnay from Bodegas Navajas, aged in oak. Golden in the glass, with ripe orchard fruit, a creamy texture and notes of vanilla, toast and hazelnut from the barrel. Fuller and more complex than a young white  a wine for the dinner table that even dedicated red-drinkers tend to enjoy.</p>\n<p><em>Serve at 10–12°C. Pairs with roast fish, poultry, creamy rice, and richer dishes.</em></p>\n\n<p>Oak ageing confirmed; exact months to be fine-tuned against the current vintage's back label.</p>"
+  },
+  {
+    "handle": "navajas-rosado-crianza-bodegas-navajas",
+    "name": "Navajas Rosado Crianza",
+    "producer": "bodegas-navajas",
+    "kind": "rose",
+    "region": "DOCa Rioja",
+    "size": "750ml",
+    "image": "untitleddesign-18.webp",
+    "options": [
+      {
+        "id": "navajas-rosado-crianza-bodegas-navajas",
+        "label": null,
+        "price": 1400,
+        "stock": 0
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DOCa Rioja"
+      ],
+      [
+        "Grapes",
+        "Garnacha, Viura"
+      ],
+      [
+        "Style",
+        "Barrel-aged rosé"
+      ],
+      [
+        "ABV",
+        "13.5%"
+      ],
+      [
+        "Serve at",
+        "10–12°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>A rosé that's seen a barrel — rare, and worth seeking out.</strong> Oak-aged rosé is an old Rioja tradition that's almost disappeared. Navajas keeps it alive: a pink wine with real depth and structure, a world away from easy summer rosé.</p>\n<p>A blend of Garnacha and Viura, with time in oak. Deeper in colour than a young rosé — salmon-pink — with red fruit layered over subtle spice, toast and a rounder, fuller body. Serious, gastronomic, and genuinely unusual. One for the curious drinker.</p>\n<p><em>Serve at 10–12°C. A brilliant match for rice dishes, poultry, grilled fish, charcuterie and richer tapas.</em></p>\n\n<p>Oak ageing confirmed; exact months to be fine-tuned against the current vintage's back label.</p>"
+  },
+  {
+    "handle": "navajas-reserva-bodegas-navajas",
+    "name": "Navajas Reserva",
+    "producer": "bodegas-navajas",
+    "kind": "red",
+    "region": "DOCa Rioja",
+    "size": "750ml",
+    "image": "untitleddesign-20.webp",
+    "options": [
+      {
+        "id": "navajas-reserva-bodegas-navajas",
+        "label": null,
+        "price": 1750,
+        "stock": 0
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DOCa Rioja (Rioja Alta)"
+      ],
+      [
+        "Grapes",
+        "Tempranillo, Graciano"
+      ],
+      [
+        "Style",
+        "Reserva, min. 20 months in American & French oak"
+      ],
+      [
+        "ABV",
+        "14%"
+      ],
+      [
+        "Serve at",
+        "16–18°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>The step up  old vines, more time, more depth.</strong> Navajas Reserva is made only in good years, from the oldest vines, and given the long ageing that made Rioja legendary.</p>\n<p>A blend of Tempranillo and Graciano from Rioja Alta, hand-harvested from the growers' oldest vines. Aged a minimum of 20 months in American and French oak, then rested in bottle. Ruby red with a medium-high intensity; a fine, mature bouquet of ripe fruit in harmony with spice and balsamic notes. Generous and refined on the palate, with a long, serene finish.</p>\n<p><em>Serve at 16–18°C, ideally decanted. Made for Iberian charcuterie, cheese, red meat and game.</em></p>"
+  },
+  {
+    "handle": "navajas-gran-reserva-bodegas-navajas",
+    "name": "Navajas Gran Reserva",
+    "producer": "bodegas-navajas",
+    "kind": "red",
+    "region": "DOCa Rioja",
+    "size": "750ml",
+    "image": "untitleddesign-21.webp",
+    "options": [
+      {
+        "id": "navajas-gran-reserva-bodegas-navajas",
+        "label": null,
+        "price": 2100,
+        "stock": 0
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "DOCa Rioja"
+      ],
+      [
+        "Grapes",
+        "85% Tempranillo, 15% Graciano"
+      ],
+      [
+        "Style",
+        "Gran Reserva, extended oak & bottle ageing"
+      ],
+      [
+        "ABV",
+        "14%"
+      ],
+      [
+        "Serve at",
+        "17–18°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>The pinnacle  only made in exceptional years, and worth the wait.</strong> A Gran Reserva is Rioja's highest classification: years in oak, more years in bottle, and released only when it's truly ready. This is Navajas at its most serious.</p>\n<p>85% Tempranillo, 15% Graciano from the oldest, lowest-yielding vines. Extended ageing in oak followed by long bottle-rest gives a wine of real complexity: brick-red edges, a deep bouquet of dried fruit, leather, tobacco, spice and fine wood, all seamlessly integrated. Silky, elegant and remarkably long  a wine that tells the story of time.</p>\n<p><em>Serve at 17–18°C, decanted. The bottle for the celebration — roast lamb, game, aged cheese, and a table you're in no hurry to leave.</em></p>\n\n<p>Ageing per DOCa Rioja Gran Reserva rules; exact months to be fine-tuned against the current vintage's back label.</p>"
+  },
+  {
+    "handle": "flor-de-malvajio-bodega-malvajio",
+    "name": "Flor de Malvajío",
+    "producer": "bodega-malvajio-mijas",
+    "kind": "red",
+    "region": "Vino de la Tierra de Mijas",
+    "size": "750ml",
+    "image": "untitleddesign-8-7e999049-5629-47eb-a2cc-55d35896f1e5.webp",
+    "options": [
+      {
+        "id": "flor-de-malvajio-bodega-malvajio",
+        "label": null,
+        "price": 1500,
+        "stock": 48
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "Vino de la Tierra de Mijas (Málaga)"
+      ],
+      [
+        "Grapes",
+        "Syrah, Merlot"
+      ],
+      [
+        "Style",
+        "Young red · \"garage wine\", minimal intervention"
+      ],
+      [
+        "ABV",
+        "14%"
+      ],
+      [
+        "Serve at",
+        "15–16°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Our hometown wine  from the Sierra de Mijas, where our own story started.</strong></p>\n<p>Bodega Malvajío is a true \"garage winery\": Antonio wine made by hand, labels stuck on one by one. This is their young red, and the easiest way into a genuinely artisan project.</p>\n<p>A blend of Syrah and Merlot from vineyards in the Mijas hills, made with minimal intervention and native yeasts. Bright and fruit-forward ripe red and black fruit, a touch of Mediterranean spice, soft and juicy. Honest, characterful, and unmistakably from the Málaga mountains looking out over the Costa del Sol.</p>\n<p><em>Serve slightly cool, 15–16°C. Great with grilled meat, tapas, rice and everyday Mediterranean food.</em></p>\n\n<p><strong>Garage wine?</strong> Made in tiny quantities in a small space, prioritising quality over volume, under ~20,000 bottles a year, bottled and labelled by hand.</p>"
+  },
+  {
+    "handle": "malavia-bodega-malvajio",
+    "name": "Malavia",
+    "producer": "bodega-malvajio-mijas",
+    "kind": "white",
+    "region": "Vino de la Tierra de Mijas",
+    "size": "750ml",
+    "image": "untitleddesign-6-39773f0f-17b4-40b1-9f5a-849b40227763.webp",
+    "options": [
+      {
+        "id": "malavia-bodega-malvajio",
+        "label": null,
+        "price": 1600,
+        "stock": 24
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "Vino de la Tierra de Mijas (Málaga)"
+      ],
+      [
+        "Grape",
+        "100% Chardonnay"
+      ],
+      [
+        "Style",
+        "Young white, unoaked · fresh & fruity"
+      ],
+      [
+        "ABV",
+        "13%"
+      ],
+      [
+        "Serve at",
+        "8–10°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Fresh Chardonnay from the Málaga mountains  bright, fruity and unfussy.</strong> Malavia is Malvajío's young white: Chardonnay grown in the hills above the Costa del Sol, made in stainless steel to keep every bit of its fruit and freshness.</p>\n<p>100% Chardonnay, unoaked, made with minimal intervention. Pale and lively, with juicy orchard fruit  think ripe pear and green apple a floral lift and a clean, crisp finish. Cool mountain nights and sea breezes give it a freshness you don't always expect from the south.</p>\n<p><em>Serve well chilled, 8–10°C. Perfect as an aperitif, or with fish, salads, goat cheese and light Mediterranean dishes.</em></p>\n\n<p><strong>Garage wine</strong> from a tiny Mijas producer — made by hand in limited quantities, native yeasts, minimal intervention.</p>"
+  },
+  {
+    "handle": "malvajio-syrah-bodega-malvajio",
+    "name": "Malvajío Syrah",
+    "producer": "bodega-malvajio-mijas",
+    "kind": "red",
+    "region": "Vino de la Tierra de Mijas",
+    "size": "750ml",
+    "image": "untitleddesign-13-317bdb02-f609-4cd6-ac44-67b2a4a134f3.webp",
+    "options": [
+      {
+        "id": "malvajio-syrah-bodega-malvajio",
+        "label": null,
+        "price": 2200,
+        "stock": 67
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "Vino de la Tierra de Mijas (Málaga)"
+      ],
+      [
+        "Grape",
+        "100% Syrah"
+      ],
+      [
+        "Style",
+        "Oak-aged red · 16 months French oak + 12 months bottle"
+      ],
+      [
+        "ABV",
+        "14.5%"
+      ],
+      [
+        "Serve at",
+        "16–17°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>The wine that gave the winery its name and its soul.</strong></p>\n<p>Malvajío was the first wine Antonio Mérida released back in 2011, the one everything else grew around. A serious single-varietal Syrah that shows what the Mijas hills can really do.</p>\n<p>100% Syrah, aged 16 months in French oak and refined a further 12 months in bottle. Deep and powerful, with ripe dark fruit, spice, and the toasty, structured character that only patience and good wood can give. A wine with real ageing potential one to open now with food, or lay down a little longer.</p>\n<p><em>Serve at 16–17°C, ideally decanted. Made for grilled and roast red meat, game, and mature cheeses.</em></p>\n\n<p><strong>Garage wine</strong> — hand-made in tiny quantities, native yeasts, each barrel monitored individually.</p>"
+  },
+  {
+    "handle": "canibal-blanco-bodega-malvajio",
+    "name": "Caníbal Blanco",
+    "producer": "bodega-malvajio-mijas",
+    "kind": "white",
+    "region": "Vino de la Tierra de Mijas",
+    "size": "750ml",
+    "image": "untitleddesign-7-5f5b45b6-fe0e-432e-95f6-187cde76a570.webp",
+    "options": [
+      {
+        "id": "canibal-blanco-bodega-malvajio",
+        "label": null,
+        "price": 2400,
+        "stock": 44
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "Vino de la Tierra de Mijas (Málaga)"
+      ],
+      [
+        "Grape",
+        "100% Chardonnay"
+      ],
+      [
+        "Style",
+        "Barrel-aged white · full-bodied, on lees"
+      ],
+      [
+        "ABV",
+        "13.5%"
+      ],
+      [
+        "Serve at",
+        "10–12°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Single- plot Chardonnay from Mijas.</strong> If Malavia is the fresh, fruity Chardonnay, Caníbal Blanco is its bigger, bolder sibling: fuller-bodied, more intense, and built around time in oak, really well integrate on the wine.</p>\n<p>100% Chardonnay, aged in French oak on its lees. Deep and rich in the glass, with ripe stone fruit, a creamy, textured body and layers of toast, vanilla and nuttiness from the barrel really well integrate and the acidity keeps it balanced and long.</p>\n<p><em>Serve at 10–12°C. Made for roast fish, poultry, creamy rice, and richer dishes.</em></p>\n\n<p><strong>Garage wine</strong> — tiny production, hand-made, native yeasts. Caníbal is Malvajío's premium, single-plot range.</p>"
+  },
+  {
+    "handle": "canibal-tinto-bodega-malvajio",
+    "name": "Caníbal Tinto",
+    "producer": "bodega-malvajio-mijas",
+    "kind": "red",
+    "region": "Vino de la Tierra de Mijas",
+    "size": "750ml",
+    "image": "untitleddesign-12-ab3007c6-e898-421e-ab5d-3b237e93f6d5.webp",
+    "options": [
+      {
+        "id": "canibal-tinto-bodega-malvajio",
+        "label": null,
+        "price": 3750,
+        "stock": 6
+      }
+    ],
+    "facts": [
+      [
+        "Region",
+        "Vino de la Tierra de Mijas (Málaga)"
+      ],
+      [
+        "Grapes",
+        "Syrah, Cabernet Sauvignon"
+      ],
+      [
+        "Style",
+        "Single-plot red · long French-oak ageing"
+      ],
+      [
+        "ABV",
+        "14%"
+      ],
+      [
+        "Serve at",
+        "16–18°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>The flagship a single-plot wine from the vineyard beside the winery itself.</strong> Caníbal is Malvajío's crown jewel: a <em>vino de parcela</em> from the plot on the road between Mijas and Benalmádena, made in tiny quantities and aged long in French oak. This is the wine the whole project is measured by.</p>\n<p>A blend of Syrah and Cabernet Sauvignon (roughly 65/35), from vines at around 400m altitude on the south face of the Sierra de Mijas, looking out to the sea. Deep ruby with violet reflections; a powerful nose of ripe black fruit, spice and fine toast. Complex and structured on the palate, with soft tannins and a long, persistent finish. Serious, age-worthy, and proudly Mediterranean.</p>\n<p><em>Serve at 16–18°C, decanted. The bottle for the special occasion — grilled and braised red meat, game, aged cheese, long dinners.</em></p>\n\n<p><strong>Garage wine</strong> at its purest — hand-made single-vineyard bottling from vines at 400m, facing the Mediterranean. Very limited production.</p>"
+  },
+  {
+    "handle": "miluma-extra-virgin-olive-oil-5l",
+    "name": "Extra Virgin Olive Oil",
+    "producer": "aceites-miluma-olive-oil",
+    "kind": "oil",
+    "region": "Córdoba",
+    "size": "5L",
+    "image": "untitleddesign-22.webp",
+    "options": [
+      {
+        "id": "miluma-extra-virgin-olive-oil-5l--1-pack",
+        "label": "1-Pack",
+        "price": 5200,
+        "stock": 0
+      },
+      {
+        "id": "miluma-extra-virgin-olive-oil-5l--3-pack",
+        "label": "3-Pack",
+        "price": 14250,
+        "stock": 0
+      }
+    ],
+    "facts": [
+      [
+        "Producer",
+        "Aceites Miluma (Cañete de las Torres, Córdoba)"
+      ],
+      [
+        "Variety",
+        "100% Picual"
+      ],
+      [
+        "Type",
+        "Extra virgin olive oil, unfiltered"
+      ],
+      [
+        "Format",
+        "5 L drum (PET)"
+      ],
+      [
+        "Origin",
+        "Córdoba campiña, Andalusia · Spain"
+      ]
+    ],
+    "description": "<p><strong>Liquid gold from the Córdoba countryside — the everyday hero of any Spanish kitchen.</strong> This is the olive oil we grew up with: honest, generous, and made to be used, not just admired.</p>\n<p>100% Picual extra virgin olive oil from Aceites Miluma in Cañete de las Torres, in the heart of Córdoba's <em>campiña</em>. Unfiltered and naturally clarified by decantation — a completely natural olive juice, no additives, nothing added. Fluid texture, greenish-gold colour, fresh and fragrant on the nose, with the gentle bitterness typical of Picual and a long, satisfying finish.</p>\n<p>A generous 5-litre catering-size drum — the size that means you never run out, whether you're cooking for a family or a restaurant.</p>\n<p><em>All-rounder: perfect for everyday cooking, frying, stews and roasting, and lovely raw over bread, salads and grilled vegetables.</em></p>\n\n<p>Aceites Miluma has been making olive oil in Córdoba since 1986, controlling the whole process from tree to bottle.</p>"
+  },
+  {
+    "handle": "miluma-extra-virgin-olive-oil-early-harvest-5l",
+    "name": "Extra Virgin Olive Oil · Early Harvest",
+    "producer": "aceites-miluma-olive-oil",
+    "kind": "oil",
+    "region": "Córdoba",
+    "size": "5L",
+    "image": "miluma-primera-molienda-lata-5l-comprar-aceite-de-oliva-virgen-extra-cosecha-temprana-1.webp",
+    "options": [
+      {
+        "id": "miluma-extra-virgin-olive-oil-early-harvest-5l--1-pack",
+        "label": "1-Pack",
+        "price": 7000,
+        "stock": 0
+      },
+      {
+        "id": "miluma-extra-virgin-olive-oil-early-harvest-5l--3-pack",
+        "label": "3-Pack",
+        "price": 18000,
+        "stock": 0
+      }
+    ],
+    "facts": [
+      [
+        "Producer",
+        "Aceites Miluma (Cañete de las Torres, Córdoba)"
+      ],
+      [
+        "Variety",
+        "100% Picual"
+      ],
+      [
+        "Type",
+        "Extra virgin, early harvest (\"Primera Molienda\"), unfiltered, cold-milled"
+      ],
+      [
+        "Tasting notes",
+        "Fresh-cut grass, artichoke, apple; balanced peppery finish"
+      ],
+      [
+        "Format",
+        "5 L tin"
+      ],
+      [
+        "Origin",
+        "Córdoba campiña, Andalusia · Spain"
+      ]
+    ],
+    "description": "<p><strong>The first oil of the season — \"Primera Molienda\", the early harvest worth every cent.</strong> Made from the first green olives of the new crop, picked straight from the tree and cold-milled immediately. Less oil comes from each olive this early, which is exactly why early-harvest oil is more prized — and more alive.</p>\n<p>100% Picual from Aceites Miluma in Cañete de las Torres, Córdoba. Unfiltered, so it pours cloudy and greenish-gold. The aroma is pure freshly-cut green grass, with notes of artichoke and apple; the palate is delicate but vivid, with a beautifully balanced peppery kick — the mark of a premium early-harvest oil rich in natural polyphenols.</p>\n<p>A 5-litre catering tin — the format for people who take their oil seriously.</p>\n<p><em>Best enjoyed raw, where its character shines: over toast, salads, grilled fish and vegetables, gazpacho, or simply with good bread. A finishing oil, not a frying oil.</em></p>\n\n<p><strong>Why early harvest?</strong> Green, early-picked olives yield less oil but far more aroma, flavour and health-giving polyphenols — the connoisseur's choice.</p>"
+  },
+  {
+    "handle": "brut-reserva-el-mas-ferrer",
+    "name": "Brut Reserva",
+    "producer": "el-mas-ferrer",
+    "kind": "sparkling",
+    "region": "DO Cava",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "brut-reserva-el-mas-ferrer",
+        "label": null,
+        "price": 1395,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "gran-reserva-segle-xxi-el-mas-ferrer",
+    "name": "Gran Reserva Segle XXI",
+    "producer": "el-mas-ferrer",
+    "kind": "sparkling",
+    "region": "DO Cava",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "gran-reserva-segle-xxi-el-mas-ferrer",
+        "label": null,
+        "price": 2795,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "tg-altos-del-enebro",
+    "name": "TG",
+    "producer": "altos-del-enebro",
+    "kind": null,
+    "region": "DO Ribera del Duero",
+    "size": "750ml",
+    "image": "img-0580.webp",
+    "options": [
+      {
+        "id": "tg-altos-del-enebro",
+        "label": null,
+        "price": 1395,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "milagros-altos-del-enebro",
+    "name": "Milagros",
+    "producer": "altos-del-enebro",
+    "kind": null,
+    "region": "DO Ribera del Duero",
+    "size": "750ml",
+    "image": "img-0582.webp",
+    "options": [
+      {
+        "id": "milagros-altos-del-enebro",
+        "label": null,
+        "price": 2195,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "hoyuelos-blanco-altos-del-enebro",
+    "name": "Hoyuelos Blanco",
+    "producer": "altos-del-enebro",
+    "kind": "white",
+    "region": "DO Ribera del Duero",
+    "size": "750ml",
+    "image": "img-0581.webp",
+    "options": [
+      {
+        "id": "hoyuelos-blanco-altos-del-enebro",
+        "label": null,
+        "price": 1595,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "la-goyesca-altos-del-enebro",
+    "name": "La Goyesca",
+    "producer": "altos-del-enebro",
+    "kind": null,
+    "region": "DO Ribera del Duero",
+    "size": "750ml",
+    "image": "img-0579.webp",
+    "options": [
+      {
+        "id": "la-goyesca-altos-del-enebro",
+        "label": null,
+        "price": 3295,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "caino-longo-alan-de-val",
+    "name": "Caiño Longo",
+    "producer": "bodegas-alan-de-val",
+    "kind": "red",
+    "region": "DO Valdeorras",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "caino-longo-alan-de-val",
+        "label": null,
+        "price": 3995,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "las-carcavas-atalaque",
+    "name": "Las Cárcavas",
+    "producer": "atalaque",
+    "kind": null,
+    "region": "DO Méntrida",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "las-carcavas-atalaque",
+        "label": null,
+        "price": 1195,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "el-horcajo-atalaque",
+    "name": "El Horcajo",
+    "producer": "atalaque",
+    "kind": null,
+    "region": "DO Méntrida",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "el-horcajo-atalaque",
+        "label": null,
+        "price": 2695,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "cecilio-negre-celler-cecilio",
+    "name": "Cecilio Negre",
+    "producer": "celler-cecilio",
+    "kind": "red",
+    "region": "DOQ Priorat",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "cecilio-negre-celler-cecilio",
+        "label": null,
+        "price": 2195,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "tinto-sopla-levante",
+    "name": "Tinto",
+    "producer": "sopla-levante",
+    "kind": "red",
+    "region": "DO Valencia",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "tinto-sopla-levante",
+        "label": null,
+        "price": 1895,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "la-horca-sopla-levante",
+    "name": "La Horca",
+    "producer": "sopla-levante",
+    "kind": null,
+    "region": "DO Valencia",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "la-horca-sopla-levante",
+        "label": null,
+        "price": 1995,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "tros-del-cantal-sopla-levante",
+    "name": "Tros del Cantal",
+    "producer": "sopla-levante",
+    "kind": null,
+    "region": "DO Valencia",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "tros-del-cantal-sopla-levante",
+        "label": null,
+        "price": 3195,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "recati-sentencia",
+    "name": "Recatí",
+    "producer": "sentencia",
+    "kind": null,
+    "region": "DO Valencia",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "recati-sentencia",
+        "label": null,
+        "price": 1995,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "lluvia-de-garnacha-sentencia",
+    "name": "Lluvia de Garnacha",
+    "producer": "sentencia",
+    "kind": null,
+    "region": "DO Valencia",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "lluvia-de-garnacha-sentencia",
+        "label": null,
+        "price": 2095,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "malprende-verdejo-vinadores-de-castilla",
+    "name": "Malprende Verdejo",
+    "producer": "vinadores-de-castilla",
+    "kind": "white",
+    "region": "Vino de la Tierra de Castilla y León",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "malprende-verdejo-vinadores-de-castilla",
+        "label": null,
+        "price": 1595,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "los-injertos-los-insensatos",
+    "name": "Los Injertos",
+    "producer": "los-insensatos",
+    "kind": null,
+    "region": "DO Montilla-Moriles",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "los-injertos-los-insensatos",
+        "label": null,
+        "price": 2295,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "grullas-de-paso-edra",
+    "name": "Grullas de Paso",
+    "producer": "edra",
+    "kind": null,
+    "region": "VT Ribera del Gállego-Cinco Villas",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "grullas-de-paso-edra",
+        "label": null,
+        "price": 1195,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "teulera-heretat-mascorrubi",
+    "name": "Teulera",
+    "producer": "heretat-mascorrubi",
+    "kind": null,
+    "region": "DO Catalunya",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "teulera-heretat-mascorrubi",
+        "label": null,
+        "price": 1595,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "fino-solera-fundacion-1830-9-anos-bodegas-navarro",
+    "name": "Fino Solera Fundación 1830 (9 años)",
+    "producer": "bodegas-navarro",
+    "kind": "sweet",
+    "region": "DO Montilla-Moriles",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "fino-solera-fundacion-1830-9-anos-bodegas-navarro",
+        "label": null,
+        "price": 1795,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "palo-cortado-1830-15-anos-bodegas-navarro",
+    "name": "Palo Cortado 1830 (15 años)",
+    "producer": "bodegas-navarro",
+    "kind": "sweet",
+    "region": "DO Montilla-Moriles",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "palo-cortado-1830-15-anos-bodegas-navarro",
+        "label": null,
+        "price": 1395,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "amontillado-solera-fundacion-1830-25-anos-bodegas-navarro",
+    "name": "Amontillado Solera Fundación 1830 (25 años)",
+    "producer": "bodegas-navarro",
+    "kind": "sweet",
+    "region": "DO Montilla-Moriles",
+    "size": "750ml",
+    "image": null,
+    "options": [
+      {
+        "id": "amontillado-solera-fundacion-1830-25-anos-bodegas-navarro",
+        "label": null,
+        "price": 3095,
+        "stock": null
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "fino-cerro-de-la-jineta-sopla-poniente",
+    "name": "Fino Cerro de la Jineta",
+    "producer": "sopla-poniente",
+    "kind": "sweet",
+    "region": "",
+    "size": "750ml",
+    "image": "img-0583.webp",
+    "options": [
+      {
+        "id": "fino-cerro-de-la-jineta-sopla-poniente",
+        "label": null,
+        "price": 0,
+        "stock": 3
+      }
+    ],
+    "facts": [],
+    "description": ""
+  },
+  {
+    "handle": "cerro-de-la-capellania-sopla-poniente",
+    "name": "Cerro de la Capellanía",
+    "producer": "sopla-poniente",
+    "kind": null,
+    "region": "",
+    "size": "750ml",
+    "image": "img-0584.webp",
+    "options": [
+      {
+        "id": "cerro-de-la-capellania-sopla-poniente",
+        "label": null,
+        "price": 0,
+        "stock": 0
+      }
+    ],
+    "facts": [],
+    "description": ""
+  }
+]

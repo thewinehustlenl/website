@@ -1,0 +1,114 @@
+import { options } from '/catalogue.js';
+import { priceCart, limitOf, FREE_SHIPPING_FROM } from '/pricing.js';
+
+const $ = (s, el = document) => el.querySelector(s);
+const euro = c => '€' + (c / 100).toFixed(2);
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked: still works on this page */ } },
+};
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+// 18+ question
+const age = $('#age');
+if (!store.get('twh-adult')) {
+  age.showModal();
+  age.addEventListener('cancel', e => e.preventDefault());
+  $('[data-yes]').onclick = () => { store.set('twh-adult', true); age.close(); };
+  $('[data-no]').onclick = () => { $('[data-ask]').hidden = true; $('[data-sorry]').hidden = false; };
+}
+
+// Order
+let cart = store.get('twh-cart') || {};
+const count = () => { $('[data-count]').textContent = priceCart(cart, options).lines.reduce((s, l) => s + l.quantity, 0); };
+const save = () => { store.set('twh-cart', cart); count(); };
+let timer;
+function toast(message) {
+  const t = $('.toast');
+  t.replaceChildren(message, ' ', el('a', { href: '/cart/', textContent: 'See your order' }));
+  t.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('on'), 4500);
+}
+function add(id, quantity) {
+  const o = options[id]; if (!o) return;
+  const had = cart[id] || 0, max = limitOf(o), next = Math.min(had + quantity, max);
+  cart[id] = next; save();
+  toast(next === had ? `Your order already has all ${max} we can sell.` : next < had + quantity ? `Only ${max} available, so your order now has ${max}.` : `Added: ${o.name}.`);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) add(b.dataset.add, 1); });
+const order = $('[data-order]');
+if (order) {
+  const choice = order.elements.option, qty = order.elements.quantity;
+  choice.addEventListener('change', () => { $('.price', order).textContent = euro(options[choice.value].price); if (qty) qty.max = limitOf(options[choice.value]); });
+  order.addEventListener('submit', e => { e.preventDefault(); if (qty) add(choice.value, Math.max(1, Math.floor(+qty.value) || 1)); });
+}
+
+// Catalogue filters, kept in the address so a filtered view can be shared
+const filters = $('#filters');
+if (filters) {
+  const list = $('#list'), cards = [...list.children], f = filters.elements;
+  const plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const hay = new Map(cards.map(c => [c, plain(c.dataset.text)]));
+  const start = new URLSearchParams(location.search);
+  for (const k of ['q', 'type', 'region', 'sort']) if (start.get(k)) f[k].value = start.get(k);
+  f.in.checked = start.has('in');
+  const price = c => +c.dataset.price;
+  const apply = () => {
+    const words = plain(f.q.value).split(/\s+/).filter(Boolean);
+    for (const c of cards) c.hidden = !(words.every(w => hay.get(c).includes(w))
+      && (!f.type.value || c.dataset.kind === f.type.value)
+      && (!f.region.value || c.dataset.region === f.region.value)
+      && (!f.in.checked || c.dataset.in === '1'));
+    const shown = cards.filter(c => !c.hidden).length;
+    const dir = { up: 1, down: -1 }[f.sort.value];
+    list.append(...(dir ? [...cards].sort((a, b) => !price(a) - !price(b) || dir * (price(a) - price(b))) : cards));
+    $('#found').textContent = shown === 1 ? '1 product' : `${shown} products`;
+    $('#none').hidden = shown > 0;
+    const q = new URLSearchParams([...new FormData(filters)].filter(([, v]) => v));
+    history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
+  };
+  filters.addEventListener('input', apply);
+  filters.addEventListener('submit', e => e.preventDefault());
+  $('#clear').onclick = () => { for (const k of ['q', 'type', 'region', 'sort']) f[k].value = ''; f.in.checked = false; apply(); f.q.focus(); };
+  apply();
+}
+
+// Order page
+const pay = $('#pay');
+if (pay) {
+  const draw = () => {
+    const o = priceCart(cart, options);
+    cart = Object.fromEntries(o.lines.map(l => [l.id, l.quantity])); save();
+    $('#empty').hidden = o.lines.length > 0; $('#cart').hidden = !o.lines.length;
+    $('#lines').replaceChildren(...o.lines.map(l => {
+      const input = el('input', { type: 'number', min: 1, max: limitOf(l), value: l.quantity, id: `q-${l.id}`, inputMode: 'numeric' });
+      input.setAttribute('aria-label', `Quantity of ${l.name}`);
+      input.onchange = () => { cart[l.id] = Math.min(Math.max(1, Math.floor(+input.value) || 1), limitOf(l)); draw(); document.getElementById(input.id)?.focus(); };
+      const remove = el('button', { type: 'button', className: 'plain', textContent: 'Remove' });
+      remove.setAttribute('aria-label', `Remove ${l.name}`);
+      remove.onclick = () => { delete cart[l.id]; draw(); };
+      return el('li', {}, l.image ? el('img', { src: l.image, alt: '' }) : el('span', { className: 'dot' }),
+        el('div', {}, el('a', { href: l.url, textContent: l.name }), el('small', { textContent: `${euro(l.price)} each` })), input, el('b', { textContent: euro(l.total) }), remove);
+    }));
+    const row = (k, v) => [el('dt', { textContent: k }), el('dd', { textContent: v })];
+    $('#sums').replaceChildren(...row('Subtotal', euro(o.subtotal)), ...o.offers.flatMap(x => row(x.label, '−' + euro(x.off))),
+      ...row('Delivery', o.shipping ? euro(o.shipping) : 'Free'), ...row('Total, BTW included', euro(o.total)));
+    const left = FREE_SHIPPING_FROM - o.subtotal + o.discount;
+    $('#nudge').textContent = left > 0 ? `${euro(left)} more and delivery is free.` : '';
+  };
+  draw();
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+  pay.addEventListener('submit', async e => {
+    e.preventDefault();
+    const button = $('.btn', pay), problem = $('#problem');
+    button.disabled = true; button.textContent = 'Opening the payment page…'; problem.textContent = '';
+    try {
+      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cart, adult: $('#adult').checked }) });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || !data.url) throw new Error(data.error || 'The payment page did not open. Please try again in a moment.');
+      location.assign(data.url); return;
+    } catch (err) { problem.textContent = err instanceof TypeError ? 'No connection. Check your internet and try again.' : err.message; }
+    button.disabled = false; button.textContent = 'Order and pay';
+  });
+}
+if (document.body.classList.contains('thanks')) { cart = {}; save(); }
+count();
