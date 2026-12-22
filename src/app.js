@@ -20,7 +20,15 @@ if (!store.get('twh-adult')) {
 
 // Order
 let cart = store.get('twh-cart') || {};
-const count = () => { $('[data-count]').textContent = priceCart(cart, options).lines.reduce((s, l) => s + l.quantity, 0); };
+const count = () => {
+  const n = priceCart(cart, options).lines.reduce((s, l) => s + l.quantity, 0);
+  for (const b of document.querySelectorAll('[data-count]')) b.textContent = n;
+  for (const s of document.querySelectorAll('[data-step]')) {
+    const q = cart[s.dataset.step] || 0;
+    $('[data-less]', s).hidden = $('output', s).hidden = !q; $('output', s).textContent = q;
+    $('[data-more]', s).textContent = q ? '+' : 'Add'; s.classList.toggle('on', q > 0);
+  }
+};
 const save = () => { store.set('twh-cart', cart); count(); };
 let timer;
 function toast(message) {
@@ -28,13 +36,18 @@ function toast(message) {
   t.replaceChildren(message, ' ', el('a', { href: '/cart/', textContent: 'See your order' }));
   t.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('on'), 4500);
 }
+const left = () => { const o = priceCart(cart, options), l = FREE_SHIPPING_FROM - o.subtotal + o.discount; return l > 0 ? `${euro(l)} more and delivery is free.` : 'Delivery is free.'; };
 function add(id, quantity) {
   const o = options[id]; if (!o) return;
   const had = cart[id] || 0, max = limitOf(o), next = Math.min(had + quantity, max);
   cart[id] = next; save();
-  toast(next === had ? `Your order already has all ${max} we can sell.` : next < had + quantity ? `Only ${max} available, so your order now has ${max}.` : `Added: ${o.name}.`);
+  toast(next === had ? `Your order already has all ${max} we can sell.` : next < had + quantity ? `Only ${max} available, so your order now has ${max}.` : `Added: ${o.name}. ${left()}`);
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) add(b.dataset.add, 1); });
+document.addEventListener('click', e => {
+  const step = e.target.closest('[data-step]'), id = step?.dataset.step;
+  if (e.target.closest('[data-more]')) add(id, 1);
+  if (e.target.closest('[data-less]')) { cart[id] -= 1; if (cart[id] < 1) { delete cart[id]; $('[data-more]', step).focus(); } save(); }
+});
 const order = $('[data-order]');
 if (order) {
   const choice = order.elements.option, qty = order.elements.quantity;

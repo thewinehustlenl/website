@@ -49,7 +49,7 @@ const card = p => {
   const search = `${p.name} ${maker} ${p.region} ${p.facts.map(f => f[1]).join(' ')}`;
   const action = !buy ? `<span class="out">${soon ? 'Coming soon' : 'Sold out'}</span>`
     : p.options.length > 1 ? `<a class="btn small" href="/products/${p.handle}/">Choose</a>`
-    : `<button class="btn small" data-add="${o.id}" aria-label="Add ${esc(p.name)} to your order">Add</button>`;
+    : `<span class="step" data-step="${o.id}"><button type="button" data-less aria-label="One less ${esc(p.name)}" hidden>−</button><output hidden></output><button type="button" data-more aria-label="Add ${esc(p.name)} to your order">Add</button></span>`;
   return `<li class="card" data-kind="${p.kind || ''}" data-region="${esc(p.region)}" data-price="${o.price}" data-in="${buy ? 1 : 0}" data-text="${esc(search)}">
 <a class="shot k-${p.kind || 'none'}" href="/products/${p.handle}/" tabindex="-1" aria-hidden="true">${shot(p)}</a>
 <h3><a href="/products/${p.handle}/">${esc(p.name)}</a></h3><p class="by">${esc(maker)}${p.region ? `<br>${esc(p.region)}` : ''}</p>
@@ -59,7 +59,7 @@ const card = p => {
 const NAV = [['/collections/', 'Wines'], ['/producers/', 'Wineries'], ['/pages/about-us/', 'Our story'], ['/blogs/noticias/', 'Blog'], ['/pages/contact/', 'Contact']];
 const LOGO = 'logo-twh-web.webp';
 const written = [];
-function page(url, { title, description, main, data, image, index = true, cls = '' }) {
+function page(url, { title, description, main, data, image, index = true, cls = '', script }) {
   const full = url === '/' ? 'The Wine Hustle | Spanish wine, direct from the wineries' : `${title} | The Wine Hustle`;
   const short = description.length > 158 ? description.slice(0, 155).replace(/\s+\S*$/, '') + '…' : description;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -80,9 +80,10 @@ ${has(LOGO) ? `<link rel="icon" href="/img/${LOGO}">` : ''}<meta name="theme-col
 <nav aria-label="Help"><h2>Help</h2><a href="/policies/shipping-policy/">Shipping</a><a href="/policies/refund-policy/">Returns</a><a href="/pages/contact/">Contact</a></nav>
 <nav aria-label="Legal"><h2>Legal</h2><a href="/policies/terms-of-service/">Terms</a><a href="/policies/privacy-policy/">Privacy</a><a href="/policies/legal-notice/">Legal notice</a></nav></div>
 <p class="fine">You must be 18 or older to order. ID is checked on delivery. The Wine Hustle V.O.F., KvK 96200987, BTW NL867510699B01.</p></footer>
+<nav class="tabs" aria-label="Quick links">${[['/collections/', 'Wines', 'M9 2h6v7c0 2 3 3 3 7v5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-5c0-4 3-5 3-7ZM6 15h12'], ['/producers/', 'Wineries', 'M3 21V10l9-6 9 6v11ZM9 21v-7h6v7'], ['/pages/about-us/', 'Our story', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-9 16-9 16 0'], ['/cart/', 'Order', 'M3 8h18v13H3ZM3 8l3-5h12l3 5M9 12h6']].map(([h, l, d]) => `<a href="${h}"${url.startsWith(h) ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${l}${h === '/cart/' ? ' <b data-count>0</b>' : ''}</a>`).join('')}</nav>
 <dialog id="age" aria-labelledby="ageq"><div data-ask><h2 id="ageq">Are you 18 or older?</h2><p>We sell wine, so we have to ask.</p><button class="btn" data-yes>Yes, I'm 18 or older</button><button class="plain" data-no>No, I'm under 18</button></div>
 <div data-sorry hidden><h2>See you in a few years</h2><p>This shop is only for people aged 18 and over.</p></div></dialog>
-<p class="toast" role="status"></p><script type="module" src="/app.js"></script></body></html>`;
+<p class="toast" role="status"></p><script type="module" src="/app.js"></script>${script ? `<script type="module" src="${script}"></script>` : ''}</body></html>`;
   const file = url.endsWith('.html') ? `dist${url}` : `dist${url}index.html`;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
@@ -94,6 +95,7 @@ fs.mkdirSync('dist');
 fs.cpSync('static', 'dist', { recursive: true });
 fs.copyFileSync('src/style.css', 'dist/style.css');
 fs.copyFileSync('src/app.js', 'dist/app.js');
+fs.copyFileSync('src/story.js', 'dist/story.js');
 fs.copyFileSync('lib/pricing.mjs', 'dist/pricing.js');
 
 // The one catalogue that both the cart and the payment function read.
@@ -106,33 +108,34 @@ const forCart = Object.fromEntries(products.flatMap(p => p.options.map(o => [o.i
 fs.writeFileSync('dist/catalogue.js', `export const options = ${JSON.stringify(forCart)};\n`);
 
 // Home
-const count = k => products.filter(p => p.kind === k).length;
 const picks = ['canibal-tinto-bodega-malvajio', 'castes-nobres-alan-de-val', 'zumbral-bodegas-dimobe', 'americo-roble-espanol-bodegas-diez-gomez',
-  'navajas-blanco-joven-bodegas-navajas', 'rosado-alan-de-val', 'maestro-vina-axarkia-bodegas-dimobe', 'malvajio-syrah-bodega-malvajio']
+  'navajas-blanco-joven-bodegas-navajas', 'rosado-alan-de-val', 'maestro-vina-axarkia-bodegas-dimobe', 'malvajio-syrah-bodega-malvajio', 'a-costina-alan-de-val', 'americo-verdejo-sobre-lias-bodegas-diez-gomez']
   .map(h => products.find(p => p.handle === h)).filter(p => p && canBuy(p));
-const LAND = `<svg class="land" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a9cfdc"/><stop offset="1" stop-color="#f3e6d2"/></linearGradient><linearGradient id="clay" x2="0" y2="1"><stop stop-color="#cf8360"/><stop offset="1" stop-color="#a9543a"/></linearGradient></defs>
-<rect width="1440" height="620" fill="url(#sky)"/><circle class="sun" cx="905" cy="150" r="58" fill="#fbf3e2"/>
-<path d="M0 372C120 300 210 330 320 268s190-20 300-64 210 40 320-10 220-92 330-40 120 70 170 60v406H0z" fill="#c9b9b4"/>
-<path d="M0 430c150-70 260-20 380-74s200 8 330-26 230-120 360-72 230 20 370-60v422H0z" fill="url(#clay)"/>
-<path d="M1070 258c60 40 40 90 110 130s60 70 150 84l110-20V198c-140 80-240 108-370 60z" fill="#8f422e" opacity=".55"/>
-<path d="M612 398h46v-26l24-14 24 14v26h30v-34h52v34h34v-20h40v54H612z" fill="#f7f3ea"/><path d="M654 374l28-18 28 18zM732 364h60v-7h-60zM820 378h46v-6h-46z" fill="#b5593f"/><path d="M676 382h11v16h-11zM752 376h9v11h-9zM772 376h9v11h-9zM838 388h8v10h-8zM628 408h8v10h-8z" fill="#3b5f8a"/>
-<path d="M0 486c200-70 420-60 640-52s480-50 800 0v186H0z" fill="#7f8b48"/><path d="M0 540c260-60 520-50 760-34s440-24 680 0v114H0z" fill="#5c6b35"/>
-<g stroke="#46552a" stroke-linecap="round" fill="none"><path d="M0 566c260-52 520-44 760-30s440-20 680 2" stroke-width="9" stroke-dasharray="1 17"/><path d="M0 594c260-46 520-38 760-26s440-18 680 2" stroke-width="12" stroke-dasharray="1 22"/></g></svg>`;
-const malvajio = by['bodega-malvajio-mijas'];
+const STEPS = [
+  [0, .5, 'My only regret in life? Not drinking more wine.', 'Scroll down and see how a bottle gets from a Spanish hillside to your door.'],
+  [.5, 1.4, 'It starts with a stick in the ground', 'Every bottle begins as a young vine on a Spanish hillside.'],
+  [1.4, 2.65, 'Then you wait', 'It takes years. Some vines at Bodegas Díez Gómez are over 140 years old.'],
+  [2.65, 3.6, 'The sun does its bit', 'The grapes start small, green and sour. They end up dark and sweet.'],
+  [3.6, 4.95, 'Picked by hand', 'The slopes at Bodegas Dimobe are so steep that there is no other way.'],
+  [4.95, 6.7, 'Shoes off', 'This is how people pressed grapes for centuries.'],
+  [6.7, 8.35, 'Now let it sleep', "Some of Dimobe's sweet wines spend twenty years in old casks."],
+  [8.35, 9.75, 'Fill, cork, label', 'At Bodega Malvajío they stick the labels on one bottle at a time.'],
+  [9.75, 11.35, 'Into the box', 'Packed so that nothing breaks on the way.'],
+  [11.35, 13.35, 'Next stop, the Netherlands', 'It is about 2,300 km from Málaga to Amsterdam.'],
+  [13.35, 14.65, 'It is raining, so we must be home', 'The wine lands with us in Amsterdam.'],
+  [14.65, 16.1, 'Last stretch', 'We pack every order by hand and ship on Tuesdays and Saturdays.'],
+  [16.1, 99, 'Salud! Or proost, as they say here', 'Now pick a bottle.'],
+];
 page('/', {
-  title: 'Home', image: LOGO,
+  title: 'Home', image: LOGO, cls: 'home', script: '/story.js',
   description: 'Spanish wine and olive oil from small family wineries in Málaga, Galicia, Toro and Rioja, delivered across the Netherlands.',
   data: { '@context': 'https://schema.org', '@type': 'OnlineStore', name: 'The Wine Hustle', legalName: 'The Wine Hustle V.O.F.', url: SITE },
-  main: `<section class="hero">${LAND}<div class="wrap"><div class="say"><h1>My only regret in life? Not drinking more wine.</h1><p>Hand picked from Spanish wineries. Direct from the source, no pretensions.</p><a class="btn" href="/collections/">Shop the wines</a></div>
-${has(LOGO) ? `<img class="hero-man" src="/img/${LOGO}" alt="Drawing of a bandolero carrying a wine bottle on his shoulder">` : ''}</div></section>
-<section class="kinds" aria-label="Shop by type">${Object.entries(KINDS).map(([k, l]) => `<a class="k-${k}" href="/collections/?type=${k}">${bottle(k)}<span><b>${esc(l)}</b>${count(k)} to choose from</span></a>`).join('')}</section>
-<section class="band"><div class="head"><h2>Bottles to start with</h2><a href="/collections/">See all ${products.length}</a></div><ul class="grid">${picks.map(card).join('')}</ul></section>
-<section class="home-win"><div class="wrap two">${has(malvajio.image) ? `<img src="/img/${malvajio.image}" alt="Tending the vines at Bodega Malvajío" loading="lazy">` : ''}<div><h2>The wine from our own backyard</h2><p>Bodega Malvajío is the winery of our hometown, Mijas. Two friends started it, and the wine is still made by hand in tiny quantities, with native yeasts and labels stuck on one bottle at a time. Barely 15,000 to 20,000 bottles a year.</p><a class="btn light" href="/collections/${malvajio.handle}/">Meet Malvajío</a></div></div></section>
-<section class="band"><h2>${producers.length} producers on our shelves</h2><ul class="names">${producers.map(p => `<li><a href="/collections/${p.handle}/">${esc(p.name)}</a></li>`).join('')}</ul></section>
+  main: `<section id="story" aria-label="From the vine to your door"><div class="stage"><ol class="steps">${STEPS.map(([a, b, h, t], i) => `<li data-from="${a}" data-to="${b}"${i ? '' : ' class="on"'}>${i ? `<h2>${esc(h)}</h2>` : `<h1>${esc(h)}</h1>`}<p>${esc(t)}</p></li>`).join('')}</ol><a class="btn tostore" href="#wines">Go to the wines</a></div></section>
+<section class="band" id="wines"><div class="head"><h2>Pick a bottle</h2><a href="/collections/">See all ${products.length}</a></div><nav class="chips" aria-label="Wines by type">${Object.entries(KINDS).map(([k, l]) => `<a href="/collections/?type=${k}">${esc(l)}</a>`).join('')}</nav><ul class="shelf">${picks.map(card).join('')}</ul></section>
 <section class="story"><div class="wrap two"><div><h2>The long shift from Málaga to Amsterdam</h2><p>We're Nicolás and Jose, two friends from Málaga who grew up with wine on the family table. Four years ago we moved to Amsterdam and, like most who emigrate, started at the very bottom: washing dishes.</p><p>Shift by shift, we worked our way up through every corner of hospitality, far from home, and turned all those hours into The Wine Hustle.</p><a class="btn" href="/pages/about-us/">Read our story</a></div>
 ${has('untitled-design.webp') ? '<img src="/img/untitled-design.webp" alt="Nicolás and Jose at the Dutch Chamber of Commerce" loading="lazy">' : ''}</div></section>
-<section class="band facts3"><div><b>Tuesday and Saturday</b><p>We pack every order by hand and ship twice a week with PostNL.</p></div><div><b>€4.95, or free from €75</b><p>One flat rate anywhere in the Netherlands.</p></div><div><b>30 days on faulty bottles</b><p>Corked or oxidised? We replace it or refund it.</p></div></section>`,
+<section class="band"><h2>The people who make it</h2><ul class="names">${producers.map(p => `<li><a href="/collections/${p.handle}/">${esc(p.name)}</a></li>`).join('')}</ul></section>
+<section class="band flush facts3"><div><b>Tuesday and Saturday</b><p>We pack every order by hand and ship twice a week with PostNL.</p></div><div><b>€4.95, or free from €75</b><p>One flat rate anywhere in the Netherlands.</p></div><div><b>30 days on faulty bottles</b><p>Corked or oxidised? We replace it or refund it.</p></div></section>`,
 });
 
 // Catalogue
@@ -140,11 +143,10 @@ const regions = [...new Set(products.map(p => p.region).filter(Boolean))].sort((
 const sorted = [...products].sort((a, b) => canBuy(b) - canBuy(a) || has(b.image) - has(a.image));
 page('/collections/', {
   title: 'Wines and olive oil', description: `All ${products.length} Spanish wines and olive oils from The Wine Hustle. Filter by type, region and price.`,
-  main: `<section class="band top"><h1>Wines and olive oil</h1><form class="filters" id="filters" role="search"><label>Search<input type="search" id="q" name="q" placeholder="Grape, winery, region" autocomplete="off"></label>
-<label>Type<select id="type" name="type"><option value="">All types</option>${Object.entries(KINDS).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select></label>
+  main: `<section class="band top"><h1>Wines and olive oil</h1><form id="filters" role="search"><fieldset class="chips"><legend>Type</legend>${[['', 'All'], ...Object.entries(KINDS)].map(([k, l], i) => `<label><input type="radio" id="type-${k || 'all'}" name="type" value="${k}"${i ? '' : ' checked'}><span>${esc(l)}</span></label>`).join('')}</fieldset><div class="filters"><label>Search<input type="search" id="q" name="q" placeholder="Grape, winery, region" autocomplete="off"></label>
 <label>Region<select id="region" name="region"><option value="">All regions</option>${regions.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('')}</select></label>
 <label>Sort by<select id="sort" name="sort"><option value="">Our order</option><option value="up">Price, low to high</option><option value="down">Price, high to low</option></select></label>
-<label class="check"><input type="checkbox" id="in" name="in" value="1"> In stock only</label></form><p id="found" role="status">${products.length} products</p><ul class="grid" id="list">${sorted.map(card).join('')}</ul>
+<label class="check"><input type="checkbox" id="in" name="in" value="1"> In stock only</label></div></form><p id="found" role="status">${products.length} products</p><ul class="shelf" id="list">${sorted.map(card).join('')}</ul>
 <div id="none" hidden><h2>Nothing matches that</h2><button class="btn" id="clear" type="button">Clear the filters</button></div></section>`,
 });
 
@@ -158,7 +160,7 @@ for (const p of producers) {
   const photo = has(p.image) && p.description;
   page(`/collections/${p.handle}/`, {
     title: p.name, image: p.image, description: text(p.description) || `Wines from ${p.name}, imported from Spain by The Wine Hustle.`,
-    main: `<section class="band top maker${photo ? ' two' : ''}"><div><h1>${esc(p.name)}</h1><div class="prose">${p.description}</div></div>${photo ? `<img src="/img/${p.image}" alt="${esc(p.name)}">` : ''}</section><section class="band flush">${p.description ? `<h2>From ${esc(p.name)}</h2>` : ''}<ul class="grid">${winesOf(p.handle).map(card).join('')}</ul></section>`,
+    main: `<section class="band top maker${photo ? ' two' : ''}"><div><h1>${esc(p.name)}</h1><div class="prose">${p.description}</div></div>${photo ? `<img src="/img/${p.image}" alt="${esc(p.name)}">` : ''}</section><section class="band flush">${p.description ? `<h2>From ${esc(p.name)}</h2>` : ''}<ul class="shelf">${winesOf(p.handle).map(card).join('')}</ul></section>`,
   });
 }
 
@@ -182,7 +184,7 @@ for (const p of products) {
     main: `<section class="product"><div class="shot k-${p.kind || 'none'}">${shot(p, true)}</div><div class="info"><p class="crumb"><a href="/collections/${maker.handle}/">${esc(maker.name)}</a></p><h1>${esc(p.name)}</h1>
 <form class="order" data-order>${chooser}${priced(p) ? `<p class="price">${euro(p.options[0].price)}</p>` : soldOut(p) ? '' : '<p class="price">Price soon</p>'}${action}</form>
 ${p.handle.startsWith('americo-verdejo') ? '<p class="offer">Take 6 and we knock €9 off your order.</p>' : ''}<dl>${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${p.description ? `<div class="prose">${p.description}</div>` : ''}</div></section>
-${more.length ? `<section class="band"><h2>More from ${esc(maker.name)}</h2><ul class="grid">${more.map(card).join('')}</ul></section>` : ''}`,
+${more.length ? `<section class="band"><h2>More from ${esc(maker.name)}</h2><ul class="shelf">${more.map(card).join('')}</ul></section>` : ''}`,
   });
 }
 
