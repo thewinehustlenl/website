@@ -76,11 +76,10 @@ ${has(LOGO) ? `<link rel="icon" href="/img/${LOGO}">` : ''}<meta name="theme-col
 <a class="cartlink" href="/cart/">Order <b data-count>0</b></a></header>
 <main id="main">${main}</main>
 <footer><div class="foot"><div><strong class="big">The Wine Hustle</strong><p>Spanish wine and olive oil, imported by Nicolás and Jose. Delivered across the Netherlands from Amsterdam.</p></div>
-<nav aria-label="Shop"><h2>Shop</h2><a href="/collections/">Wines</a><a href="/producers/">Wineries</a><a href="/cart/">Your order</a></nav>
+<nav aria-label="Shop"><h2>Shop</h2><a href="/collections/">Wines</a><a href="/producers/">Wineries</a><a href="/cart/">Your order</a><a href="/blogs/noticias/">Blog</a></nav>
 <nav aria-label="Help"><h2>Help</h2><a href="/policies/shipping-policy/">Shipping</a><a href="/policies/refund-policy/">Returns</a><a href="/pages/contact/">Contact</a></nav>
 <nav aria-label="Legal"><h2>Legal</h2><a href="/policies/terms-of-service/">Terms</a><a href="/policies/privacy-policy/">Privacy</a><a href="/policies/legal-notice/">Legal notice</a></nav></div>
 <p class="fine">You must be 18 or older to order. ID is checked on delivery. The Wine Hustle V.O.F., KvK 96200987, BTW NL867510699B01.</p></footer>
-<nav class="tabs" aria-label="Quick links">${[['/collections/', 'Wines', 'M9 2h6v7c0 2 3 3 3 7v5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-5c0-4 3-5 3-7ZM6 15h12'], ['/producers/', 'Wineries', 'M3 21V10l9-6 9 6v11ZM9 21v-7h6v7'], ['/pages/about-us/', 'Our story', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-9 16-9 16 0'], ['/cart/', 'Order', 'M3 8h18v13H3ZM3 8l3-5h12l3 5M9 12h6']].map(([h, l, d]) => `<a href="${h}"${url.startsWith(h) ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${l}${h === '/cart/' ? ' <b data-count>0</b>' : ''}</a>`).join('')}</nav>
 <dialog id="age" aria-labelledby="ageq"><div data-ask><h2 id="ageq">Are you 18 or older?</h2><p>We sell wine, so we have to ask.</p><button class="btn" data-yes>Yes, I'm 18 or older</button><button class="plain" data-no>No, I'm under 18</button></div>
 <div data-sorry hidden><h2>See you in a few years</h2><p>This shop is only for people aged 18 and over.</p></div></dialog>
 <p class="toast" role="status"></p><script type="module" src="/app.js"></script>${script ? `<script type="module" src="${script}"></script>` : ''}</body></html>`;

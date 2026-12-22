@@ -23,7 +23,7 @@ header nav{display:flex;gap:4px 24px;margin-left:auto;font:600 20px/1 var(--head
 header nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
 header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .cartlink{display:flex;align-items:center;gap:8px;min-height:44px;font:600 20px/1 var(--head);text-decoration:none}
-.cartlink b{background:var(--wine);color:var(--paper);min-width:28px;height:28px;padding:0 6px;border-radius:14px;display:grid;place-items:center;font-size:17px}
+.cartlink b{flex:none;background:var(--wine);color:var(--paper);min-width:28px;height:28px;padding:0 6px;border-radius:14px;display:grid;place-items:center;font-size:17px}
 
 .band{padding:clamp(40px,5.5vw,80px) var(--gut);max-width:1400px;margin:auto}.band.top{padding-top:clamp(28px,4vw,56px)}.band.flush{padding-top:0}
 .band>h2{margin-bottom:24px}
@@ -104,14 +104,14 @@ dialog::backdrop{background:#1a1a1ae0}dialog .btn,dialog .plain{width:100%;margi
 .tabs{display:none}
 
 /* Scroll story */
-#story{height:1450svh;position:relative}.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(#a9cfdc,#f8ead6 82%)}
+#wines{scroll-margin-top:56px}#story{height:1450svh;position:relative}.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(#a9cfdc,#f8ead6 82%)}
 .stage svg{position:absolute;top:0;max-width:none;overflow:visible}.world,.far{position:absolute;top:0;left:0;will-change:transform}.actors{left:0;pointer-events:none}
 .sun{position:absolute;width:clamp(60px,8vw,110px);aspect-ratio:1;margin-left:-4vw;border-radius:50%;background:#fbf3d8;border:3px solid #17110f}
 .night,.rain{position:absolute;inset:0;pointer-events:none;opacity:0}.night{background:#1b2344}.rain{background:repeating-linear-gradient(102deg,transparent 0 26px,#5f7c8c66 26px 28px,transparent 28px 61px)}
 .steps{list-style:none;margin:0;padding:0;position:absolute;z-index:2;left:var(--gut);top:92px;width:min(620px,calc(100vw - 2*var(--gut)))}
 .steps li{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}.steps li.on{opacity:1;transform:none}
 .steps h1,.steps h2{font-size:clamp(36px,4.6vw,60px)}.steps p{margin:8px 0 0;font-size:clamp(16px,1.4vw,19px);max-width:40ch}
-.tostore{position:absolute;z-index:3;right:var(--gut);bottom:24px}
+.tostore{position:absolute;z-index:3;left:var(--gut);bottom:24px}/* left, because Netlify's free plan puts its badge bottom right */
 .home .bar{display:none}.home header{position:absolute;left:0;right:0;top:0;background:none;border:0}
 @media(prefers-reduced-motion:reduce){.sun{display:none}#story{height:auto}.stage{position:relative;height:auto;padding:110px var(--gut) 480px}.steps{position:static;width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}.steps li{position:static;opacity:1;transform:none}.steps li:first-child{grid-column:1/-1}.steps h2{font-size:28px}}
 
@@ -122,11 +122,13 @@ dialog::backdrop{background:#1a1a1ae0}dialog .btn,dialog .plain{width:100%;margi
 header{flex-wrap:wrap;position:static}header nav{order:3;width:100%;margin:0;justify-content:space-between;gap:4px 14px}.cartlink{margin-left:auto}.product>.shot{top:0}}
 @media(max-width:640px){
 .shelf{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.card .shot{height:250px}.card .shot>*{height:215px}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--gut));padding:3px var(--gut)}.chips>*{flex:none}.chips legend{display:none}
-header nav{display:none!important}body{padding-bottom:64px}.tabs{position:fixed;inset:auto 0 0;z-index:7;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-top:2.5px solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}.tabs a{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;height:60px;font-size:13px;text-decoration:none}.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.tabs [aria-current]{color:var(--wine);font-weight:600}.tabs b{position:absolute;top:5px;left:calc(50% + 6px);min-width:19px;height:19px;border-radius:10px;background:var(--wine);color:#fff;font-size:12px;line-height:19px;text-align:center}
-.steps{top:11svh}.tostore{bottom:78px}.toast{bottom:78px}
+/* One slim bar that stays in reach: logo, the three places people go, and the order */
+header,.home header{position:sticky;top:0;flex-wrap:nowrap;gap:4px 14px;padding:4px var(--gut);background:var(--paper);border-bottom:2.5px solid var(--ink)}.home header{position:fixed}.brand span,header nav a:nth-child(n+4){display:none}header nav{order:0;width:auto;flex:1;justify-content:space-around}.cartlink{font-size:18px;margin:0}
+.steps{top:12svh}.tostore{bottom:16px}.toast{bottom:64px}
 .makers,.posts,.two,.product,.facts3{grid-template-columns:minmax(0,1fr)}
-header nav{font-size:18px}.brand{font-size:23px}.brand img{width:40px;height:40px}
+header nav{font-size:18px}.brand img{width:40px;height:40px}
 .product>.shot{position:relative;height:380px;padding-bottom:22px;border-right:0;border-bottom:2.5px solid var(--ink)}.product>.shot::before{height:24px}.info{padding:24px 16px 40px}.foot{grid-template-columns:1fr 1fr}
 #lines li{grid-template-columns:56px 1fr auto}#lines img,.dot{width:56px;height:56px}#lines li div{grid-column:2/-1}#lines input{grid-column:2;width:84px}#lines .plain{grid-column:2/-1;justify-self:start;padding:0}}
 
 #sums dd,#sums b,#sums span:last-child{white-space:nowrap}
+footer{padding-bottom:76px}
