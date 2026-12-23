@@ -31,7 +31,7 @@ export function suggest(answers, list = wines, n = 3) {
   return { exact: top === full, wines: chosen.filter(w => w.score >= top - WEIGHT.extra) };
 }
 
-export function start(box, { sync, saved, keep }) {
+export function start(box, { sync, saved, keep, canBuy }) {
   let answers = saved || {}, step = saved ? QUESTIONS.length : 0;
   const button = (cls, words, run) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = words; b.onclick = run; return b; };
   const go = (next, focus = true) => { step = next; show(focus); };
@@ -45,7 +45,7 @@ export function start(box, { sync, saved, keep }) {
       part.append(count, title, choices);
       if (step) foot.append(button('plain', 'Back', () => go(step - 1)));
     } else {
-      const { exact, wines: found } = suggest(answers), ul = document.createElement('ul');
+      const { exact, wines: found } = suggest(answers, wines.filter(w => canBuy(w.id))), ul = document.createElement('ul');
       title.textContent = exact ? (found.length > 1 ? 'I would open one of these' : 'I would open this one') : 'Nothing fits all of that, but these come close';
       ul.className = 'advice'; ul.innerHTML = found.map(w => w.html).join(''); // made by build.mjs from our own data
       part.append(title, ul);

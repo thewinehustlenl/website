@@ -1455,6 +1455,7 @@
       {
         "id": "miluma-extra-virgin-olive-oil-5l--3-pack",
         "label": "3-Pack",
+        "units": 3,
         "price": 14250,
         "stock": 0
       }
@@ -1501,6 +1502,7 @@
       {
         "id": "miluma-extra-virgin-olive-oil-early-harvest-5l--3-pack",
         "label": "3-Pack",
+        "units": 3,
         "price": 18000,
         "stock": 0
       }

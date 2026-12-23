@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#5c1f2b">
+<title>Stock de vinos</title>
+<link rel="icon" href="/img/logo-twh-web.webp">
+<link rel="stylesheet" href="/almacen/almacen.css">
+</head>
+<body>
+<section id="login" hidden><form id="lf">
+  <h1>Stock de vinos</h1>
+  <p>The Wine Hustle</p>
+  <input type="text" name="username" value="almacen" autocomplete="username" hidden>
+  <label>Contraseña<input id="lClave" type="password" autocomplete="current-password" required></label>
+  <p id="lErr" role="alert"></p>
+  <button class="btn">Entrar</button>
+</form></section>
+
+<div id="app" hidden>
+<header><div class="wrap">
+  <h1>Stock de vinos</h1>
+  <p class="sub">The Wine Hustle · cajas y botellas en almacén</p>
+  <div class="kpis">
+    <div class="kpi"><b id="kCajas">–</b><span>cajas en stock</span></div>
+    <div class="kpi"><b id="kCoste">–</b><span id="kCosteL">valor del stock (lo que pagamos)</span></div>
+    <div class="kpi al"><b id="kAl">–</b><span>vinos bajo mínimo</span></div>
+  </div>
+</div></header>
+<nav class="tabs"><div class="wrap"><button class="tab" data-v="stock" aria-pressed="true">Stock</button><button class="tab" data-v="clientes" aria-pressed="false">Clientes</button><button class="tab" data-v="tienda" aria-pressed="false">Tienda online</button></div></nav>
+<div class="bar"><div class="wrap">
+  <input id="q" type="search" placeholder="Buscar vino o bodega" aria-label="Buscar vino o bodega">
+  <div class="chips" role="group" aria-label="Filtro">
+    <button class="chip" data-f="all" aria-pressed="true">Todos</button>
+    <button class="chip" data-f="stock" aria-pressed="false">Con stock</button>
+    <button class="chip" data-f="alert" aria-pressed="false">Bajo mínimo</button>
+    <button class="chip" data-f="watch" aria-pressed="false">Con alerta</button>
+  </div>
+  <button class="btn" id="mov">Entrada / salida</button>
+  <button class="btn ghost" id="add">Añadir vino</button>
+</div></div>
+
+<main>
+<p id="status" class="wrap" role="status"></p>
+<div class="wrap grid" id="stockView">
+  <section><div id="list"></div></section>
+  <aside>
+    <h3>Alertas</h3>
+    <div id="alerts" class="alerts"></div>
+    <p class="note">Activa la campana de un vino para avisar cuando baje del mínimo (5 cajas por defecto).</p>
+    <h3>Últimos movimientos</h3>
+    <div id="moves"></div>
+  </aside>
+</div>
+<section id="clientesView" class="wrap" hidden>
+  <div class="ctop">
+    <h2 class="vh">¿Quién se lleva qué?</h2>
+    <div class="per">
+      <div class="chips" role="group" aria-label="Periodo"><button class="chip" data-p="mes" aria-pressed="true">Mes</button><button class="chip" data-p="ano" aria-pressed="false">Año</button></div>
+      <button class="ic" id="pPrev" aria-label="Periodo anterior">‹</button><b id="pLbl"></b><button class="ic" id="pNext" aria-label="Periodo siguiente">›</button>
+    </div>
+  </div>
+  <div class="chips" id="cFil" role="group" aria-label="Cliente"></div>
+  <div class="ckpis"><div><b id="sBot">0</b><span>botellas entregadas</span></div><div><b id="sCaj">0</b><span>cajas (equivalentes)</span></div><div><b id="sVal">0 €</b><span>valor a coste</span></div><div><b id="sN">0</b><span>entregas</span></div></div>
+  <div class="cgrid">
+    <div><h3 id="h1">Por cliente</h3><div id="bCli" class="bars"></div><h3 id="hMes">Por mes</h3><div id="bMes" class="bars"></div></div>
+    <div><h3>Vinos más pedidos</h3><div id="bVin" class="bars"></div></div>
+  </div>
+  <h3>Entregas del periodo</h3>
+  <div id="sList"></div>
+  <form id="cAdd" class="cadd"><input id="cNew" maxlength="100" placeholder="Nombre del nuevo cliente" aria-label="Nombre del nuevo cliente"><button class="btn ghost">Añadir cliente</button></form>
+</section>
+<section id="tiendaView" class="wrap" hidden>
+  <h2 class="vh" id="tTit"></h2>
+  <p id="tTxt"></p>
+  <button class="btn" id="tBtn"></button>
+  <h3>Vinos de la web</h3>
+  <p class="note">Lo que un cliente puede comprar ahora mismo. Para unir un vino, tócalo en la pestaña Stock y elige su nombre en la web.</p>
+  <div id="tList"></div>
+  <h3>Copias</h3>
+  <p class="note">La copia lleva vinos, clientes, costes y movimientos. Guárdala en un sitio privado.</p>
+  <div class="cadd"><button class="btn ghost" id="copia">Descargar una copia</button><label class="btn ghost file">Traer datos de un archivo<input id="archivo" type="file" accept=".json,application/json"></label><button class="btn ghost" id="salir">Cerrar sesión</button></div>
+</section>
+</main>
+</div>
+
+<dialog id="dlg"><form id="f">
+  <h2 id="fT">Editar vino</h2>
+  <label class="full">Vino<input id="fNombre" required></label>
+  <label>Bodega<input id="fBodega" required list="bodegas"></label>
+  <label>Denominación<input id="fDO"></label>
+  <label>Formato<input id="fFormato" placeholder="75 cl"></label>
+  <label>Botellas por caja<input id="fPorCaja" type="number" min="1" step="1" inputmode="numeric"></label>
+  <label>Precio de compra (€/bot.)<input id="fCompra" type="number" min="0" step="0.01" inputmode="decimal" placeholder="sin definir"></label>
+  <label>Coste (€/bot.)<input id="fCoste" type="number" min="0" step="0.01" inputmode="decimal" placeholder="compra + gastos"></label>
+  <label>Cajas en stock<input id="fCajas" type="number" min="0" step="1" inputmode="numeric"></label>
+  <label>Botellas sueltas<input id="fSueltas" type="number" min="0" step="1" inputmode="numeric"></label>
+  <label class="chk"><input id="fAlerta" type="checkbox">Avisar si baja de</label>
+  <label>Mínimo de cajas<input id="fMin" type="number" min="0" step="1" inputmode="numeric"></label>
+  <label class="full">Se vende en la web como<select id="fWeb"></select></label>
+  <label class="full">Nota del ajuste (opcional)<input id="fNota" placeholder="p. ej. recuento de almacén"></label>
+  <div class="acts">
+    <button type="button" class="btn ghost sp" id="fDel">Eliminar</button>
+    <button type="button" class="btn ghost" id="fCancel">Cancelar</button>
+    <button type="submit" class="btn" id="fSave">Guardar</button>
+  </div>
+</form></dialog>
+<dialog id="mdlg"><form id="mf">
+  <h2>Entrada o salida</h2>
+  <div class="mvTipo" role="group" aria-label="Tipo"><button type="button" class="chip" data-t="entrada" aria-pressed="true">Entrada</button><button type="button" class="chip" data-t="salida" aria-pressed="false">Salida</button></div>
+  <div class="full pick"><label for="mBusca">Vino</label>
+    <input id="mBusca" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="mList" placeholder="Escribe vino, bodega o zona (p. ej. ribera, godello…)">
+    <ul id="mList" role="listbox" hidden></ul>
+    <input type="hidden" id="mVino">
+  </div>
+  <label>Cajas<input id="mCajas" type="number" min="0" step="1" inputmode="numeric" value="0"></label>
+  <label>Botellas sueltas<input id="mBot" type="number" min="0" step="1" inputmode="numeric" value="0"></label>
+  <div class="full pick" id="mCliW" hidden><span>Cliente</span><div id="mCli" role="group" aria-label="Cliente"></div>
+    <div id="mNewW" class="cadd" hidden><input id="mNew" maxlength="100" placeholder="Nombre del cliente nuevo" aria-label="Nombre del cliente nuevo"><button type="button" class="btn ghost" id="mNewOk">Crear y elegir</button></div></div>
+  <label class="full">Nota (opcional)<input id="mNota" placeholder="p. ej. pedido restaurante, albarán 123"></label>
+  <p class="note full" id="mRes"></p>
+  <div class="acts"><button type="button" class="btn ghost" id="mCancel">Cancelar</button><button type="submit" class="btn" id="mSave">Guardar</button></div>
+</form></dialog>
+<datalist id="bodegas"></datalist>
+<div id="toast" role="status"></div>
+<script type="module" src="/almacen/almacen.js"></script>
+</body>
+</html>
