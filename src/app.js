@@ -125,3 +125,16 @@ if (pay) {
 }
 if (document.body.classList.contains('thanks')) { cart = {}; save(); }
 count();
+
+// Producers: each one fades in as it scrolls into view, picture first and name after. The delays are in the CSS.
+const faces = document.querySelector('.faces');
+if (faces && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  faces.classList.add('waiting');
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    seen.unobserve(e.target);
+    const show = () => e.target.classList.add('in'), img = e.target.querySelector('img');
+    if (img && !img.complete) { img.onload = img.onerror = show; } else show();
+  }), { rootMargin: '0px 0px -12% 0px', threshold: .15 });
+  faces.querySelectorAll('li').forEach(li => seen.observe(li));
+}
