@@ -100,7 +100,7 @@ ${has(LOGO) ? `<link rel="icon" href="/img/${LOGO}">` : ''}<meta name="theme-col
 <body class="${cls}"><a class="skip" href="#main">Skip to content</a>
 ${NEWS_BAR}
 <header><a class="brand" href="/">${has(LOGO) ? `<img src="/img/${LOGO}" alt="" width="48" height="48">` : ''}<span>The Wine Hustle</span></a>
-<nav aria-label="Main">${NAV.map(([h, l]) => `<a href="${h}"${url.startsWith(h) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
+<nav aria-label="Main">${NAV.map(([h, l]) => `<a href="${h}"${(/^\/collections\/./.test(url) ? h === '/producers/' : url.startsWith(h)) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
 <a class="cartlink" href="/cart/">Order <b data-count>0</b></a></header>
 <main id="main">${main}</main>
 <footer><div class="foot"><div><strong class="big">The Wine Hustle</strong><p>Spanish wine and olive oil, imported by Nicolás and Jose. Delivered across the Netherlands from Amsterdam.</p></div>
@@ -195,7 +195,7 @@ page('/collections/', {
 page('/producers/', {
   title: 'Wineries', description: 'The Spanish wineries and olive oil producers behind The Wine Hustle.',
   main: `<section class="band top"><h1>The people who make it</h1><ul class="makers">${alphabetical.filter(p => p.description).map(p => `<li><a href="/collections/${p.handle}/">${face(p)}<b>${esc(p.name)}</b></a><p>${esc(text(p.description.match(/<strong>([\s\S]*?)<\/strong>/)?.[1] || ''))}</p></li>`).join('')}</ul>
-<h2>Also on our shelves</h2><ul class="names">${alphabetical.filter(p => !p.description).map(p => `<li><a href="/collections/${p.handle}/">${esc(p.name)}</a></li>`).join('')}</ul></section>`,
+${alphabetical.every(p => p.description) ? '' : `<h2>Also on our shelves</h2><ul class="names">${alphabetical.filter(p => !p.description).map(p => `<li><a href="/collections/${p.handle}/">${esc(p.name)}</a></li>`).join('')}</ul>`}</section>`,
 });
 for (const p of producers) {
   const photo = has(p.image) && p.description;
