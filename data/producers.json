@@ -38,7 +38,7 @@
   {
     "handle": "el-mas-ferrer",
     "name": "El Mas Ferrer",
-    "image": null,
+    "image": "producer-el-mas-ferrer.webp",
     "description": ""
   },
   {
@@ -50,7 +50,7 @@
   {
     "handle": "atalaque",
     "name": "Atalaque",
-    "image": null,
+    "image": "producer-atalaque.webp",
     "description": ""
   },
   {
@@ -62,19 +62,19 @@
   {
     "handle": "sopla-levante",
     "name": "Sopla Levante",
-    "image": null,
+    "image": "producer-sopla-levante.webp",
     "description": ""
   },
   {
     "handle": "sentencia",
     "name": "Sentencia",
-    "image": null,
+    "image": "producer-sentencia.webp",
     "description": ""
   },
   {
     "handle": "vinadores-de-castilla",
     "name": "Viñadores de Castilla",
-    "image": null,
+    "image": "producer-vinadores-de-castilla.webp",
     "description": ""
   },
   {
@@ -86,19 +86,19 @@
   {
     "handle": "edra",
     "name": "Edra",
-    "image": null,
+    "image": "producer-edra.webp",
     "description": ""
   },
   {
     "handle": "heretat-mascorrubi",
     "name": "Heretat Mascorrubí",
-    "image": null,
+    "image": "producer-heretat-mascorrubi.webp",
     "description": ""
   },
   {
     "handle": "bodegas-navarro",
     "name": "Bodegas Navarro",
-    "image": null,
+    "image": "producer-bodegas-navarro.webp",
     "description": ""
   },
   {
