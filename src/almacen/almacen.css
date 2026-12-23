@@ -7,7 +7,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--alert);outline-offset:2px}
-header{background:var(--wine);color:#fff;padding:28px 16px 0}
+header{background:var(--wine);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 16px 0}
 .wrap{max-width:1240px;margin:0 auto}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}
 h3{font-size:19px;margin:22px 0 8px}
@@ -22,7 +22,7 @@ h3{font-size:19px;margin:22px 0 8px}
 .tab{height:48px;padding:0 20px;border:0;background:none;color:#f2c9d2;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
 .tab[aria-pressed=true]{color:#fff;border-bottom-color:#fff}
 .tab:focus-visible{outline-color:#fff;outline-offset:-4px}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:max(12px,env(safe-area-inset-top)) 16px 12px}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #q{flex:1 1 220px;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--rose)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -103,6 +103,6 @@ label.chk input{width:22px;height:22px}
 #login{min-height:100dvh;display:grid;place-items:center;padding:16px;background:var(--wine)}
 #login form{width:min(400px,100%);background:var(--bg);border-radius:14px;padding:28px;display:grid;gap:14px}
 #login h1{font-size:32px;margin:0}#login p{margin:0;color:var(--mut)}#login #lErr{color:var(--alert)}#lErr:empty{display:none}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:92vw;z-index:20}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:92vw;z-index:20}
 #toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}

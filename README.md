@@ -31,6 +31,7 @@ El envío y la oferta del Verdejo están en `lib/pricing.mjs`.  El sumiller reco
 - **Devoluciones:** un reembolso en Stripe no devuelve botellas. Apunta una entrada.
 - **Pagos de prueba:** con la clave de prueba de Stripe también se restan, con la nota "PRUEBA".
 - **Copias:** antes del primer cambio de cada día se guarda una copia (`copias/AAAA-MM-DD` en Blobs). También se puede descargar una desde la página.
+- **Como app:** se puede instalar en el móvil y en el ordenador desde el navegador (`app.webmanifest`).
 - **Vista previa:** las versiones de prueba de Netlify usan un stock aparte.
 
 Para traer los datos de la app antigua: `scripts/traspaso.mjs`, que une cada vino con la web según `data/stock-links.json`. El archivo que crea lleva costes y clientes: no lo guardes en el repositorio.
