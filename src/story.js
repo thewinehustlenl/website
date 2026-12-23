@@ -346,7 +346,7 @@ function paint(q) {
   root.classList.toggle('dimhead', q > .3);
 }
 function size() {
-  W = stage.clientWidth; H = stage.clientHeight; S = still ? .7 : Math.min(H / 900, W / 640); lift = W <= 640 ? 14 : 0;
+  W = stage.clientWidth; H = stage.clientHeight; S = still ? .7 : Math.min(H / 900, W / 640); lift = W <= 640 ? 58 : 0; // on a phone two buttons sit under the road
   const put = (el, x, w) => { el.style.left = `${x * S}px`; el.style.width = `${w * S}px`; el.style.height = `${900 * S}px`; };
   scenes.forEach((el, i) => put(el, SCENES[i][0], SCENES[i][1])); put(far, -900, 6700); actors.setAttribute('width', W); actors.setAttribute('height', H);
 }

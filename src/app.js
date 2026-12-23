@@ -184,3 +184,21 @@ if (contact) contact.addEventListener('submit', async e => {
   } catch { say.className = 'bad'; say.textContent = `Your message was not sent. Please email us at ${mail}.`; }
   send.disabled = false;
 });
+
+// Sommelier: loaded the first time somebody opens it. The answers stay for this visit, so the wines are still there on the next page.
+const ask = $('.ask'), sommelier = $('#sommelier');
+if (ask) {
+  const saved = () => { try { return JSON.parse(sessionStorage.getItem('twh-sommelier')); } catch { return null; } };
+  const keep = a => { try { a ? sessionStorage.setItem('twh-sommelier', JSON.stringify(a)) : sessionStorage.removeItem('twh-sommelier'); } catch { /* works without it */ } };
+  const open = on => { if (on) sommelier.show(); else { sommelier.close(); ask.focus({ preventScroll: true }); } ask.setAttribute('aria-expanded', on); };
+  let ready = false;
+  ask.onclick = async () => {
+    if (sommelier.open) return open(false);
+    const talk = $('.talk', sommelier); open(true);
+    if (ready) return;
+    try { const { start } = await import('/sommelier.js'); start(talk, { sync: count, saved: saved(), keep }); ready = true; }
+    catch { talk.textContent = 'The sommelier did not load. Please try again.'; }
+  };
+  $('.close', sommelier).onclick = () => open(false);
+  sommelier.addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+}

@@ -44,12 +44,13 @@ ${words.map((t, i) => `<text x="50" y="${words.length > 1 ? 178 + i * 14 : 186}"
 const shot = (p, eager) => has(p.image)
   ? `<img src="/img/${p.image}" alt="${esc(`${p.name}, ${by[p.producer].name}`)}"${eager ? '' : ' loading="lazy"'}>` : bottle(p.kind, by[p.producer].name);
 
+const stepper = p => `<span class="step" data-step="${p.options[0].id}"><button type="button" data-less aria-label="One less ${esc(p.name)}" hidden>−</button><output hidden></output><button type="button" data-more aria-label="Add ${esc(p.name)} to your order">Add</button></span>`;
 const card = p => {
   const o = p.options[0], buy = canBuy(p), soon = !priced(p) && !soldOut(p), maker = by[p.producer].name;
   const search = `${p.name} ${maker} ${p.region} ${p.facts.map(f => f[1]).join(' ')}`;
   const action = !buy ? `<span class="out">${soon ? 'Coming soon' : 'Sold out'}</span>`
     : p.options.length > 1 ? `<a class="btn small" href="/products/${p.handle}/">Choose</a>`
-    : `<span class="step" data-step="${o.id}"><button type="button" data-less aria-label="One less ${esc(p.name)}" hidden>−</button><output hidden></output><button type="button" data-more aria-label="Add ${esc(p.name)} to your order">Add</button></span>`;
+    : stepper(p);
   return `<li class="card" data-kind="${p.kind || ''}" data-region="${esc(p.region)}" data-price="${o.price}" data-in="${buy ? 1 : 0}" data-text="${esc(search)}">
 <a class="shot k-${p.kind || 'none'}" href="/products/${p.handle}/" tabindex="-1" aria-hidden="true">${shot(p)}</a>
 <h3><a href="/products/${p.handle}/">${esc(p.name)}</a></h3><p class="by">${esc(maker)}${p.region ? `<br>${esc(p.region)}` : ''}</p>
@@ -80,6 +81,10 @@ const DRAWER = `<dialog id="drawer" aria-labelledby="drawer-title"><div class="p
 const NAV = [['/collections/', 'Wines'], ['/producers/', 'Wineries'], ['/pages/about-us/', 'Our story'], ['/blogs/noticias/', 'Blog'], ['/pages/contact/', 'Contact']];
 const LOGO = 'logo-twh-web.webp';
 const written = [];
+// The sommelier: a button on every page. The questions are in src/sommelier.js and what it knows about each wine in data/sommelier.json.
+const SOMMELIER = `<button class="ask" type="button" aria-expanded="false" aria-controls="sommelier">${has(LOGO) ? `<img src="/img/${LOGO}" alt="" width="44" height="44">` : ''}<span><i>Virtual </i>sommelier</span></button>
+<dialog id="sommelier" aria-labelledby="som-title"><div class="top"><h2 id="som-title">Virtual sommelier</h2><button class="close" type="button" aria-label="Close the sommelier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="talk"></div></dialog>`;
+
 function page(url, { title, description, main, data, image, index = true, cls = '', script }) {
   const full = url === '/' ? 'The Wine Hustle | Spanish wine, direct from the wineries' : `${title} | The Wine Hustle`;
   const short = description.length > 158 ? description.slice(0, 155).replace(/\s+\S*$/, '') + '…' : description;
@@ -103,7 +108,7 @@ ${NEWS_BAR}
 <p class="fine">You must be 18 or older to order. ID is checked on delivery. The Wine Hustle V.O.F., KvK 96200987, BTW NL867510699B01.</p></footer>
 <dialog id="age" aria-labelledby="ageq"><div data-ask><h2 id="ageq">Are you 18 or older?</h2><p>We sell wine, so we have to ask.</p><button class="btn" data-yes>Yes, I'm 18 or older</button><button class="plain" data-no>No, I'm under 18</button></div>
 <div data-sorry hidden><h2>See you in a few years</h2><p>This shop is only for people aged 18 and over.</p></div></dialog>
-${url === '/cart/' ? '' : DRAWER}
+${url === '/cart/' ? '' : DRAWER}${url === '/cart/' || cls === 'thanks' ? '' : SOMMELIER}
 <p class="toast" role="status"></p><script type="module" src="/app.js"></script>${script ? `<script type="module" src="${script}"></script>` : ''}</body></html>`;
   const file = url.endsWith('.html') ? `dist${url}` : `dist${url}index.html`;
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -117,6 +122,7 @@ fs.cpSync('static', 'dist', { recursive: true });
 fs.copyFileSync('src/style.css', 'dist/style.css');
 fs.copyFileSync('src/app.js', 'dist/app.js');
 fs.copyFileSync('src/story.js', 'dist/story.js');
+fs.copyFileSync('src/sommelier.js', 'dist/sommelier.js');
 fs.copyFileSync('lib/pricing.mjs', 'dist/pricing.js');
 
 // The one catalogue that both the cart and the payment function read.
@@ -127,6 +133,15 @@ fs.writeFileSync('lib/catalogue.generated.mjs', `// Made by build.mjs from data/
 const forCart = Object.fromEntries(products.flatMap(p => p.options.map(o => [o.id,
   { ...options[o.id], stock: limitOf(o), url: `/products/${p.handle}/`, image: has(p.image) ? `/img/${p.image}` : null }])));
 fs.writeFileSync('dist/catalogue.js', `export const options = ${JSON.stringify(forCart)};\n`);
+
+// What the sommelier can suggest: only wines that can be bought when the site is published.
+const advice = read('sommelier').flatMap(a => {
+  const p = products.find(x => x.handle === a.handle);
+  if (!p || !canBuy(p)) return [];
+  const html = `<li><a class="pic" href="/products/${p.handle}/" tabindex="-1" aria-hidden="true">${shot(p)}</a><div><h3><a href="/products/${p.handle}/">${esc(p.name)}</a></h3><p class="by">${esc(by[p.producer].name)}, ${esc(p.region)}</p><p>${esc(a.why)}</p><p class="with">Good with ${esc(a.food)}.</p><div class="buy"><span class="price">${euro(p.options[0].price)}</span>${stepper(p)}</div></div></li>`;
+  return [{ maker: p.producer, price: p.options[0].price, meals: a.meals, styles: a.styles, extras: a.extras, html }];
+});
+fs.writeFileSync('dist/sommelier-wines.js', `export const wines = ${JSON.stringify(advice)};\n`);
 
 // Home
 const picks = ['canibal-tinto-bodega-malvajio', 'castes-nobres-alan-de-val', 'zumbral-bodegas-dimobe', 'americo-roble-espanol-bodegas-diez-gomez',
