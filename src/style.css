@@ -60,7 +60,7 @@ input,select,textarea{font:16px/1.2 Inter,sans-serif;min-height:48px;padding:10p
 .waiting .in img,.waiting .in .noimg{opacity:1;transform:none;transition:opacity 1s ease-out var(--wait),transform 1.2s cubic-bezier(.16,1,.3,1) var(--wait)}
 .waiting .in div{opacity:1;transform:none;transition:opacity .8s ease-out calc(var(--wait) + .35s),transform 1s cubic-bezier(.16,1,.3,1) calc(var(--wait) + .35s)}
 .makers a,.posts a{text-decoration:none;display:block}
-.makers img,.posts img,.noimg{width:100%;aspect-ratio:4/3;object-fit:cover}
+.makers img,.posts img,.noimg{width:100%;aspect-ratio:4/3;object-fit:cover}.makers img{aspect-ratio:1}
 .noimg{display:grid;place-items:center;background:#e6c6c3;padding:16px;overflow:hidden}.noimg .drawn{height:100%;min-height:0}
 .makers b,.posts b{display:block;font:600 26px/1.1 var(--head);margin-top:14px}.makers a:hover b,.posts a:hover b{text-decoration:underline}
 .makers p,.posts p{margin:6px 0 0;color:var(--soft)}
