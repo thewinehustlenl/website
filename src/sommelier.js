@@ -15,12 +15,14 @@ const fits = {
 const WEIGHT = { meal: 4, style: 3, extra: 2 };
 
 // Best matches first, preferring a different winery when two wines fit equally well.
+// Equal wines take turns: answers.luck is picked once per conversation, so the same answers do not always give the same three.
+const turn = (i, luck) => { const x = Math.sin((i + 1) * 12.9898 + luck * 78.233) * 43758.5453; return x - Math.floor(x); };
 export function suggest(answers, list = wines, n = 3) {
   const asked = Object.keys(WEIGHT).filter(k => answers[k]);
-  const left = list.map(w => ({ ...w, score: asked.reduce((s, k) => s + (fits[k](w, answers[k]) ? WEIGHT[k] : 0), 0) }));
+  const left = list.map((w, i) => ({ ...w, luck: turn(i, answers.luck || 0) * .4, score: asked.reduce((s, k) => s + (fits[k](w, answers[k]) ? WEIGHT[k] : 0), 0) }));
   const full = asked.reduce((s, k) => s + WEIGHT[k], 0), chosen = [];
   while (chosen.length < n && left.length) {
-    const value = w => w.score - (chosen.some(c => c.maker === w.maker) ? .5 : 0);
+    const value = w => w.score + w.luck - (chosen.some(c => c.maker === w.maker) ? .5 : 0);
     const best = left.reduce((a, b) => value(b) > value(a) ? b : a);
     chosen.push(best); left.splice(left.indexOf(best), 1);
   }
@@ -39,7 +41,7 @@ export function start(box, { sync, saved, keep }) {
     if (step < QUESTIONS.length) {
       const { key, ask, answers: list } = QUESTIONS[step], count = document.createElement('p'), choices = document.createElement('div');
       count.className = 'count'; count.textContent = `Question ${step + 1} of ${QUESTIONS.length}`; title.textContent = ask; choices.className = 'choices';
-      choices.append(...list.map(([value, words]) => button('pick', words, () => { answers = { ...answers, [key]: value }; if (step === QUESTIONS.length - 1) keep(answers); go(step + 1); })));
+      choices.append(...list.map(([value, words]) => button('pick', words, () => { answers = { luck: Math.random(), ...answers, [key]: value }; if (step === QUESTIONS.length - 1) keep(answers); go(step + 1); })));
       part.append(count, title, choices);
       if (step) foot.append(button('plain', 'Back', () => go(step - 1)));
     } else {

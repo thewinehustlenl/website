@@ -1549,8 +1549,29 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Cava"
+      ],
+      [
+        "Grapes",
+        "Macabeo, Xarel·lo, Parellada"
+      ],
+      [
+        "Style",
+        "Dry cava, Brut Reserva"
+      ],
+      [
+        "Serve at",
+        "6–8°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Cava for a Friday, not only for New Year.</strong> The three classic grapes, second fermentation in the bottle, and no big brand behind it. Just a family in Subirats.</p>\n<p>Macabeo, Xarel·lo and Parellada. Dry, fresh and fruity, with ripe white fruit, citrus and fine bubbles. It works from the first olive to the main course.</p>\n<p><em>Serve at 6–8°C. Great with seafood, fish, white meat, fresh pasta and anything salty.</em></p>\n\n<p><strong>El Mas Ferrer</strong> is a family house in Subirats, in the heart of cava country, run by the Ferrer family.</p>"
   },
   {
     "handle": "gran-reserva-segle-xxi-el-mas-ferrer",
@@ -1568,14 +1589,43 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Cava"
+      ],
+      [
+        "Grapes",
+        "Macabeo, Xarel·lo, Parellada"
+      ],
+      [
+        "Style",
+        "Extra brut cava, Gran Reserva"
+      ],
+      [
+        "Ageing",
+        "At least 30 months on lees"
+      ],
+      [
+        "ABV",
+        "11.5%"
+      ],
+      [
+        "Serve at",
+        "6–8°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>What cava becomes when nobody is in a hurry.</strong> At least 30 months in the bottle, on its lees, before it leaves the cellar. This is the one to open when the evening matters.</p>\n<p>Macabeo, Xarel·lo and Parellada, made as an extra brut, so very dry. Golden yellow, with brioche, yellow plum and a hint of bergamot. The bubbles are soft but firm.</p>\n<p><em>Serve at 6–8°C. Try it with oysters, seafood, roast chicken or a good toast.</em></p>\n\n<p><strong>El Mas Ferrer</strong> is a family house in Subirats, in the heart of cava country, run by the Ferrer family.</p>"
   },
   {
     "handle": "tg-altos-del-enebro",
     "name": "TG",
     "producer": "altos-del-enebro",
-    "kind": null,
+    "kind": "red",
     "region": "DO Ribera del Duero",
     "size": "750ml",
     "image": "img-0580.webp",
@@ -1587,14 +1637,43 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Ribera del Duero"
+      ],
+      [
+        "Grape",
+        "100% Tempranillo"
+      ],
+      [
+        "Style",
+        "Young red with a touch of oak"
+      ],
+      [
+        "Ageing",
+        "Over 5 months in French and American oak"
+      ],
+      [
+        "ABV",
+        "14.5%"
+      ],
+      [
+        "Serve at",
+        "14–16°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Ribera del Duero without the heavy boots.</strong> All Tempranillo, all fruit, with just enough oak to give it shape. The initials belong to Tomás González, the father of the man who makes it.</p>\n<p>100% Tempranillo from vines over 15 years old, fermented with its own yeasts and given around five months in barrel, mostly French. Bright red with a violet edge. Strawberry and cherry come first, then a little cocoa and wild scrub. Fresh, round and very easy to finish.</p>\n<p><em>Serve at 14–16°C. Great with charcuterie, grilled meat, pasta and semi-cured cheese.</em></p>\n\n<p><strong>One man and a lot of altitude.</strong> Altos del Enebro is the project of winemaker Rodrigo González. It is based in the village of Milagros, in Burgos, with vines close to 1,000 metres up.</p>"
   },
   {
     "handle": "milagros-altos-del-enebro",
     "name": "Milagros",
     "producer": "altos-del-enebro",
-    "kind": null,
+    "kind": "red",
     "region": "DO Ribera del Duero",
     "size": "750ml",
     "image": "img-0582.webp",
@@ -1606,8 +1685,37 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Ribera del Duero"
+      ],
+      [
+        "Grape",
+        "100% Tempranillo"
+      ],
+      [
+        "Style",
+        "Oak-aged red"
+      ],
+      [
+        "Ageing",
+        "Around 15 months in oak, mostly French"
+      ],
+      [
+        "ABV",
+        "14.5%"
+      ],
+      [
+        "Serve at",
+        "16–17°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Named after a village called Miracles.</strong> That is what Milagros means, and it is where this wine is made. Same grape as the TG, but with older vines and a longer sleep in oak.</p>\n<p>100% Tempranillo from the winery's own plots in Pardilla and Milagros, over 25 years old and close to 1,000 metres up. It ages for a bit over a year in oak, mostly French. Deep and dark in the glass, with blackberry, thyme, cocoa and liquorice, fine tannins and a mineral finish.</p>\n<p><em>Serve at 16–17°C. Made for roasts, stews, game and cured cheeses.</em></p>\n\n<p><strong>One man and a lot of altitude.</strong> Altos del Enebro is the project of winemaker Rodrigo González. It is based in the village of Milagros, in Burgos, with vines close to 1,000 metres up.</p>"
   },
   {
     "handle": "hoyuelos-blanco-altos-del-enebro",
@@ -1625,14 +1733,35 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Ribera del Duero"
+      ],
+      [
+        "Grape",
+        "100% Albillo Mayor"
+      ],
+      [
+        "Style",
+        "White, aged on its lees"
+      ],
+      [
+        "Serve at",
+        "9–12°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Yes, Ribera del Duero makes white wine too.</strong> Very little of it, and from a grape most people have never heard of: Albillo Mayor. If you think you know Ribera, start here.</p>\n<p>100% Albillo Mayor from old vines, with time on its lees in French oak and steel. Orange blossom, citrus and mountain herbs on the nose. Full and textured in the mouth, with white flowers, lemon and a fresh, balsamic finish.</p>\n<p><em>Serve at 9–12°C. Great with baked fish, seafood, roast chicken and creamy rice.</em></p>\n\n<p><strong>One man and a lot of altitude.</strong> Altos del Enebro is the project of winemaker Rodrigo González. It is based in the village of Milagros, in Burgos, with vines close to 1,000 metres up.</p>"
   },
   {
     "handle": "la-goyesca-altos-del-enebro",
     "name": "La Goyesca",
     "producer": "altos-del-enebro",
-    "kind": null,
+    "kind": "red",
     "region": "DO Ribera del Duero",
     "size": "750ml",
     "image": "img-0579.webp",
@@ -1644,14 +1773,39 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Ribera del Duero"
+      ],
+      [
+        "Grapes",
+        "Tempranillo, Garnacha, Albillo Mayor and others"
+      ],
+      [
+        "Style",
+        "Old-vine field blend, oak-aged red"
+      ],
+      [
+        "Ageing",
+        "About 24 months in French oak"
+      ],
+      [
+        "Serve at",
+        "16°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>The old way of making Ribera, before everything was Tempranillo.</strong> Three old plots where different grapes grow side by side, red and white together, picked and made as one wine.</p>\n<p>Tempranillo, Garnacha, the white Albillo Mayor and a few others, from vines over 50 years old. Whole bunches go in, the skins stay for around two months, and then the wine rests for about two years in French oak. Ruby red, with redcurrant, cherry, wild scrub and flowers, and tannins polished smooth.</p>\n<p><em>Serve at 16°C. A bottle for game, slow stews, good meat and strong cheeses.</em></p>\n\n<p><strong>One man and a lot of altitude.</strong> Altos del Enebro is the project of winemaker Rodrigo González. It is based in the village of Milagros, in Burgos, with vines close to 1,000 metres up.</p>"
   },
   {
     "handle": "las-carcavas-atalaque",
     "name": "Las Cárcavas",
     "producer": "atalaque",
-    "kind": null,
+    "kind": "red",
     "region": "DO Méntrida",
     "size": "750ml",
     "image": null,
@@ -1663,14 +1817,35 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Méntrida"
+      ],
+      [
+        "Grape",
+        "100% Garnacha"
+      ],
+      [
+        "Style",
+        "Young red, unoaked"
+      ],
+      [
+        "Serve at",
+        "12–14°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Garnacha in a T-shirt.</strong> No oak, no ceremony. This is the everyday side of Méntrida, the land of old Garnacha near Toledo.</p>\n<p>100% Garnacha, bottled young to keep all its fruit. Strawberry and cherry, a pinch of pepper and a few herbs. Light on its feet and silky, with a freshness that makes the second glass a formality.</p>\n<p><em>Serve slightly cool, 12–14°C. Great with tapas, grilled meat, sausages and pizza night.</em></p>\n\n<p><strong>Who makes it?</strong> Atalaque is the Méntrida project of Pepe Rodríguez de Vera, a winemaker who goes around Spain looking for old vineyards worth saving.</p>"
   },
   {
     "handle": "el-horcajo-atalaque",
     "name": "El Horcajo",
     "producer": "atalaque",
-    "kind": null,
+    "kind": "red",
     "region": "DO Méntrida",
     "size": "750ml",
     "image": null,
@@ -1682,8 +1857,33 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Méntrida"
+      ],
+      [
+        "Grape",
+        "100% Garnacha (ungrafted, up to 120 years old)"
+      ],
+      [
+        "Style",
+        "Single-plot red, oak-aged"
+      ],
+      [
+        "Ageing",
+        "12 months in French oak"
+      ],
+      [
+        "Serve at",
+        "Around 16°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Vines up to 120 years old, still on their own roots.</strong> Almost every vine in Europe is grafted because of phylloxera. These were not, because they grow in sand. That makes this Garnacha a piece of living history.</p>\n<p>100% Garnacha from a single plot called El Horcajo, in the Sierra de Gredos, aged for 12 months in French oak. Deep garnet, with cherry, strawberry, spice and stone. Medium-bodied rather than massive, with fresh acidity, fine dusty tannins and a long finish.</p>\n<p><em>Serve at around 16°C. Try it with roast lamb, grilled pork, mushrooms and mature cheese.</em></p>\n\n<p><strong>Who makes it?</strong> Atalaque is the Méntrida project of Pepe Rodríguez de Vera, a winemaker who goes around Spain looking for old vineyards worth saving.</p>"
   },
   {
     "handle": "cecilio-negre-celler-cecilio",
@@ -1701,8 +1901,29 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DOQ Priorat"
+      ],
+      [
+        "Grapes",
+        "Garnacha, Cariñena, Syrah"
+      ],
+      [
+        "Style",
+        "Full-bodied red, unfiltered"
+      ],
+      [
+        "Serve at",
+        "16°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Priorat from the first family to register a winery there.</strong> Before the region became famous and expensive, Cecilio Vicent was already bottling it. This is their red, and it still tastes of the place.</p>\n<p>Garnacha with Cariñena and Syrah, picked by hand from vines between 30 and 60 years old and bottled without filtering. Intense cherry red, with ripe black fruit, spice and stone. Powerful and structured, but balanced.</p>\n<p><em>Serve at 16°C. Give it red meat, a slow stew, sausages or a mature cheese.</em></p>\n\n<p><strong>Since 1942.</strong> That is when the family made its first wine in Gratallops. In 1954 they signed up as the first winery of the Priorat appellation.</p>"
   },
   {
     "handle": "tinto-sopla-levante",
@@ -1720,14 +1941,39 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Valencia"
+      ],
+      [
+        "Grape",
+        "100% Monastrell"
+      ],
+      [
+        "Style",
+        "Red with a touch of oak, unfiltered"
+      ],
+      [
+        "Ageing",
+        "6 months in American oak"
+      ],
+      [
+        "Serve at",
+        "Around 16°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Monastrell with mountain air in its lungs.</strong> People expect this grape to be hot and heavy. Grow it high enough and it turns fresh and juicy.</p>\n<p>100% Monastrell from the mountains of Alicante, six months in American oak and bottled without filtering. Intense ruby, with plum, blackberry and Mediterranean herbs. Medium-bodied, with ripe tannins and a juicy finish.</p>\n<p><em>Serve at around 16°C. Great with barbecue, meat rice dishes, stews and cured cheese.</em></p>\n\n<p><strong>Four friends, one mission.</strong> Sopla Levante is Pepe Rodríguez de Vera, Hilarión Pedauyé, Alberto Soriano and Álvaro Ruiz. They rescue forgotten vineyards and grapes on the Valencian coast, with as little intervention as possible.</p>"
   },
   {
     "handle": "la-horca-sopla-levante",
     "name": "La Horca",
     "producer": "sopla-levante",
-    "kind": null,
+    "kind": "white",
     "region": "DO Valencia",
     "size": "750ml",
     "image": null,
@@ -1739,14 +1985,39 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Valencia"
+      ],
+      [
+        "Grapes",
+        "Mostly Merseguera, with other local grapes"
+      ],
+      [
+        "Style",
+        "Dry white, aged in used barrels"
+      ],
+      [
+        "ABV",
+        "12.5%"
+      ],
+      [
+        "Serve at",
+        "7–10°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>A white that grows in the sand, next to the sea.</strong> The vines are in the La Mata natural park in Alicante, where most of the vineyards have already disappeared. You can taste the salt.</p>\n<p>Mostly Merseguera, a native grape few people outside Valencia know, with a handful of other varieties from the same plot. Vines around 60 years old, and some months in used barrels. Lemon, wild flowers, Mediterranean herbs and a saline edge. Dry, medium-bodied and honest.</p>\n<p><em>Serve at 7–10°C. Made for seafood, rice dishes, grilled fish and salads.</em></p>\n\n<p><strong>Four friends, one mission.</strong> Sopla Levante is Pepe Rodríguez de Vera, Hilarión Pedauyé, Alberto Soriano and Álvaro Ruiz. They rescue forgotten vineyards and grapes on the Valencian coast, with as little intervention as possible.</p>"
   },
   {
     "handle": "tros-del-cantal-sopla-levante",
     "name": "Tros del Cantal",
     "producer": "sopla-levante",
-    "kind": null,
+    "kind": "red",
     "region": "DO Valencia",
     "size": "750ml",
     "image": null,
@@ -1758,8 +2029,33 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Valencia"
+      ],
+      [
+        "Grape",
+        "100% Cariñena (vines around 50 years old)"
+      ],
+      [
+        "Style",
+        "Single-vineyard red, oak-aged, unfiltered"
+      ],
+      [
+        "Ageing",
+        "14 months in French oak"
+      ],
+      [
+        "Serve at",
+        "16–18°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>The serious one.</strong> One vineyard, one grape and old bush vines. This is Cariñena with everything turned up, built to keep for years if you can wait.</p>\n<p>100% Cariñena from vines around 50 years old, aged for 14 months in French oak and left unfiltered. Intense purple, with blackcurrant, plum, wild berries, graphite and black spice. Full-bodied, with firm ripe tannins and a fresh, very long finish.</p>\n<p><em>Serve at 16–18°C, ideally decanted. Try it with roast lamb, braised beef, game and mature cheese.</em></p>\n\n<p><strong>Four friends, one mission.</strong> Sopla Levante is Pepe Rodríguez de Vera, Hilarión Pedauyé, Alberto Soriano and Álvaro Ruiz. They rescue forgotten vineyards and grapes on the Valencian coast, with as little intervention as possible.</p>"
   },
   {
     "handle": "recati-sentencia",
@@ -1784,7 +2080,7 @@
     "handle": "lluvia-de-garnacha-sentencia",
     "name": "Lluvia de Garnacha",
     "producer": "sentencia",
-    "kind": null,
+    "kind": "red",
     "region": "DO Valencia",
     "size": "750ml",
     "image": null,
@@ -1796,8 +2092,29 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Valencia"
+      ],
+      [
+        "Grape",
+        "Garnacha, organically farmed"
+      ],
+      [
+        "Style",
+        "Light red, foot-trodden, native yeasts"
+      ],
+      [
+        "Serve at",
+        "Around 14°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Made with feet, not machines.</strong> The grapes are trodden in stone troughs, the way it was done before electricity. The result is a Garnacha so delicate it almost floats.</p>\n<p>Organic Garnacha from vines at about 700 metres, fermented with its own yeasts. A perfumed nose where flowers come before fruit, with strawberry, cherry and herbs behind. Fine and light, but fresh, lively and long.</p>\n<p><em>Serve slightly cool, around 14°C. Great with roast chicken, tapas, tuna and grilled vegetables.</em></p>\n\n<p><strong>The winery that said no.</strong> In 2006 the family's old vines in Los Pedrones, a tiny village near Requena, were going to be pulled up and replanted. Alberto Pedrón kept them and brought the family cellar back to life.</p>"
   },
   {
     "handle": "malprende-verdejo-vinadores-de-castilla",
@@ -1815,14 +2132,39 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "Vino de la Tierra de Castilla y León"
+      ],
+      [
+        "Grape",
+        "100% Verdejo (vines 80 to 120 years old)"
+      ],
+      [
+        "Style",
+        "White, aged on its lees"
+      ],
+      [
+        "Ageing",
+        "10 months on lees"
+      ],
+      [
+        "Serve at",
+        "8–10°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Forget the Verdejo you know from the bar.</strong> This one comes from vines between 80 and 120 years old around Rueda, and it takes its time.</p>\n<p>100% Verdejo, aged for 10 months on its lees. Pear, pineapple and citrus, with the fennel touch that gives Verdejo away, plus a little fresh bread and chalk. Dry, creamy and crisp at the same time, with a long mineral finish.</p>\n<p><em>Serve at 8–10°C. Great with fish, seafood, cured ham and soft cheeses.</em></p>\n\n<p><strong>Old vines first.</strong> Viñadores de Castilla is a Pepe Rodríguez de Vera project that looks for small plots of very old vines in Castilla y León, and works them with minimal intervention.</p>"
   },
   {
     "handle": "los-injertos-los-insensatos",
     "name": "Los Injertos",
     "producer": "los-insensatos",
-    "kind": null,
+    "kind": "white",
     "region": "DO Montilla-Moriles",
     "size": "750ml",
     "image": null,
@@ -1834,14 +2176,39 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Montilla-Moriles"
+      ],
+      [
+        "Grape",
+        "100% Pedro Ximénez"
+      ],
+      [
+        "Style",
+        "Dry white, 7 months under flor"
+      ],
+      [
+        "Vineyard",
+        "525 m, Sierra de Montilla"
+      ],
+      [
+        "Serve at",
+        "8–10°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>A white wine with a bit of fino in its soul.</strong> In Montilla, Pedro Ximénez is not only for sweet wine. Here it is fresh and dry, and it spends seven months under flor, the same veil of yeast that makes a fino.</p>\n<p>100% Pedro Ximénez, hand-picked at 525 metres in the Sierra de Montilla, on white chalky soil. Fermented in a concrete <em>tinaja</em>, the big jar of the region. Pale with green glints, citrus and a hint of tropical fruit. Lively and elegant, but with real body and length.</p>\n<p><em>Serve at 8–10°C. Try it with fried fish, prawns, cured ham and salads.</em></p>\n\n<p><strong>The fools.</strong> That is roughly what <em>Los Insensatos</em> means. They make small batches plot by plot, and the reckless part is working out very well.</p>"
   },
   {
     "handle": "grullas-de-paso-edra",
     "name": "Grullas de Paso",
     "producer": "edra",
-    "kind": null,
+    "kind": "red",
     "region": "VT Ribera del Gállego-Cinco Villas",
     "size": "750ml",
     "image": null,
@@ -1853,14 +2220,43 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "VT Ribera del Gállego-Cinco Villas"
+      ],
+      [
+        "Grapes",
+        "Garnacha, Merlot, Cabernet Sauvignon"
+      ],
+      [
+        "Style",
+        "Red with a touch of oak"
+      ],
+      [
+        "Ageing",
+        "4 months in French and American oak"
+      ],
+      [
+        "ABV",
+        "14%"
+      ],
+      [
+        "Serve at",
+        "15–16°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Named after the cranes that stop to rest in the vineyard.</strong> They pass twice a year, on their way north and back. The wine comes from Ayerbe, in the foothills of the Pyrenees, and few people outside Aragón have ever tried it.</p>\n<p>Garnacha, Merlot and Cabernet Sauvignon from the winery's own vines, with four months in French and American oak. Fresh, fruity and silky, with nuts, toast and a balsamic touch. A red that does not need an occasion.</p>\n<p><em>Serve at around 15–16°C. Great with grilled meat, tapas, stews and cured cheese.</em></p>\n\n<p><strong>What does Edra mean?</strong> Ivy, in the local Aragonese. It is a small winery that works its own vines on chalky clay.</p>"
   },
   {
     "handle": "teulera-heretat-mascorrubi",
     "name": "Teulera",
     "producer": "heretat-mascorrubi",
-    "kind": null,
+    "kind": "white",
     "region": "DO Catalunya",
     "size": "750ml",
     "image": null,
@@ -1872,8 +2268,33 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Catalunya"
+      ],
+      [
+        "Grape",
+        "Montònega (Parellada)"
+      ],
+      [
+        "Style",
+        "Light white, aged on its lees, organic"
+      ],
+      [
+        "ABV",
+        "11.5%"
+      ],
+      [
+        "Serve at",
+        "7–9°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Mountain white, light as a feather.</strong> Montònega is what they call Parellada up in the hills, and height suits it. Low in alcohol, high in freshness.</p>\n<p>Organic montònega from Pla de Manlleu, over 500 metres up in the high Penedès. Picked by hand, fermented slowly and cool, then left on its lees. Almond blossom, citrus, apple and pear, with Mediterranean herbs and a clean, crisp finish.</p>\n<p><em>Serve at 7–9°C. Perfect as an aperitif, or with sushi, seafood, white fish and rice.</em></p>\n\n<p><strong>A very old house.</strong> The Mascorrubí estate goes back to the 13th century, when the land belonged to a Templar castle. The winery itself started in 2014.</p>"
   },
   {
     "handle": "fino-solera-fundacion-1830-9-anos-bodegas-navarro",
@@ -1891,8 +2312,37 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Montilla-Moriles"
+      ],
+      [
+        "Grape",
+        "100% Pedro Ximénez"
+      ],
+      [
+        "Style",
+        "Dry fino, aged under flor"
+      ],
+      [
+        "Ageing",
+        "9 years in American oak"
+      ],
+      [
+        "ABV",
+        "15%"
+      ],
+      [
+        "Serve at",
+        "7–10°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>Nine years under a blanket of yeast.</strong> That blanket is called flor, and it keeps the wine pale, sharp and very dry. This is what southern Spain drinks before lunch.</p>\n<p>100% Pedro Ximénez, aged for nine years in American oak. The same grape that makes the famous sweet wine, but here without a trace of sugar on the tongue. Pale yellow, with almond on the nose and a dry, slightly bitter finish that asks for something salty.</p>\n<p><em>Serve cold, 7–10°C. Great with tapas, cured ham, olives, seafood and salads.</em></p>\n\n<p><strong>Since 1830.</strong> That year José Antonio Navarro started a modest family winery in Montilla. The name on the label is the date they began.</p>"
   },
   {
     "handle": "palo-cortado-1830-15-anos-bodegas-navarro",
@@ -1910,8 +2360,37 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Montilla-Moriles"
+      ],
+      [
+        "Grape",
+        "Pedro Ximénez"
+      ],
+      [
+        "Style",
+        "Palo cortado, oxidative ageing"
+      ],
+      [
+        "Ageing",
+        "15 years in American oak"
+      ],
+      [
+        "ABV",
+        "16%"
+      ],
+      [
+        "Serve at",
+        "8–12°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>The odd one out, and the one people fall for.</strong> Palo cortado sits somewhere between an amontillado and an oloroso, and even winemakers struggle to explain it. Easier to pour a glass.</p>\n<p>Pedro Ximénez, aged for 15 years in American oak casks through the traditional <em>criaderas y soleras</em> system. Old gold to light mahogany, with a deep, perfumed nose and plenty of hazelnut. Smooth and full, without being heavy.</p>\n<p><em>Serve at 8–12°C. Good as an aperitif with nuts and mature cheese, or at the end with pastries.</em></p>\n\n<p><strong>Since 1830.</strong> That year José Antonio Navarro started a modest family winery in Montilla. The name on the label is the date they began.</p>"
   },
   {
     "handle": "amontillado-solera-fundacion-1830-25-anos-bodegas-navarro",
@@ -1929,8 +2408,37 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Montilla-Moriles"
+      ],
+      [
+        "Grape",
+        "100% Pedro Ximénez"
+      ],
+      [
+        "Style",
+        "Amontillado, oxidative ageing"
+      ],
+      [
+        "Ageing",
+        "25 years in American oak"
+      ],
+      [
+        "ABV",
+        "16%"
+      ],
+      [
+        "Serve at",
+        "10–12°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>A quarter of a century in a barrel.</strong> It starts life as a fino. Then the flor fades, the air gets in, and time does the rest.</p>\n<p>100% Pedro Ximénez, 25 years in old American oak. Old gold turning to amber, with a deep, pungent nose full of hazelnut. Smooth and full in the mouth, with a finish that stays long after the glass is empty. Pour a little and take your time.</p>\n<p><em>Serve at 10–12°C. Try it with consommé, soups, stews, mature cheese and nuts.</em></p>\n\n<p><strong>Since 1830.</strong> That year José Antonio Navarro started a modest family winery in Montilla. The name on the label is the date they began.</p>"
   },
   {
     "handle": "fino-cerro-de-la-jineta-sopla-poniente",
@@ -1938,7 +2446,7 @@
     "producer": "sopla-poniente",
     "kind": "sweet",
     "region": "DO Jerez-Xérès-Sherry",
-    "size": "750ml",
+    "size": "500ml",
     "image": "img-0583.webp",
     "options": [
       {
@@ -1948,8 +2456,37 @@
         "stock": 3
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Jerez-Xérès-Sherry"
+      ],
+      [
+        "Grape",
+        "100% Palomino Fino"
+      ],
+      [
+        "Style",
+        "Dry fino, en rama"
+      ],
+      [
+        "Ageing",
+        "9 years in cask"
+      ],
+      [
+        "ABV",
+        "15%"
+      ],
+      [
+        "Serve at",
+        "6–9°C"
+      ],
+      [
+        "Bottle",
+        "500 ml"
+      ]
+    ],
+    "description": "<p><strong>Fino straight from the cask.</strong> <em>En rama</em> means bottled almost as it is, without the heavy filtering that takes the character out. Once you try it this way, it is hard to go back.</p>\n<p>100% Palomino Fino from vines around 40 years old on white albariza soil, aged for nine years in cask. Pale lemon yellow, with yeast, bitter almond and a touch of fennel. Dry and direct, with a salty finish.</p>\n<p><em>Serve cold, 6–9°C. Made for fried almonds, olives, cured ham, shellfish and fried fish.</em></p>\n\n<p><strong>Cask hunters.</strong> Sopla Poniente is Pepe Rodríguez de Vera and his friend Carlos Jiménez López-Quecuty. They look for special casks in Jerez and Montilla, and bottle them in very small numbers.</p>"
   },
   {
     "handle": "cerro-de-la-capellania-sopla-poniente",
@@ -1957,7 +2494,7 @@
     "producer": "sopla-poniente",
     "kind": null,
     "region": "DO Montilla-Moriles",
-    "size": "750ml",
+    "size": "500ml",
     "image": "img-0584.webp",
     "options": [
       {
@@ -1967,7 +2504,32 @@
         "stock": 0
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "DO Montilla-Moriles"
+      ],
+      [
+        "Grape",
+        "100% Pedro Ximénez"
+      ],
+      [
+        "Style",
+        "Very old dry fino, unfortified"
+      ],
+      [
+        "Ageing",
+        "Around 30 years under flor"
+      ],
+      [
+        "Serve at",
+        "8–10°C"
+      ],
+      [
+        "Bottle",
+        "500 ml"
+      ]
+    ],
+    "description": "<p><strong>Around 30 years under flor.</strong> Most finos are bottled after a few years. This one kept going, and almost nobody lets that happen.</p>\n<p>100% Pedro Ximénez from Montilla-Moriles, unfortified and unfiltered. Intense gold, with almond, green apple, dried herbs and nuts. Dry and lean, with concentrated acidity and a very long, salty finish. Only a few hundred bottles are made.</p>\n<p><em>Serve at 8–10°C. Give it cured ham, almonds, mature cheese and silence.</em></p>\n\n<p><strong>Cask hunters.</strong> Sopla Poniente is Pepe Rodríguez de Vera and his friend Carlos Jiménez López-Quecuty. They look for special casks in Jerez and Montilla, and bottle them in very small numbers.</p>"
   }
 ]
