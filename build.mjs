@@ -123,17 +123,19 @@ const STEPS = [
   [11.35, 13.35, 'Next stop, the Netherlands', 'It is about 2,300 km from Málaga to Amsterdam.'],
   [13.35, 14.65, 'It is raining, so we must be home', 'The wine lands with us in Amsterdam.'],
   [14.65, 16.1, 'Last stretch', 'We pack every order by hand and ship on Tuesdays and Saturdays.'],
-  [16.1, 99, 'Salud! Or proost, as they say here', 'Now pick a bottle.'],
+  [16.1, 99, 'Salud! Or proost, as they say here', 'Now meet the people who make it.'],
 ];
+const alphabetical = [...producers].sort((a, b) => a.name.localeCompare(b.name, 'es'));
+const face = p => has(p.image) ? `<img src="/img/${p.image}" alt="" loading="lazy">` : `<span class="noimg">${bottle(winesOf(p.handle)[0]?.kind, p.name)}</span>`;
 page('/', {
   title: 'Home', image: LOGO, cls: 'home', script: '/story.js',
   description: 'Spanish wine and olive oil from small family wineries in Málaga, Galicia, Toro and Rioja, delivered across the Netherlands.',
   data: { '@context': 'https://schema.org', '@type': 'OnlineStore', name: 'The Wine Hustle', legalName: 'The Wine Hustle V.O.F.', url: SITE },
   main: `<section id="story" aria-label="From the vine to your door"><div class="stage"><ol class="steps">${STEPS.map(([a, b, h, t], i) => `<li data-from="${a}" data-to="${b}"${i ? '' : ' class="on"'}>${i ? `<h2>${esc(h)}</h2>` : `<h1>${esc(h)}</h1>`}<p>${esc(t)}</p></li>`).join('')}</ol><a class="btn tostore" href="#wines">Go to the wines</a></div></section>
+<section class="band" id="producers"><h2>The people who make it</h2><ul class="faces">${alphabetical.map(p => `<li><a href="/collections/${p.handle}/">${face(p)}<b>${esc(p.name)}</b></a></li>`).join('')}</ul></section>
 <section class="band" id="wines"><div class="head"><h2>Pick a bottle</h2><a href="/collections/">See all ${products.length}</a></div><nav class="chips" aria-label="Wines by type">${Object.entries(KINDS).map(([k, l]) => `<a href="/collections/?type=${k}">${esc(l)}</a>`).join('')}</nav><ul class="shelf">${picks.map(card).join('')}</ul></section>
 <section class="story"><div class="wrap two"><div><h2>The long shift from Málaga to Amsterdam</h2><p>We're Nicolás and Jose, two friends from Málaga who grew up with wine on the family table. Four years ago we moved to Amsterdam and, like most who emigrate, started at the very bottom: washing dishes.</p><p>Shift by shift, we worked our way up through every corner of hospitality, far from home, and turned all those hours into The Wine Hustle.</p><a class="btn" href="/pages/about-us/">Read our story</a></div>
 ${has('untitled-design.webp') ? '<img src="/img/untitled-design.webp" alt="Nicolás and Jose at the Dutch Chamber of Commerce" loading="lazy">' : ''}</div></section>
-<section class="band"><h2>The people who make it</h2><ul class="names">${producers.map(p => `<li><a href="/collections/${p.handle}/">${esc(p.name)}</a></li>`).join('')}</ul></section>
 <section class="band flush facts3"><div><b>Tuesday and Saturday</b><p>We pack every order by hand and ship twice a week with PostNL.</p></div><div><b>€4.95, or free from €75</b><p>One flat rate anywhere in the Netherlands.</p></div><div><b>30 days on faulty bottles</b><p>Corked or oxidised? We replace it or refund it.</p></div></section>`,
 });
 
@@ -152,8 +154,8 @@ page('/collections/', {
 // Wineries
 page('/producers/', {
   title: 'Wineries', description: 'The Spanish wineries and olive oil producers behind The Wine Hustle.',
-  main: `<section class="band top"><h1>The people who make it</h1><ul class="makers">${producers.filter(p => p.description).map(p => `<li><a href="/collections/${p.handle}/">${has(p.image) ? `<img src="/img/${p.image}" alt="" loading="lazy">` : `<span class="noimg">${bottle(winesOf(p.handle)[0]?.kind, p.name)}</span>`}<b>${esc(p.name)}</b></a><p>${esc(text(p.description.match(/<strong>([\s\S]*?)<\/strong>/)?.[1] || ''))}</p></li>`).join('')}</ul>
-<h2>Also on our shelves</h2><ul class="names">${producers.filter(p => !p.description).map(p => `<li><a href="/collections/${p.handle}/">${esc(p.name)}</a></li>`).join('')}</ul></section>`,
+  main: `<section class="band top"><h1>The people who make it</h1><ul class="makers">${alphabetical.filter(p => p.description).map(p => `<li><a href="/collections/${p.handle}/">${face(p)}<b>${esc(p.name)}</b></a><p>${esc(text(p.description.match(/<strong>([\s\S]*?)<\/strong>/)?.[1] || ''))}</p></li>`).join('')}</ul>
+<h2>Also on our shelves</h2><ul class="names">${alphabetical.filter(p => !p.description).map(p => `<li><a href="/collections/${p.handle}/">${esc(p.name)}</a></li>`).join('')}</ul></section>`,
 });
 for (const p of producers) {
   const photo = has(p.image) && p.description;
