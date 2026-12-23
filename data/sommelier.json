@@ -43,5 +43,6 @@
  {"handle": "el-horcajo-atalaque", "meals": ["meat", "poultry"], "styles": ["bold"], "extras": ["special", "rare"], "why": "Garnacha from ungrafted vines that are up to 120 years old.", "food": "roast lamb, grilled pork and mushrooms"},
  {"handle": "la-goyesca-altos-del-enebro", "meals": ["meat", "tapas"], "styles": ["bold"], "extras": ["special"], "why": "An old-vine field blend with red and white grapes, and two years in oak.", "food": "game, slow stews and strong cheeses"},
  {"handle": "tros-del-cantal-sopla-levante", "meals": ["meat"], "styles": ["bold"], "extras": ["special"], "why": "A deep, structured Cariñena from a single vineyard, made to keep.", "food": "roast lamb, braised beef and game"},
- {"handle": "cerro-de-la-capellania-sopla-poniente", "meals": ["tapas", "glass"], "styles": ["nutty"], "extras": ["special", "aged", "rare"], "why": "Around 30 years under flor, and only a few hundred bottles.", "food": "cured ham, almonds and mature cheese"}
+ {"handle": "cerro-de-la-capellania-sopla-poniente", "meals": ["tapas", "glass"], "styles": ["nutty"], "extras": ["special", "aged", "rare"], "why": "Around 30 years under flor, and only a few hundred bottles.", "food": "cured ham, almonds and mature cheese"},
+ {"handle": "recati-sentencia", "meals": ["fish", "poultry", "veg"], "styles": ["fresh"], "extras": ["rare"], "why": "Organic Macabeo from limestone at 700 metres, half in steel and half in oak. Only 2,000 bottles.", "food": "grilled fish, rice dishes and roast chicken"}
 ]

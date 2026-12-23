@@ -2059,12 +2059,12 @@
   },
   {
     "handle": "recati-sentencia",
-    "name": "Recatí",
+    "name": "El Recatí",
     "producer": "sentencia",
-    "kind": null,
-    "region": "DO Valencia",
+    "kind": "white",
+    "region": "Requena, Valencia",
     "size": "750ml",
-    "image": null,
+    "image": "el-recati-sentencia.webp",
     "options": [
       {
         "id": "recati-sentencia",
@@ -2073,8 +2073,41 @@
         "stock": null
       }
     ],
-    "facts": [],
-    "description": ""
+    "facts": [
+      [
+        "Region",
+        "Los Pedrones, Requena (Valencia)"
+      ],
+      [
+        "Grape",
+        "100% Macabeo, organically farmed"
+      ],
+      [
+        "Style",
+        "White, half steel and half oak"
+      ],
+      [
+        "Ageing",
+        "50% in stainless steel, 50% in French oak"
+      ],
+      [
+        "ABV",
+        "12%"
+      ],
+      [
+        "Vintage",
+        "2023"
+      ],
+      [
+        "Serve at",
+        "9–11°C"
+      ],
+      [
+        "Bottle",
+        "750 ml"
+      ]
+    ],
+    "description": "<p><strong>A white wine in a black bottle.</strong> It comes from Los Pedrones, a tiny village 700 metres up, and it is all about the chalk under the vines.</p>\n<p>100% Macabeo, farmed organically on limestone soil. The grapes are pressed straight away and ferment with their own yeasts, with nothing added except a little sulphur. Half of the wine rests in steel, to keep it fresh, and half in French oak, to give it some body. At 12% it stays light on its feet. Only 2,000 bottles were made of this 2023.</p>\n<p><em>Serve at 9–11°C. Try it with grilled fish, seafood, rice dishes, roast chicken and soft cheeses.</em></p>\n\n<p><strong>The winery that said no.</strong> In 2006 the family's old vines in Los Pedrones were going to be pulled up and replanted. Alberto Pedrón kept them and brought the family cellar back to life.</p>"
   },
   {
     "handle": "lluvia-de-garnacha-sentencia",
