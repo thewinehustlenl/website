@@ -299,7 +299,7 @@ function paint(q) {
   if (cx < 2000) vineyard(q); carry(q); if (q > 4.6 && q < 7.2) treading(q); if (q > 6.4 && q < 8.9) cellar(q); if (q > 6.9 && q < 11.6) bottling(q); else { show(E.box, false); show(E.inbox, false); } driving(q); delivery(q);
   const k = SKY.findIndex(s => s[0] > q), [a, b] = [SKY[k - 1] || SKY[0], SKY[k]], v = span(q, a[0], b[0]); stage.style.background = `linear-gradient(${color(a[1], b[1], v)},${color(a[2], b[2], v)} 82%)`;
   const day = span(q, 1.3, 2.9) * 2, arc = q < 1.3 ? .3 + q * .1 : q < 2.9 ? (.43 + day) % 1 : clamp(.43 + (q - 2.9) * .24, 0, .9), dark = q > 1.3 && q < 2.9 ? Math.max(0, Math.cos(arc * Math.PI * 2)) ** 1.5 : 0;
-  sun.style.transform = `translate(${mix(.56, 1.06, arc) * W}px,${H * (W < 700 ? .56 - Math.sin(arc * Math.PI) * .18 : .5 - Math.sin(arc * Math.PI) * .32)}px)`; sun.style.opacity = q < 5.2 ? 1 : 0; night.style.opacity = (dark * .42).toFixed(3);
+  sun.style.transform = `translate(${mix(.56, 1.06, arc) * W}px,${H * (W < 700 ? .6 - Math.sin(arc * Math.PI) * .18 : .5 - Math.sin(arc * Math.PI) * .32)}px)`; sun.style.opacity = q < 5.2 ? 1 : 0; night.style.opacity = (dark * .42).toFixed(3);
   rain.style.opacity = (span(q, 13.2, 13.7) * (1 - span(q, 15.7, 16.1))).toFixed(2);
   steps.forEach(li => li.classList.toggle('on', q >= +li.dataset.from && q < +li.dataset.to));
   root.classList.toggle('dimhead', q > .3);

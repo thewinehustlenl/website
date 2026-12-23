@@ -56,6 +56,14 @@ const card = p => {
 <div class="buy"><span class="price">${priced(p) ? (p.options.length > 1 ? 'From ' : '') + euro(o.price) : soon ? 'Price soon' : ''}</span>${action}</div></li>`;
 };
 
+// Announcement bar: the list is repeated so the strip can loop without a gap; only the first copy is read aloud.
+const NEWS = [
+  ['Tuesday and Saturday', 'We pack every order by hand and ship twice a week with PostNL.'],
+  ['€4.95, or free from €75', 'One flat rate anywhere in the Netherlands.'],
+  ['30 days on faulty bottles', 'Corked or oxidised? We replace it or refund it.'],
+];
+const newsList = hidden => `<ul${hidden ? ' aria-hidden="true"' : ''}>${NEWS.map(([title, line]) => `<li><b>${esc(title)}</b> ${esc(line)}</li>`).join('')}</ul>`;
+const NEWS_BAR = `<div class="bar" role="region" aria-label="Announcements"><div class="belt">${[0, 1, 2, 3, 4, 5].map(newsList).join('')}</div></div>`;
 const NAV = [['/collections/', 'Wines'], ['/producers/', 'Wineries'], ['/pages/about-us/', 'Our story'], ['/blogs/noticias/', 'Blog'], ['/pages/contact/', 'Contact']];
 const LOGO = 'logo-twh-web.webp';
 const written = [];
@@ -70,7 +78,7 @@ ${has(LOGO) ? `<link rel="icon" href="/img/${LOGO}">` : ''}<meta name="theme-col
 <link rel="preload" href="/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">${data ? `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>` : ''}</head>
 <body class="${cls}"><a class="skip" href="#main">Skip to content</a>
-<p class="bar">Free delivery in the Netherlands from €75</p>
+${NEWS_BAR}
 <header><a class="brand" href="/">${has(LOGO) ? `<img src="/img/${LOGO}" alt="" width="48" height="48">` : ''}<span>The Wine Hustle</span></a>
 <nav aria-label="Main">${NAV.map(([h, l]) => `<a href="${h}"${url.startsWith(h) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
 <a class="cartlink" href="/cart/">Order <b data-count>0</b></a></header>
@@ -135,8 +143,7 @@ page('/', {
 <section class="band" id="producers"><h2>The people who make it</h2><ul class="faces">${alphabetical.map(p => `<li><a href="/collections/${p.handle}/">${face(p)}<div><b>${esc(p.name)}</b> <span>${esc(p.zone)}</span></div></a></li>`).join('')}</ul></section>
 <section class="band" id="wines"><div class="head"><h2>Pick a bottle</h2><a href="/collections/">See all ${products.length}</a></div><nav class="chips" aria-label="Wines by type">${Object.entries(KINDS).map(([k, l]) => `<a href="/collections/?type=${k}">${esc(l)}</a>`).join('')}</nav><ul class="shelf">${picks.map(card).join('')}</ul></section>
 <section class="story"><div class="wrap two"><div><h2>The long shift from Málaga to Amsterdam</h2><p>We're Nicolás and Jose, two friends from Málaga who grew up with wine on the family table. Four years ago we moved to Amsterdam and, like most who emigrate, started at the very bottom: washing dishes.</p><p>Shift by shift, we worked our way up through every corner of hospitality, far from home, and turned all those hours into The Wine Hustle.</p><a class="btn" href="/pages/about-us/">Read our story</a></div>
-${has('untitled-design.webp') ? '<img src="/img/untitled-design.webp" alt="Nicolás and Jose at the Dutch Chamber of Commerce" loading="lazy">' : ''}</div></section>
-<section class="band flush facts3"><div><b>Tuesday and Saturday</b><p>We pack every order by hand and ship twice a week with PostNL.</p></div><div><b>€4.95, or free from €75</b><p>One flat rate anywhere in the Netherlands.</p></div><div><b>30 days on faulty bottles</b><p>Corked or oxidised? We replace it or refund it.</p></div></section>`,
+${has('untitled-design.webp') ? '<img src="/img/untitled-design.webp" alt="Nicolás and Jose at the Dutch Chamber of Commerce" loading="lazy">' : ''}</div></section>`,
 });
 
 // Catalogue
