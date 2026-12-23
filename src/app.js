@@ -169,3 +169,18 @@ if (faces && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }), { rootMargin: '0px 0px -12% 0px', threshold: .15 });
   faces.querySelectorAll('li').forEach(li => seen.observe(li));
 }
+
+// Contact form
+const contact = $('#contact');
+if (contact) contact.addEventListener('submit', async e => {
+  e.preventDefault();
+  const say = $('#sent'), send = $('.btn', contact), mail = $('a[href^="mailto:"]').textContent;
+  say.className = ''; say.textContent = 'Sending…'; send.disabled = true;
+  try {
+    if (contact.hasAttribute('data-netlify')) throw new Error('form detection is off');
+    const answer = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(contact)) });
+    if (!answer.ok) throw new Error(answer.status);
+    contact.reset(); say.textContent = 'Thank you, we have your message. We usually reply within 1 to 2 working days.';
+  } catch { say.className = 'bad'; say.textContent = `Your message was not sent. Please email us at ${mail}.`; }
+  send.disabled = false;
+});

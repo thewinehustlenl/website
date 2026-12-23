@@ -126,12 +126,21 @@ const FAR = p('M-900 640C-600 420-420 560-240 470S60 380 240 460 520 350 700 430
   + [3420, 4080, 4700].map(x => p(`M${x} 634V580L${x + 9} 540 ${x + 18} 580V634Z`, '#b7a99e', 'stroke-width="2"')).join('');
 
 const CRATE = (w = 118) => r(-w / 2, -84, w, 84, '#cda878') + p(`M${-w / 2} -62H${w / 2}`, 'none', fine) + t(0, -36, 19, 'THE WINE', C.wine, 'text-anchor="middle"') + t(0, -16, 19, 'HUSTLE', C.wine, 'text-anchor="middle"');
-const wheel = k => c(0, 0, 38, '#2b2725') + c(0, 0, 18, '#cfc8be') + `<g data-wheel="${k}">${p('M-18 0H18M0-18V18', 'none', fine)}</g>`;
+const LID = p('M-59-84H59V-92H-59Z', '#dcbb8d') + r(-12, -92, 24, 26, '#efe6d2', 0, fine);
+const FUR = '#a39b92', FUR2 = '#8a8178', MUZZLE = '#e9e1d4';
+const leg = (n, tone) => limb(n, 15, tone) + `<g data-foot="${n}">${p('M-9-10H8L13 4H-11Z', '#3a3330')}</g>`;
+// The cart and its donkey: (0,0) is on the road just behind the donkey, which looks right.
+const DONKEY = `<g id="donkey"><g id="tail">${p('M0 0C-16 10-18 34-14 54', 'none', 'stroke-width="9" stroke-linecap="round"') + p('M0 0C-16 10-18 34-14 54', 'none', `stroke="${FUR}" stroke-width="4" stroke-linecap="round"`) + p('M-18 48C-26 64-22 78-12 86-6 74-6 60-10 48Z', '#4a403a')}</g>${leg('h2', FUR2)}${leg('f2', FUR2)}
+${p('M44-128C40-152 62-160 84-155 110-149 132-150 150-160L182-212 218-184C208-154 208-120 190-100 166-80 92-84 66-90 48-96 44-112 44-128Z', FUR) + p('M150-160L182-212 176-220C158-206 146-182 138-157Z', '#4a403a', 'stroke-width="2.4"') + p('M84-92C110-82 150-82 172-92 150-100 108-102 84-92Z', MUZZLE, flat)}${leg('h1', FUR)}${leg('f1', FUR)}
+${p('M96-154H142L138-112H100Z', C.red) + p('M99-124H139M98-144H141', 'none', `stroke="${C.cream}" stroke-width="4"`) + p('M96-154H142L138-112H100Z', 'none')}<g id="dhead">${p('M4-6C-4-34 4-62 18-70 26-52 24-24 16-4Z', FUR2) + p('M-14-10C0-24 20-22 30-10L62 32C70 46 60 60 46 58 34 56 30 48 20 44 4 42-12 28-16 10Z', FUR) + p('M46 12L62 32C70 46 60 60 46 58 36 56 31 50 24 46 28 32 34 20 46 12Z', MUZZLE, 'stroke-width="2.4"') + p('M-8-6C-24-30-24-58-12-68 2-54 6-28 6-6Z', FUR) + p('M-6-16C-14-32-15-46-11-56-4-44-1-30-1-16Z', '#d9a99a', flat)
+  + p('M4-14C10-24 22-22 26-12 18-8 10-8 4-14Z', '#4a403a', fine) + e(21, 6, 3, 3.6, C.ink, flat) + p('M14-2L26 0', 'none', fine) + c(55, 38, 2, C.ink, flat) + p('M40 50Q50 52 58 48', 'none', fine) + p('M-2-14L10 40M46 12L24 46', 'none', `stroke="${C.red}" stroke-width="5"`)}</g></g>`;
+const CART = `<g id="bed">${p('M-60-126C0-128 60-118 172-118', 'none', 'stroke-width="12" stroke-linecap="round"') + p('M-60-126C0-128 60-118 172-118', 'none', `stroke="${C.oak}" stroke-width="6" stroke-linecap="round"`) + r(-276, -156, 240, 46, C.wine, 4) + r(-282, -116, 252, 10, C.oak2, 2) + t(-156, -122, 32, 'THE WINE HUSTLE', C.paper, 'text-anchor="middle" letter-spacing="1"')}</g>
+<g transform="translate(-160 -52)">${c(0, 0, 47, 'none', 'stroke-width="13"') + c(0, 0, 47, 'none', `stroke="${C.oak}" stroke-width="7"`)}<g data-wheel="t">${times(4, i => p('M-43 0H43', 'none', `stroke-width="8" transform="rotate(${i * 45})"`)) + times(4, i => p('M-43 0H43', 'none', `stroke="${C.oak}" stroke-width="3.5" transform="rotate(${i * 45})"`))}</g>${c(0, 0, 10, C.oak2)}</g>`;
 const spokes = k => c(0, 0, 44, 'none', 'stroke-width="8"') + `<g data-wheel="${k}">${p('M-42 0H42M0-42V42M-30-30L30 30M30-30L-30 30', 'none', 'stroke-width="1.6"')}</g>` + c(0, 0, 6, C.ink);
 const ACTORS = `<g id="walker">${person('w', 'bandolero')}<g id="load">${p('M-46-60H46L34 0H-34Z', C.oak) + p('M-42-40H42M-38-20H38', 'none', fine) + times(7, i => c(-38 + i * 13, -64 - (i % 2) * 8, 10, '#5a2a4a', 'stroke-width="2.4"'))}</g></g>
-<g id="inbox">${times(6, i => `<g data-in="${i}">${g(bottle(), 'transform="scale(.8)"')}</g>`)}</g><g id="box"><g id="flapB">${p('M-59-84H59L44-108H-44Z', '#b98f5f')}</g>${CRATE()}<g id="flap">${p('M-59-84H59V-92H-59Z', '#dcbb8d')}${r(-12, -92, 24, 26, '#efe6d2', 0, fine)}</g></g>
-<g id="truck">${`<g id="puffs">${times(3, i => c(0, 0, 14, '#fbf8f0', `data-puff="${i}"`))}</g><g id="body">${r(-280, -252, 330, 206, C.paper, 8)}${r(-280, -112, 330, 26, C.wine, 0)}${t(-115, -168, 50, 'THE WINE HUSTLE', C.wine, 'text-anchor="middle"')}${t(-115, -132, 22, 'DIRECT FROM SPAIN', C.ink, 'text-anchor="middle"')}${p('M54-46V-196H118C142-194 158-150 164-126L196-112Q204-108 204-96V-46Z', C.blue)}${p('M72-126V-178H112C126-176 136-148 142-126Z', '#dfeaf0')}<g clip-path="url(#cab)"><g transform="translate(98 -136) scale(.62)">${HEAD.bandolero}</g></g><clipPath id="cab"><path d="M72-126V-178H112C126-176 136-148 142-126Z"/></clipPath>${p('M72-126V-178H112C126-176 136-148 142-126ZM66-110V-54M150-110V-60M124-104H140', 'none')}${r(184, -92, 18, 20, '#f6dfa0', 4)}${r(-292, -58, 506, 16, '#5a5552', 4)}</g>`}<g transform="translate(-200 -34)">${wheel('t')}</g><g transform="translate(-112 -34)">${wheel('t')}</g><g transform="translate(130 -34)">${wheel('t')}</g></g>
-<g id="bike"><g transform="translate(-92 -44)">${spokes('b')}</g><g transform="translate(168 -44)">${spokes('b')}</g>${p('M-92-44L-52-128H-30M-52-128L-14-44H-92M-14-44L30-56H150L168-44M30-56L18-146', 'none', 'stroke-width="13"')}${p('M-92-44L-52-128M-52-128L-14-44H-92M-14-44L30-56H150L168-44M30-56L18-146', 'none', `stroke="${C.red}" stroke-width="7"`)}<g transform="translate(92 -84) scale(.86)">${CRATE()}</g>${p('M34-116H150L140-58H44Z', C.oak) + p('M37-98H147M41-78H143', 'none', fine)}${p('M18-146L4-154', 'none', 'stroke-width="9"')}${r(-70, -138, 44, 11, C.ink, 5)}<g transform="translate(-14 -44)"><g id="crank">${p('M0-24V24', 'none', 'stroke-width="7"')}</g></g>${person('rider', 'bandolero')}</g>
+<g id="inbox">${times(6, i => `<g data-in="${i}">${g(bottle(), 'transform="scale(.8)"')}</g>`)}</g><g id="box"><g id="flapB">${p('M-59-84H59L44-108H-44Z', '#b98f5f')}</g>${CRATE()}<g id="flap">${LID}</g></g>${person('driver', 'bandolero')}
+<g id="cart">${DONKEY}${CART}<path id="reins" stroke-width="2.4"/></g>
+<g id="bike"><g transform="translate(-92 -44)">${spokes('b')}</g><g transform="translate(168 -44)">${spokes('b')}</g>${p('M-92-44L-52-128H-30M-52-128L-14-44H-92M-14-44L30-56H150L168-44M30-56L18-146', 'none', 'stroke-width="13"')}${p('M-92-44L-52-128M-52-128L-14-44H-92M-14-44L30-56H150L168-44M30-56L18-146', 'none', `stroke="${C.red}" stroke-width="7"`)}<g transform="translate(92 -84) scale(.86)" id="cargo">${CRATE()}${LID}</g>${p('M34-116H150L140-58H44Z', C.oak) + p('M37-98H147M41-78H143', 'none', fine)}${p('M18-146L4-154', 'none', 'stroke-width="9"')}${r(-70, -138, 44, 11, C.ink, 5)}<g transform="translate(-14 -44)"><g id="crank">${p('M0-24V24', 'none', 'stroke-width="7"')}</g></g>${person('rider', 'bandolero')}</g>
 <g id="cheers"><g id="glassA">${p('M-20-70H20C24-40 14-28 0-28S-24-40-20-70Z', '#eef4f3') + p('M-20-54H20C20-38 12-31 0-31S-20-38-20-54Z', C.juice, flat) + p('M0-28V0M-13 0H13', 'none')}</g><g id="glassB">${p('M-20-70H20C24-40 14-28 0-28S-24-40-20-70Z', '#eef4f3') + p('M-20-54H20C20-38 12-31 0-31S-20-38-20-54Z', C.juice, flat) + p('M0-28V0M-13 0H13', 'none')}</g><g id="sparks">${p('M0-20V-42M16-14L32-30M-16-14L-32-30', 'none', 'stroke-width="5" stroke-linecap="round"')}</g></g>`;
 
 // ---------- build the stage
@@ -156,6 +165,7 @@ function figure(id) {
   for (const n of ['a1', 'a2', 'l1', 'l2']) b[n] = [...part('limb', n).children, part(n[0] === 'a' ? 'hand' : 'foot', n)];
   return b;
 }
+const donkey = Object.fromEntries(['h1', 'h2', 'f1', 'f2'].map(n => [n, [...stage.querySelector(`#donkey [data-limb="${n}"]`).children, stage.querySelector(`#donkey [data-foot="${n}"]`)]]));
 function bend(parts, ax, ay, bx, by, l1, l2, dir, tilt = 0) {
   let dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1; const max = l1 + l2 - .5;
   if (d > max) { dx *= max / d; dy *= max / d; d = max; bx = ax + dx; by = ay + dy; }
@@ -176,17 +186,21 @@ function walk(f, x, y, dist, more = {}) {
   pose(f, x, y, { hy: -Math.abs(Math.sin(a)) * 5 + 3, lean: 4, l1: step(a), l2: step(a + Math.PI), a1: [30 - Math.cos(a) * 34, -120], a2: [Math.cos(a) * 34 - 6, -118], ...more });
 }
 
-const F = Object.fromEntries(['planter', 'picker', 't1', 't2', 'napper', 'worker', 'buyer', 'w', 'rider'].map(i => [i, figure(i)]));
+const F = Object.fromEntries(['planter', 'picker', 't1', 't2', 'napper', 'worker', 'buyer', 'w', 'driver', 'rider'].map(i => [i, figure(i)]));
 Object.values(F).forEach(f => set(f.el, -9999, 0)); // out of sight until posed
-const E = Object.fromEntries(['sprout', 'mound', 'trunk', 'armL', 'armR', 'roots', 'heap', 'basket', 'picking', 'mash', 'pour', 'fill', 'stream', 'pane', 'orb', 'web', 'candle', 'flame', 'tap', 'corker', 'stamp', 'walker', 'load', 'box', 'flap', 'inbox', 'truck', 'body', 'bike', 'crank', 'cheers', 'glassA', 'glassB', 'sparks', 'mill1', 'mill2', 'boat', 'cam', 'tread1', 'tread2'].map(i => [i, $(i)]));
-const L = { leaf: all('[data-leaf]'), bunch: all('[data-bunch]'), drop: all('[data-drop]'), z: all('[data-z]'), b: all('[data-b]'), w: all('[data-w]'), cork: all('[data-cork]'), label: all('[data-label]'), roll: all('[data-roll]'), in: all('[data-in]'), puff: all('[data-puff]'), wt: all('[data-wheel="t"]'), wb: all('[data-wheel="b"]') };
+const E = Object.fromEntries(['sprout', 'mound', 'trunk', 'armL', 'armR', 'roots', 'heap', 'basket', 'picking', 'mash', 'pour', 'fill', 'stream', 'pane', 'orb', 'web', 'candle', 'flame', 'tap', 'corker', 'stamp', 'walker', 'load', 'box', 'flap', 'inbox', 'cart', 'bed', 'donkey', 'dhead', 'tail', 'reins', 'bike', 'cargo', 'crank', 'cheers', 'glassA', 'glassB', 'sparks', 'mill1', 'mill2', 'boat', 'cam', 'tread1', 'tread2'].map(i => [i, $(i)]));
+const L = { leaf: all('[data-leaf]'), bunch: all('[data-bunch]'), drop: all('[data-drop]'), z: all('[data-z]'), b: all('[data-b]'), w: all('[data-w]'), cork: all('[data-cork]'), label: all('[data-label]'), roll: all('[data-roll]'), in: all('[data-in]'), wt: all('[data-wheel="t"]'), wb: all('[data-wheel="b"]') };
 const scenes = all('.scene'), world = stage.querySelector('.world'), far = stage.querySelector('.far'), night = stage.querySelector('.night'), rain = stage.querySelector('.rain'), sun = stage.querySelector('.sun'), actors = stage.querySelector('.actors'), steps = all('.steps li', root);
 const bikeY = x => x > 11340 && x < 11910 ? -4 * 66 * ((x - 11340) / 570) * (1 - (x - 11340) / 570) : 0;
 
 // ---------- one function per part of the story; q is the scroll position in story units
 const END = 17;
-const truckX = q => q < 11.3 ? 5160 : mix(5160, 10420, ((v) => v < .12 ? v * v / .24 : v > .88 ? 1 - (1 - v) ** 2 / .24 : v - .06)(span(q, 11.3, 13.9)) / .88);
-const bikeX = q => mix(10820, 12270, ease(span(q, 14.6, 15.9)));
+// The road north: the cart sets off, stops beside the bike, and the man carries the same box from one to the other.
+const GO = 11.3, STOP = 13.8, RIDE = 14.74, CART0 = 5160, CART1 = 10395, BIKE0 = 10860;
+const glide = (v, a = .15) => (v < a ? v * v / (2 * a) : v > 1 - a ? 1 - a - (1 - v) ** 2 / (2 * a) : v - a / 2) / (1 - a);
+const cartX = q => mix(CART0, CART1, glide(span(q, GO, STOP)));
+const bikeX = q => mix(BIKE0, 12270, ease(span(q, RIDE, 15.9)));
+const blend = (a, b, v) => Object.fromEntries(Object.keys(b).map(k => [k, Array.isArray(b[k]) ? b[k].map((n, i) => mix(a[k][i], n, v)) : mix(a[k], b[k], v)]));
 function cameraX(q) {
   if (q < 4.7) return VX + 20;
   if (q < 5.5) return mix(VX + 20, 2200, ease(span(q, 4.7, 5.5)));
@@ -197,10 +211,9 @@ function cameraX(q) {
   if (q < 9.6) return 3900;
   if (q < 10.1) return mix(3900, 4520, ease(span(q, 9.6, 10.1)));
   if (q < 10.7) return 4520;
-  if (q < 11.3) return mix(4520, 5130, ease(span(q, 10.7, 11.3)));
-  if (q < 14.2) return truckX(q) - 30;
-  if (q < 14.7) return mix(10390, 10860, ease(span(q, 14.2, 14.7)));
-  return q < 15.9 ? mix(10860, bikeX(q) + 40, span(q, 14.7, 15)) : mix(12300, 12380, span(q, 15.9, 16.3));
+  if (q < 11.3) return mix(4520, CART0 - 15, ease(span(q, 10.7, GO)));
+  if (q < RIDE) return cartX(q) - 15 + (BIKE0 + 40 - CART1 + 15) * ease(span(q, STOP - .15, RIDE));
+  return bikeX(q) + 40 + 70 * ease(span(q, 15.4, 16.3));
 }
 
 function vineyard(q) {
@@ -258,33 +271,61 @@ function bottling(q) {
   show(E.tap, work > 0 && work < 1); E.tap.setAttribute('height', 40);
   E.corker.setAttribute('transform', `translate(0 ${push * 26})`); E.stamp.setAttribute('transform', `translate(0 ${push * 68})`);
   L.roll.forEach(el => el.setAttribute('transform', `rotate(${move * 300})`));
-  const v = span(q, 10.05, 10.5), shut = span(q, 10.5, 10.72), go = ease(span(q, 10.75, 11.15)), bx = mix(4430, 5010, go), by = G - Math.sin(span(go, .7, 1) * Math.PI / 2) * 52;
-  const on = q > 8 && q < 11.2; show(E.box, on); show(E.inbox, on && shut < 1);
+  const v = span(q, 10.05, 10.5), shut = span(q, 10.5, 10.72), go = ease(span(q, 10.74, 11)), bx = mix(4430, CART0 - 200, go), by = G - 124 * ease(span(bx, 4700, 4850));
+  const on = q > 8 && q < 11; show(E.box, on); show(E.inbox, on && shut < 1);
   if (on) {
     set(E.box, bx, by); E.flap.style.opacity = shut; $('flapB').style.opacity = 1 - shut;
     L.in.forEach((el, i) => { const k = span(v, i / 7, i / 7 + .24), tx = 4392 + i * 15; show(el, k > 0); set(el, mix(4262, tx, ease(k)), mix(662, G - 4, k * k) - Math.sin(k * Math.PI) * 100, k * 0, 1); });
   }
-  // the man works the corker, then packs, then pushes the box to the truck
-  if (go > 0) walk(F.worker, bx - 116, G, go * 580, { lean: 16, a1: [58, -66 - (G - by)], a2: [54, -48 - (G - by)] });
-  else { const w = ease(span(q, 9.65, 10.05)), back4 = ease(span(q, 10.5, 10.75)), x = mix(3985, 4552, w); if (back4 > 0) walk(F.worker, mix(4552, 4314, back4), G, back4 * 240, { flip: -1 }); else if (w > 0 && w < 1) walk(F.worker, x, G, w * 560); else if (w < 1) pose(F.worker, x, G, { flip: -1, lean: 3 + push * 6, a1: [64, -224 + push * 30], a2: [40, -140] }); else pose(F.worker, x, G, { flip: -1, lean: 10, a1: [70, -150 + Math.sin(q * 40) * 16], a2: [54, -130 - Math.sin(q * 40) * 16] }); }
-  show(F.worker.el, q < 11.2);
+  // the man works the corker, then packs, then pushes the box onto the cart
+  if (go > 0) walk(F.worker, bx - 116, G, go * 530, { lean: 16, a1: [58, -66 - (G - by)], a2: [54, -48 - (G - by)] });
+  else { const w = ease(span(q, 9.65, 10.05)), back4 = ease(span(q, 10.5, 10.74)), x = mix(3985, 4552, w); if (back4 > 0) walk(F.worker, mix(4552, 4314, back4), G, back4 * 240, { flip: -1 }); else if (w > 0 && w < 1) walk(F.worker, x, G, w * 560); else if (w < 1) pose(F.worker, x, G, { flip: -1, lean: 3 + push * 6, a1: [64, -224 + push * 30], a2: [40, -140] }); else pose(F.worker, x, G, { flip: -1, lean: 10, a1: [70, -150 + Math.sin(q * 40) * 16], a2: [54, -130 - Math.sin(q * 40) * 16] }); }
+  show(F.worker.el, q < 11);
 }
 function driving(q) {
-  const x = truckX(q), d = x - 5160, moving = q > 11.3 && q < 13.9; show(E.truck, q > 10 && q < 16);
-  set(E.truck, x, G); E.body.setAttribute('transform', `translate(0 ${moving ? Math.sin(d / 26) * 2.6 : 0})`);
-  L.wt.forEach(el => el.setAttribute('transform', `rotate(${(d / 38 * 57.3) % 360})`));
-  L.puff.forEach((el, i) => { const k = (d / 420 + i / 3) % 1; show(el, moving); set(el, -300 - k * 90, -46 - k * 40, 0, .5 + k); el.style.opacity = 1 - k; });
+  const x = cartX(q), d = x - CART0, a = d / 36, on = q > 10 && q < 15.6; show(E.cart, on);
+  const pace = Math.min(span(d, 0, 60), span(CART1 - x, 0, 60)), nod = Math.sin(a * 2) * 3 * pace, bob = Math.sin(a * 2) * 2 * pace;
+  if (on) {
+    set(E.cart, x, G); E.bed.setAttribute('transform', `translate(0 ${bob.toFixed(1)})`); L.wt.forEach(el => el.setAttribute('transform', `rotate(${(d / 52 * 57.3) % 360})`));
+    set(E.dhead, 200, -198 + bob, nod + Math.sin(q * 9) * 2); set(E.tail, 47, -140, Math.sin(q * 14) * 9);
+    [['h1', 64, 0, 1], ['f1', 178, 1.5, -1], ['h2', 78, 3.14, 1], ['f2', 190, 4.64, -1]].forEach(([n, hx, k, dir]) => {
+      const up = Math.max(0, -Math.sin(a + k)) * 20 * pace; bend(donkey[n], hx, -98, hx + Math.cos(a + k) * 32 * pace, -4 - up, 49, 49, dir, up * dir);
+    });
+  }
+  handover(q, x, bob);
   E.mill1.setAttribute('transform', `rotate(${q * 170})`); E.mill2.setAttribute('transform', `rotate(${20 + q * 210})`);
+}
+// One man and one box from the bodega door to the bike, without a cut.
+const SIT = { hx: 0, hy: 82, lean: -3, look: 2, a1: [52, -104], a2: [46, -98], l1: [84, -8], l2: [70, -8] }, PUSH = { hx: 0, hy: 0, lean: 16, look: 0, a1: [58, -190], a2: [54, -172], l1: [36, -8], l2: [-36, -8] };
+const HOLD = { hx: 0, hy: 3, lean: 2, look: 0, a1: [62, -112], a2: [70, -106], l1: [14, -8], l2: [-14, -8] };
+const pedal = (a, k) => [34 + Math.sin(a + k) * 24, -48 - Math.cos(a + k) * 24], RIDER = a => ({ hx: 0, hy: -28, lean: 8, look: -4, a1: [62, -156], a2: [58, -152], l1: pedal(a, 0), l2: pedal(a, Math.PI) });
+let front = false;
+function handover(q, x, bob) {
+  const on = q >= 11 && q < RIDE; show(F.driver.el, on); show(E.reins, on && q > 11.15 && q < STOP + .04); show(E.cargo, q >= RIDE); if (!on) return;
+  const sx = x - 205, sy = G - 114 + bob;
+  let bx = x - 100, by = G - 124 + bob, k = 1;
+  if (q < STOP) {
+    const up = span(q, 11, 11.18), v = ease(up); bx = mix(CART0 - 200, bx, v);
+    pose(F.driver, mix(CART0 - 316, sx, v), mix(G, sy, v) - Math.sin(up * Math.PI) * 26, blend(PUSH, SIT, v));
+  } else {
+    const down = span(q, STOP, 13.94), v = ease(down), lift = ease(span(q, 13.92, 14.04)), go = span(q, 14, 14.5), from = x - 178, to = BIKE0 - 40, mx = mix(mix(sx, from, v), to, glide(go, .2)), put = ease(span(q, 14.46, 14.6)), sit = ease(span(q, 14.6, RIDE));
+    const cx = mix(bx - mx, 70, lift), cy = mix(-124, -98, lift); bx = mix(mx + cx, BIKE0 + 92, put); by = G + mix(cy, -84, put) - Math.sin(put * Math.PI) * 34; k = mix(1, .86, put);
+    const reach = { ...HOLD, lean: 2 + put * 12, a1: [mix(mix(52, 62, lift), 84, put), by - G - 14], a2: [mix(mix(46, 70, lift), 80, put), by - G - 8] };
+    if (go > 0 && go < 1) { const d = mx - from, a = d / 34, soft = Math.min(span(d, 0, 50), span(to - mx, 0, 50)), step = (f, side) => [mix(side, Math.cos(f) * 36, soft), -8 - Math.max(0, -Math.sin(f)) * 24 * soft]; pose(F.driver, mx, G, { ...reach, hy: 3 - Math.abs(Math.sin(a)) * 5 * soft, l1: step(a, 14), l2: step(a + Math.PI, -14) }); }
+    else pose(F.driver, mix(mx, BIKE0 - 48, sit), mix(mix(sy, G, v) - Math.sin(down * Math.PI) * 30, G, go), sit > 0 ? blend(reach, RIDER(0), sit) : blend(SIT, reach, v));
+  }
+  show(E.box, true); show(E.inbox, false); set(E.box, bx, by, 0, k); E.flap.style.opacity = 1; $('flapB').style.opacity = 0;
+  E.reins.setAttribute('d', `M${sx - x + 52} ${-218 + bob}Q90 ${-196 + bob} 212 ${-172 + bob}`);
+  // he walks behind the cart and the donkey, but stands in front of the bike
+  const now = bx > CART1 + 250; if (now !== front) { front = now; E.bike.parentNode.insertBefore(F.driver.el, now ? E.cheers : E.cart); }
 }
 function delivery(q) {
   const on = q > 13; show(E.bike, on); show(E.cheers, q > 16.15); if (!on) return;
-  const x = bikeX(q), d = x - 10820, riding = d > 0 && q < 15.9, y = bikeY(x), tilt = (bikeY(x + 60) - bikeY(x - 60)) / 120 * 57.3, a = d / 40, done = span(q, 15.95, 16.15);
+  const x = bikeX(q), d = x - BIKE0, y = bikeY(x), tilt = (bikeY(x + 60) - bikeY(x - 60)) / 120 * 57.3, a = d / 40, joy = span(q, 16, 16.5), hop = Math.sin(q * 12) * 6;
   set(E.bike, x, G + y, tilt); L.wb.forEach(el => el.setAttribute('transform', `rotate(${d / 44 * 57.3})`)); E.crank.setAttribute('transform', `rotate(${a * 57.3})`);
-  const ped = k => [-14 + Math.sin(a + k) * 24 + 48, -44 - Math.cos(a + k) * 24 - 4];
-  if (done < 1) { const s = done; pose(F.rider, -48, 0, { hy: -28 , lean: 8, look: -4, a1: [62, -156], a2: [58, -152], l1: [ped(0)[0], ped(0)[1]], l2: [ped(Math.PI)[0], ped(Math.PI)[1]] }); F.rider.el.style.opacity = 1 - s * 0; }
-  const joy = span(q, 16, 16.5), hop = Math.sin(q * 12) * 6;
+  show(F.rider.el, q >= RIDE); pose(F.rider, -48, 0, RIDER(a));
   pose(F.buyer, mix(12500, 12456, joy), G - 2, { flip: -1, a1: joy > 0 ? [66, mix(-190, -214, joy)] : [66, -190 + hop], a2: [-26, -120], look: hop / 2 });
-  if (q > 16) { pose(F.rider, 0, 0, { hy: -28, hx: -48, lean: 8 + joy * 8, a1: [mix(14, 58, joy), mix(-156, -226, joy)], a2: [10, -152], l1: [ped(0)[0] - 48, ped(0)[1]], l2: [ped(Math.PI)[0] - 48, ped(Math.PI)[1]] }); }
+  if (q > 16) { pose(F.rider, 0, 0, { hy: -28, hx: -48, lean: 8 + joy * 8, a1: [mix(14, 58, joy), mix(-156, -226, joy)], a2: [10, -152], l1: [pedal(a, 0)[0] - 48, pedal(a, 0)[1]], l2: [pedal(a, Math.PI)[0] - 48, pedal(a, Math.PI)[1]] }); }
   const cl = ease(span(q, 16.35, 16.6)); set(E.glassA, mix(12316, 12336, cl), 520, 10 * cl, 1); set(E.glassB, mix(12404, 12388, cl), 528, -10 * cl, 1); set(E.sparks, 12362, 446, 0, back(span(q, 16.55, 16.75))); show(E.sparks, q > 16.55);
   E.boat.setAttribute('transform', `translate(${11660 - (q - 15) * 70} ${806 + Math.sin(q * 9) * 3})`);
 }

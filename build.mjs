@@ -6,7 +6,7 @@ import { limitOf } from './lib/pricing.mjs';
 const read = f => JSON.parse(fs.readFileSync(`data/${f}.json`));
 const products = read('products'), producers = read('producers'), articles = read('articles'), pages = read('pages');
 const SITE = 'https://thewinehustle.com';
-// Optional: set CONTACT_EMAIL in Netlify to show an email button on the contact page.
+// Optional: set CONTACT_EMAIL in Netlify to show another address on the contact page than the one in data/pages.json.
 const CONTACT = process.env.CONTACT_EMAIL || '';
 const KINDS = { red: 'Red', white: 'White', rose: 'Rosé', sparkling: 'Sparkling', sweet: 'Sweet, dry & fortified', oil: 'Olive oil' };
 
@@ -218,10 +218,20 @@ page('/pages/about-us/', {
   title: 'Our story', description: 'Nicolás and Jose, two friends from Málaga, and how they started The Wine Hustle in Amsterdam.', image: 'untitled-design.webp',
   main: `${has('aerial-view-of-sierra-de-mijas-1.webp') ? '<img class="wide" src="/img/aerial-view-of-sierra-de-mijas-1.webp" alt="The Sierra de Mijas and the Málaga coast from the air">' : ''}${prose('The long shift from Málaga to Amsterdam', about)}`,
 });
+// Netlify Forms reads this form when it publishes the site, and takes off data-netlify once form detection is on in Netlify.
+// app.js looks at that, so nobody is told a message was sent when nothing is listening.
+const MAIL = CONTACT || pages.policies['contact-information'].match(/mailto:([^"]+)"/)[1];
 page('/pages/contact/', {
-  title: 'Contact', description: 'Questions about a wine or an order? Contact The Wine Hustle in Amsterdam.',
-  main: prose('Talk Spanish wine with us', `<p>Got a question about a wine or an order? We usually reply within 1 to 2 working days.</p>${CONTACT ? `<p><a class="btn" href="mailto:${esc(CONTACT)}">Email us</a></p>` : '<p>You can find our email address in the <a href="/policies/legal-notice/">legal notice</a>.</p>'}<h2>Company details</h2><p>The Wine Hustle V.O.F.<br>Matenesse-hof 26, Amsterdam, The Netherlands<br>KvK 96200987<br>BTW NL867510699B01</p>`),
+  title: 'Contact', description: 'Questions about a wine or an order? Send a message to The Wine Hustle in Amsterdam.',
+  main: prose('Talk Spanish wine with us', `<p>Got a question about a wine or an order? Write to us here. We usually reply within 1 to 2 working days.</p>
+<form id="contact" name="contact" method="POST" action="/message-sent/" data-netlify="true" netlify-honeypot="website">
+<input type="hidden" name="subject" value="Message from the website (%{submissionId})"><p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+<label>Name <input name="name" autocomplete="name" maxlength="100" required></label><label>Email <input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+<label>Message <textarea name="message" rows="6" maxlength="5000" required></textarea></label>
+<button class="btn">Send message</button><p id="sent" role="status"></p><p class="hint">We only use this to answer you. See our <a href="/policies/privacy-policy/">privacy page</a>.</p></form>
+<h2>Company details</h2><p>The Wine Hustle V.O.F.<br>Matenesse-hof 26, Amsterdam, The Netherlands<br><a href="mailto:${esc(MAIL)}">${esc(MAIL)}</a><br>KvK 96200987<br>BTW NL867510699B01</p>`),
 });
+page('/message-sent/', { title: 'Message sent', index: false, description: 'Your message is on its way.', main: prose('Thank you, we have your message', '<p>We usually reply within 1 to 2 working days.</p><p><a class="btn" href="/collections/">See the wines</a></p>') });
 const day = d => new Date(`${d}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 page('/blogs/noticias/', {
   title: 'Blog', description: 'Stories about the Spanish wineries behind our bottles.',
@@ -235,8 +245,8 @@ for (const a of articles) page(`/blogs/noticias/${a.handle}/`, {
 
 // Legal. The privacy text is new because the old one described the old shop platform.
 const PRIVACY = `<p>The Wine Hustle V.O.F., Matenesse-hof 26, Amsterdam, runs this website and decides how your data is used. For questions or requests, see our <a href="/pages/contact/">contact page</a>.</p>
-<h2>What we use and why</h2><ul><li><b>Your order:</b> name, email, phone number, delivery address and what you bought. We need this to deliver your order and to handle returns.</li><li><b>Your confirmation that you are 18 or older:</b> we need this because the law requires it when we sell alcohol.</li><li><b>Your payment:</b> Stripe handles it. We see that you paid, but never your full card number.</li></ul>
-<h2>Who receives it</h2><ul><li>Stripe, for payments.</li><li>PostNL, to deliver your parcel and check ID at the door.</li><li>Netlify, which hosts this website and processes technical data such as your IP address.</li></ul><p>Some of these companies may process data outside the European Economic Area, under the safeguards that EU law requires.</p>
+<h2>What we use and why</h2><ul><li><b>Your order:</b> name, email, phone number, delivery address and what you bought. We need this to deliver your order and to handle returns.</li><li><b>Your confirmation that you are 18 or older:</b> we need this because the law requires it when we sell alcohol.</li><li><b>Your payment:</b> Stripe handles it. We see that you paid, but never your full card number.</li><li><b>Your message:</b> if you write to us through the contact form, we use your name and email to answer you.</li></ul>
+<h2>Who receives it</h2><ul><li>Stripe, for payments.</li><li>PostNL, to deliver your parcel and check ID at the door.</li><li>Netlify, which hosts this website and processes technical data such as your IP address. It also receives the messages from our contact form.</li></ul><p>Some of these companies may process data outside the European Economic Area, under the safeguards that EU law requires.</p>
 <h2>How long we keep it</h2><p>Dutch tax law requires us to keep order records for 7 years. We delete other messages when we no longer need them.</p>
 <h2>Cookies</h2><p>This website sets no tracking or advertising cookies. Your browser stores two things on your own device: the bottles in your order, and that you confirmed your age. Stripe's payment page has its own cookie notice.</p>
 <h2>Your rights</h2><p>You can ask to see, correct, delete or move your data, or object to how we use it. You can also complain to the Dutch data protection authority, the Autoriteit Persoonsgegevens.</p>`;
