@@ -48,14 +48,16 @@ const stepper = p => `<span class="step" data-step="${p.options[0].id}"><button 
 const card = p => {
   const o = p.options[0], buy = canBuy(p), soon = !priced(p) && !soldOut(p), maker = by[p.producer].name;
   const search = `${p.name} ${maker} ${p.region} ${p.facts.map(f => f[1]).join(' ')}`;
-  const action = !buy ? `<span class="out">${soon ? 'Coming soon' : 'Sold out'}</span>`
-    : p.options.length > 1 ? `<a class="btn small" href="/products/${p.handle}/">Choose</a>`
-    : stepper(p);
-  return `<li class="card" data-kind="${p.kind || ''}" data-region="${esc(p.region)}" data-price="${o.price}" data-in="${buy ? 1 : 0}" data-text="${esc(search)}">
+  const action = !priced(p) ? `<span class="out">${soon ? 'Coming soon' : 'Sold out'}</span>`
+    : `<span class="out" data-gone${buy ? ' hidden' : ''}>Sold out</span><span data-sale${buy ? '' : ' hidden'}>${p.options.length > 1 ? `<a class="btn small" href="/products/${p.handle}/">Choose</a>` : stepper(p)}</span>`;
+  return `<li class="card"${ids(p)} data-kind="${p.kind || ''}" data-region="${esc(p.region)}" data-price="${o.price}" data-in="${buy ? 1 : 0}" data-text="${esc(search)}">
 <a class="shot k-${p.kind || 'none'}" href="/products/${p.handle}/" tabindex="-1" aria-hidden="true">${shot(p)}</a>
 <h3><a href="/products/${p.handle}/">${esc(p.name)}</a></h3><p class="by">${esc(maker)}${p.region ? `<br>${esc(p.region)}` : ''}</p>
 <div class="buy"><span class="price">${priced(p) ? (p.options.length > 1 ? 'From ' : '') + euro(o.price) : soon ? 'Price soon' : ''}</span>${action}</div></li>`;
 };
+
+// app.js shows data-sale or data-gone inside each data-ids, following the shared stock.
+const ids = p => priced(p) ? ` data-ids="${p.options.map(o => o.id).join(' ')}"` : '';
 
 // Announcement bar: the list is repeated so the strip can loop without a gap; only the first copy is read aloud.
 const NEWS = [
@@ -123,23 +125,25 @@ fs.copyFileSync('src/style.css', 'dist/style.css');
 fs.copyFileSync('src/app.js', 'dist/app.js');
 fs.copyFileSync('src/story.js', 'dist/story.js');
 fs.copyFileSync('src/sommelier.js', 'dist/sommelier.js');
+// The private stock page. It holds no data: that comes from /api/almacen, after the password.
+fs.cpSync('src/almacen', 'dist/almacen', { recursive: true });
 fs.copyFileSync('lib/pricing.mjs', 'dist/pricing.js');
 
 // The one catalogue that both the cart and the payment function read.
 const options = {};
 for (const p of products) for (const o of p.options)
-  options[o.id] = { name: `${p.name}${o.label ? ` (${o.label})` : ''}, ${by[p.producer].name}`, price: o.price, stock: o.stock };
+  options[o.id] = { name: `${p.name}${o.label ? ` (${o.label})` : ''}, ${by[p.producer].name}`, price: o.price, stock: o.stock, product: p.handle, title: `${p.name}, ${by[p.producer].name}`, units: o.units || 1 };
 fs.writeFileSync('lib/catalogue.generated.mjs', `// Made by build.mjs from data/products.json. Do not edit.\nexport const options = ${JSON.stringify(options, null, 1)};\n`);
 const forCart = Object.fromEntries(products.flatMap(p => p.options.map(o => [o.id,
-  { ...options[o.id], stock: limitOf(o), url: `/products/${p.handle}/`, image: has(p.image) ? `/img/${p.image}` : null }])));
+  { name: options[o.id].name, price: o.price, stock: limitOf(o), url: `/products/${p.handle}/`, image: has(p.image) ? `/img/${p.image}` : null }])));
 fs.writeFileSync('dist/catalogue.js', `export const options = ${JSON.stringify(forCart)};\n`);
 
-// What the sommelier can suggest: only wines that can be bought when the site is published.
+// What the sommelier can suggest. It leaves out what is sold out when somebody asks.
 const advice = read('sommelier').flatMap(a => {
   const p = products.find(x => x.handle === a.handle);
-  if (!p || !canBuy(p)) return [];
+  if (!p || !priced(p)) return [];
   const html = `<li><a class="pic" href="/products/${p.handle}/" tabindex="-1" aria-hidden="true">${shot(p)}</a><div><h3><a href="/products/${p.handle}/">${esc(p.name)}</a></h3><p class="by">${esc(by[p.producer].name)}, ${esc(p.region)}</p><p>${esc(a.why)}</p><p class="with">Good with ${esc(a.food)}.</p><div class="buy"><span class="price">${euro(p.options[0].price)}</span>${stepper(p)}</div></div></li>`;
-  return [{ maker: p.producer, price: p.options[0].price, meals: a.meals, styles: a.styles, extras: a.extras, html }];
+  return [{ id: p.options[0].id, maker: p.producer, price: p.options[0].price, meals: a.meals, styles: a.styles, extras: a.extras, html }];
 });
 fs.writeFileSync('dist/sommelier-wines.js', `export const wines = ${JSON.stringify(advice)};\n`);
 
@@ -210,16 +214,17 @@ for (const p of products) {
   const chooser = p.options.length > 1
     ? `<label>Format<select id="option" name="option">${p.options.map(o => `<option value="${o.id}">${esc(o.label)}, ${euro(o.price)}</option>`).join('')}</select></label>`
     : `<input type="hidden" name="option" value="${p.options[0].id}">`;
-  const action = buy
-    ? `<label class="qty">Quantity<input id="quantity" type="number" name="quantity" value="1" min="1" max="${limitOf(p.options[0])}" inputmode="numeric"></label><button class="btn">Add to order</button>`
-    : `<p class="out">${soldOut(p) ? 'Sold out right now' : 'Coming soon'}. <a href="/pages/contact/">Ask us when it lands</a></p>`;
+  const out = (words, attrs = '') => `<p class="out"${attrs}>${words}. <a href="/pages/contact/">Ask us when it lands</a></p>`;
+  const action = priced(p)
+    ? `<label class="qty" data-sale${buy ? '' : ' hidden'}>Quantity<input id="quantity" type="number" name="quantity" value="1" min="1" max="${limitOf(p.options[0]) || 1}" inputmode="numeric"></label><button class="btn" data-sale${buy ? '' : ' hidden'}>Add to order</button>${out('Sold out right now', ` data-gone${buy ? ' hidden' : ''}`)}`
+    : out(soldOut(p) ? 'Sold out right now' : 'Coming soon');
   page(`/products/${p.handle}/`, {
     title: `${p.name}, ${maker.name}`, description: desc, image: p.image,
     data: priced(p) ? { '@context': 'https://schema.org', '@type': 'Product', name: `${p.name}, ${maker.name}`, description: desc.slice(0, 500), brand: { '@type': 'Brand', name: maker.name },
       ...(has(p.image) && { image: `${SITE}/img/${p.image}` }),
       offers: p.options.map(o => ({ '@type': 'Offer', price: (o.price / 100).toFixed(2), priceCurrency: 'EUR', url: `${SITE}/products/${p.handle}/`, availability: `https://schema.org/${limitOf(o) ? 'InStock' : 'OutOfStock'}` })) } : null,
     main: `<section class="product"><div class="shot k-${p.kind || 'none'}">${shot(p, true)}</div><div class="info"><p class="crumb"><a href="/collections/${maker.handle}/">${esc(maker.name)}</a></p><h1>${esc(p.name)}</h1>
-<form class="order" data-order>${chooser}${priced(p) ? `<p class="price">${euro(p.options[0].price)}</p>` : soldOut(p) ? '' : '<p class="price">Price soon</p>'}${action}</form>
+<form class="order" data-order${ids(p)}>${chooser}${priced(p) ? `<p class="price">${euro(p.options[0].price)}</p>` : soldOut(p) ? '' : '<p class="price">Price soon</p>'}${action}</form>
 ${p.handle.startsWith('americo-verdejo') ? '<p class="offer">Take 6 and we knock €9 off your order.</p>' : ''}<dl>${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${p.description ? `<div class="prose">${p.description}</div>` : ''}</div></section>
 ${more.length ? `<section class="band"><h2>More from ${esc(maker.name)}</h2><ul class="shelf">${more.map(card).join('')}</ul></section>` : ''}`,
   });
@@ -263,7 +268,7 @@ const PRIVACY = `<p>The Wine Hustle V.O.F., Matenesse-hof 26, Amsterdam, runs th
 <h2>What we use and why</h2><ul><li><b>Your order:</b> name, email, phone number, delivery address and what you bought. We need this to deliver your order and to handle returns.</li><li><b>Your confirmation that you are 18 or older:</b> we need this because the law requires it when we sell alcohol.</li><li><b>Your payment:</b> Stripe handles it. We see that you paid, but never your full card number.</li><li><b>Your message:</b> if you write to us through the contact form, we use your name and email to answer you.</li></ul>
 <h2>Who receives it</h2><ul><li>Stripe, for payments.</li><li>PostNL, to deliver your parcel and check ID at the door.</li><li>Netlify, which hosts this website and processes technical data such as your IP address. It also receives the messages from our contact form.</li></ul><p>Some of these companies may process data outside the European Economic Area, under the safeguards that EU law requires.</p>
 <h2>How long we keep it</h2><p>Dutch tax law requires us to keep order records for 7 years. We delete other messages when we no longer need them.</p>
-<h2>Cookies</h2><p>This website sets no tracking or advertising cookies. Your browser stores two things on your own device: the bottles in your order, and that you confirmed your age. Stripe's payment page has its own cookie notice.</p>
+<h2>Cookies</h2><p>This website sets no tracking or advertising cookies. Your browser stores a few things on your own device: the bottles in your order, how many we have in stock, that you confirmed your age and, while you pay, the number of your order. Stripe's payment page has its own cookie notice.</p>
 <h2>Your rights</h2><p>You can ask to see, correct, delete or move your data, or object to how we use it. You can also complain to the Dutch data protection authority, the Autoriteit Persoonsgegevens.</p>`;
 const legal = { 'shipping-policy': 'Shipping', 'refund-policy': 'Returns and refunds', 'terms-of-service': 'Terms of service', 'legal-notice': 'Legal notice' };
 for (const [k, t] of Object.entries(legal)) {

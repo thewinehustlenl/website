@@ -1,0 +1,16 @@
+{
+ "id": "/almacen/",
+ "name": "Stock de vinos",
+ "short_name": "Stock TWH",
+ "lang": "es",
+ "start_url": "/almacen/",
+ "scope": "/almacen/",
+ "display": "standalone",
+ "background_color": "#5c1f2b",
+ "theme_color": "#5c1f2b",
+ "icons": [
+  { "src": "/almacen/icono-192.png", "sizes": "192x192", "type": "image/png" },
+  { "src": "/almacen/icono-512.png", "sizes": "512x512", "type": "image/png" },
+  { "src": "/almacen/icono-recortable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ]
+}

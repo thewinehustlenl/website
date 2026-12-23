@@ -18,6 +18,29 @@ if (!store.get('twh-adult')) {
   $('[data-no]').onclick = () => { $('[data-ask]').hidden = true; $('[data-sorry]').hidden = false; };
 }
 
+// The shared stock, once it is switched on: until then /api/stock says it is not active and the numbers from the last publish count.
+// The last answer is kept, so a page starts with it and an order is never cut down to older numbers.
+function applyStock(live) {
+  if (!live) return;
+  store.set('twh-stock', live.active ? live : null);
+  if (!live.active) return;
+  for (const [id, o] of Object.entries(options)) o.stock = live.options[id] ?? 0;
+  for (const box of document.querySelectorAll('[data-ids]')) {
+    const buy = box.dataset.ids.split(' ').some(id => limitOf(options[id]) > 0);
+    for (const e of box.querySelectorAll('[data-sale]')) e.hidden = !buy;
+    for (const e of box.querySelectorAll('[data-gone]')) e.hidden = buy;
+    if (box.dataset.in) box.dataset.in = buy ? 1 : 0;
+  }
+  const form = $('[data-order][data-ids]');
+  if (form) {
+    const choice = form.elements.option;
+    for (const o of choice.options || []) o.disabled = limitOf(options[o.value]) < 1;
+    if (choice.selectedOptions?.[0].disabled) { const other = [...choice.options].find(o => !o.disabled); if (other) { choice.value = other.value; $('.price', form).textContent = euro(options[other.value].price); } }
+    form.elements.quantity.max = Math.max(1, limitOf(options[choice.value]));
+  }
+}
+applyStock(store.get('twh-stock'));
+
 // Order
 let cart = store.get('twh-cart') || {};
 const count = () => {
@@ -129,16 +152,48 @@ if (pay) {
     const button = $('.btn', pay), problem = $('#problem');
     button.disabled = true; button.textContent = 'Opening the payment page…'; problem.textContent = '';
     try {
-      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cart, adult: $('#adult').checked }) });
+      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cart, adult: $('#adult').checked, previous: paying.get() || undefined }) });
       const data = await r.json().catch(() => ({}));
+      if (data.stock) { applyStock(data.stock); draw(); }
       if (!r.ok || !data.url) throw new Error(data.error || 'The payment page did not open. Please try again in a moment.');
+      if (data.order) paying.set(data.order);
       location.assign(data.url); return;
     } catch (err) { problem.textContent = err instanceof TypeError ? 'No connection. Check your internet and try again.' : err.message; }
     button.disabled = false; button.textContent = 'Order and pay';
   });
 }
-if (document.body.classList.contains('thanks')) { cart = {}; save(); draw(); }
+const thanks = document.body.classList.contains('thanks');
+if (thanks) { cart = {}; save(); draw(); }
 count();
+
+// Ask for the stock as it is now. Somebody who comes back from Stripe tells us first, so the bottles are sold or set free.
+const paying = { // only in this tab: the payment page can still be open in another one
+  get() { try { return sessionStorage.getItem('twh-paying'); } catch { return null; } },
+  set(id) { try { id ? sessionStorage.setItem('twh-paying', id) : sessionStorage.removeItem('twh-paying'); } catch { /* the bottles come free by themselves after half an hour */ } },
+};
+async function refreshStock() {
+  const id = thanks ? new URLSearchParams(location.search).get('order') : paying.get();
+  let live;
+  try {
+    const r = await (id ? fetch('/api/order', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, leave: !thanks }) }) : fetch('/api/stock'));
+    if (!r.ok) return;
+    live = await r.json();
+  } catch { return; } // no connection: the payment function checks the stock again anyway
+  if (id) {
+    paying.set(null);
+    if (live.result === 'paid' && !thanks) { store.set('twh-cart', {}); location.assign('/thank-you/'); return; }
+    live = live.stock;
+  }
+  showStock(live);
+}
+function showStock(live) {
+  const pieces = () => Object.values(cart).reduce((a, b) => a + b, 0), had = pieces();
+  applyStock(live); draw(); count();
+  filters?.dispatchEvent(new Event('input'));
+  if (live?.active && pieces() < had) toast('We have fewer bottles left, so we updated your order.');
+}
+refreshStock();
+window.addEventListener('pageshow', e => { if (e.persisted) refreshStock(); });
 
 // Side panel: every link to the order opens it, so nobody leaves the page they are on
 const drawer = $('#drawer');
@@ -196,7 +251,7 @@ if (ask) {
     if (sommelier.open) return open(false);
     const talk = $('.talk', sommelier); open(true);
     if (ready) return;
-    try { const { start } = await import('/sommelier.js'); start(talk, { sync: count, saved: saved(), keep }); ready = true; }
+    try { const { start } = await import('/sommelier.js'); start(talk, { sync: count, saved: saved(), keep, canBuy: id => limitOf(options[id]) > 0 }); ready = true; }
     catch { talk.textContent = 'The sommelier did not load. Please try again.'; }
   };
   $('.close', sommelier).onclick = () => open(false);
