@@ -114,7 +114,10 @@ if (pay) {
     $('#sums').replaceChildren(...row('Subtotal', euro(o.subtotal)), ...o.offers.flatMap(x => row(x.label, '−' + euro(x.off))),
       ...row('Delivery', o.shipping ? euro(o.shipping) : 'Free'), ...row('Total, BTW included', euro(o.total)));
     const left = FREE_SHIPPING_FROM - o.subtotal + o.discount;
-    $('#nudge').textContent = left > 0 ? `${euro(left)} more and delivery is free.` : '';
+    $('#nudge').textContent = left > 0 ? `${euro(left)} more and delivery is free.` : 'Full! Delivery is free.';
+    const gauge = $('.gauge');
+    gauge.style.setProperty('--left', Math.max(0, left / FREE_SHIPPING_FROM));
+    gauge.classList.toggle('full', left <= 0);
   };
   draw();
   // Back from the payment page, or changed in another tab: show the order as it is now.
@@ -142,7 +145,7 @@ const drawer = $('#drawer');
 if (drawer) {
   const close = async () => {
     drawer.classList.add('closing');
-    await Promise.allSettled(drawer.getAnimations({ subtree: true }).map(a => a.finished));
+    await Promise.allSettled(drawer.getAnimations().map(a => a.finished));
     drawer.classList.remove('closing'); drawer.close();
   };
   document.addEventListener('click', e => {

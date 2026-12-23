@@ -64,11 +64,18 @@ const NEWS = [
 ];
 const newsList = hidden => `<ul${hidden ? ' aria-hidden="true"' : ''}>${NEWS.map(([title, line]) => `<li><b>${esc(title)}</b> ${esc(line)}</li>`).join('')}</ul>`;
 const NEWS_BAR = `<div class="bar" role="region" aria-label="Announcements"><div class="belt">${[0, 1, 2, 3, 4, 5].map(newsList).join('')}</div></div>`;
+// A bottle that fills up as the order gets closer to free delivery. app.js sets --left from 1 (empty) to 0 (full).
+const OUTLINE = 'M27 8H43V52C43 72 61 74 61 98V186Q61 194 53 194H17Q9 194 9 186V98C9 74 27 72 27 52Z';
+const GAUGE = `<svg class="gauge" viewBox="6 0 76 197" aria-hidden="true"><defs><clipPath id="glass"><path d="${OUTLINE}"/></clipPath></defs>
+<path d="${OUTLINE}" fill="#dfe9e4"/><g clip-path="url(#glass)"><g class="wine"><path class="wave" d="M-60 46q10-7 20 0t20 0 20 0 20 0 20 0 20 0 20 0V400H-60Z"/></g></g>
+<path d="M17 104V178" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" fill="none"/><path d="${OUTLINE}" class="line"/>
+<g class="done"><path d="M29 1H41V13H29Z" fill="#c08a4f" class="line"/><path d="M9 118H61V160H9Z" fill="#f4f1ec" class="line"/><text x="35" y="146">TWH</text></g>
+<g class="goal"><path d="M46 46H55" class="line"/><text x="69" y="51">€75</text></g></svg>`;
 // The order itself: in the side panel on every page, and on /cart/, where Stripe sends people back to.
 const ORDER = `<div id="empty" hidden><p>No bottles yet.</p><a class="btn" href="/collections/">See the wines</a></div>
-<div class="cart" id="cart" hidden><ul id="lines"></ul><form id="pay"><dl id="sums"></dl><p id="nudge"></p>
+<div class="cart" id="cart" hidden><ul id="lines"></ul><form id="pay">${GAUGE}<div class="beside"><dl id="sums"></dl><p id="nudge" role="status"></p>
 <label class="check"><input type="checkbox" id="adult" required> I am 18 or older</label><label class="check"><input type="checkbox" id="terms" required> <span>I agree to the <a href="/policies/terms-of-service/">terms</a></span></label>
-<button class="btn">Order and pay</button><p id="problem" role="alert"></p><p class="hint">You fill in your address and pay on Stripe's secure page. We only deliver in the Netherlands, to someone aged 18 or older. The courier checks ID.</p></form></div>`;
+</div><button class="btn">Order and pay</button><p id="problem" role="alert"></p><p class="hint">You fill in your address and pay on Stripe's secure page. We only deliver in the Netherlands, to someone aged 18 or older. The courier checks ID.</p></form></div>`;
 const DRAWER = `<dialog id="drawer" aria-labelledby="drawer-title"><div class="panel"><div class="top"><h2 id="drawer-title">Your order</h2><button class="close" type="button" aria-label="Close your order" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>${ORDER}</div></dialog>`;
 const NAV = [['/collections/', 'Wines'], ['/producers/', 'Wineries'], ['/pages/about-us/', 'Our story'], ['/blogs/noticias/', 'Blog'], ['/pages/contact/', 'Contact']];
 const LOGO = 'logo-twh-web.webp';
