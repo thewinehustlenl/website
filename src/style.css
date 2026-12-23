@@ -1,6 +1,6 @@
 @font-face{font-family:"Barlow Condensed";src:url(/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Inter;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--wine:#6e1f2a;--paper:#f4f1ec;--ink:#1a1a1a;--soft:#5b5450;--blue:#2f4f77;--line:#d9d2c7;--head:"Barlow Condensed","Arial Narrow",sans-serif;--gut:max(5vw,16px);--bar:38px}
+:root{--wine:#6e1f2a;--paper:#f4f1ec;--ink:#1a1a1a;--soft:#5b5450;--blue:#2f4f77;--line:#d9d2c7;--head:"Barlow Condensed","Arial Narrow",sans-serif;--gut:max(5vw,16px);--bar:38px;--menu:71px}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;color-scheme:light}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -20,7 +20,7 @@ img,svg{max-width:100%;display:block}a{color:inherit;text-underline-offset:3px}u
 .belt{display:flex;width:max-content;animation:belt 110s linear infinite}.belt ul{display:flex;flex:none}.belt li{white-space:nowrap;padding-right:72px}.belt b{font:600 18px/1 var(--head);margin-right:6px}@media(hover:hover){.bar:hover .belt{animation-play-state:paused}}
 @keyframes belt{from{transform:translateX(-50%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.belt{animation:none}.belt [aria-hidden]{display:none}.bar{overflow-x:auto;scrollbar-width:none}}
-header{display:flex;align-items:center;gap:8px 28px;padding:10px var(--gut);background:var(--paper);position:sticky;top:0;z-index:5;border-bottom:2.5px solid var(--ink)}
+header{height:var(--menu);display:flex;align-items:center;gap:8px 28px;padding:10px var(--gut);background:var(--paper);position:sticky;top:0;z-index:5;border-bottom:2.5px solid var(--ink)}
 .brand{display:flex;align-items:center;gap:10px;min-height:48px;text-decoration:none;font:600 26px/1 var(--head);text-transform:uppercase;white-space:nowrap}.brand img{width:48px;height:48px}
 header nav{display:flex;gap:4px 24px;margin-left:auto;font:600 20px/1 var(--head)}
 header nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
@@ -112,7 +112,7 @@ dialog::backdrop{background:#1a1a1ae0}dialog .btn,dialog .plain{width:100%;margi
 .tabs{display:none}
 
 /* Scroll story */
-#wines{scroll-margin-top:56px}#story{height:1450svh;position:relative}.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(#a9cfdc,#f8ead6 82%)}
+#wines{scroll-margin-top:var(--menu)}#story{height:1450svh;position:relative}.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(#a9cfdc,#f8ead6 82%)}
 .stage svg{position:absolute;top:0;max-width:none;overflow:visible}.world,.far{position:absolute;top:0;left:0;will-change:transform}.actors{left:0;pointer-events:none}
 .sun{position:absolute;width:clamp(60px,8vw,110px);aspect-ratio:1;margin-left:-4vw;border-radius:50%;background:#fbf3d8;border:3px solid #17110f}
 .night,.rain{position:absolute;inset:0;pointer-events:none;opacity:0}.night{background:#1b2344}.rain{background:repeating-linear-gradient(102deg,transparent 0 26px,#5f7c8c66 26px 28px,transparent 28px 61px)}
@@ -120,18 +120,18 @@ dialog::backdrop{background:#1a1a1ae0}dialog .btn,dialog .plain{width:100%;margi
 .steps li{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}.steps li.on{opacity:1;transform:none}
 .steps h1,.steps h2{font-size:clamp(36px,4.6vw,60px)}.steps p{margin:8px 0 0;font-size:clamp(16px,1.4vw,19px);max-width:40ch}
 .tostore{position:absolute;z-index:3;left:var(--gut);bottom:24px}/* left, because Netlify's free plan puts its badge bottom right */
-.home .bar{position:relative;z-index:6}.home main{margin-top:calc(-1*var(--bar))}.home header{position:absolute;left:0;right:0;top:var(--bar);background:none;border:0}
+.home .bar{position:relative;z-index:6}/* The menu stays in reach all the way down; the story starts underneath it */.home header{margin-bottom:calc(-1*(var(--menu) + var(--bar)))}
 @media(prefers-reduced-motion:reduce){.sun{display:none}#story{height:auto}.stage{position:relative;height:auto;padding:130px var(--gut) 480px}.steps{position:static;width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}.steps li{position:static;opacity:1;transform:none}.steps li:first-child{grid-column:1/-1}.steps h2{font-size:28px}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:1000px){
 .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}.filters{grid-template-columns:1fr 1fr}.cart{grid-template-columns:1fr}
 .foot{grid-template-columns:1fr 1fr 1fr}.foot>div{grid-column:1/-1}
-header{flex-wrap:wrap;position:static}header nav{order:3;width:100%;margin:0;justify-content:space-between;gap:4px 14px}.cartlink{margin-left:auto}.product>.shot{top:0}.steps{top:172px}}
+.brand span{display:none}header nav{gap:4px 20px}}
 @media(max-width:640px){
 .shelf{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.card .shot{height:250px}.card .shot>*{height:215px}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--gut));padding:3px var(--gut)}.chips>*{flex:none}.chips legend{display:none}
 /* One slim bar that stays in reach: logo, the three places people go, and the order */
-header,.home header{position:sticky;top:0;flex-wrap:nowrap;gap:4px 14px;padding:4px var(--gut);background:var(--paper);border-bottom:2.5px solid var(--ink)}.home header{height:57px;margin-bottom:calc(-57px - var(--bar))}.home main{margin-top:0}.brand span,header nav a:nth-child(n+4){display:none}header nav{order:0;width:auto;flex:1;justify-content:space-around}.cartlink{font-size:18px;margin:0}
+:root{--menu:57px}header{gap:4px 14px;padding:4px var(--gut)}header nav a:nth-child(n+4){display:none}header nav{margin:0;flex:1;justify-content:space-around}.cartlink{font-size:18px;margin:0}
 .steps{top:max(13svh,108px)}.tostore{bottom:16px}.toast{bottom:64px}
 .faces{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.faces li:nth-child(n){--wait:0s}.faces li:nth-child(2n){--wait:.16s}.faces b{flex-basis:100%}
 .makers,.posts,.two,.product{grid-template-columns:minmax(0,1fr)}

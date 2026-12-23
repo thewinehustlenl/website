@@ -165,7 +165,7 @@ if (faces && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     if (!e.isIntersecting) return;
     seen.unobserve(e.target);
     const show = () => e.target.classList.add('in'), img = e.target.querySelector('img');
-    if (img && !img.complete) { img.onload = img.onerror = show; } else show();
+    if (img && !img.complete) { img.onload = img.onerror = show; setTimeout(show, 1200); } else show();
   }), { rootMargin: '0px 0px -12% 0px', threshold: .15 });
   faces.querySelectorAll('li').forEach(li => seen.observe(li));
 }
