@@ -64,6 +64,12 @@ const NEWS = [
 ];
 const newsList = hidden => `<ul${hidden ? ' aria-hidden="true"' : ''}>${NEWS.map(([title, line]) => `<li><b>${esc(title)}</b> ${esc(line)}</li>`).join('')}</ul>`;
 const NEWS_BAR = `<div class="bar" role="region" aria-label="Announcements"><div class="belt">${[0, 1, 2, 3, 4, 5].map(newsList).join('')}</div></div>`;
+// The order itself: in the side panel on every page, and on /cart/, where Stripe sends people back to.
+const ORDER = `<div id="empty" hidden><p>No bottles yet.</p><a class="btn" href="/collections/">See the wines</a></div>
+<div class="cart" id="cart" hidden><ul id="lines"></ul><form id="pay"><dl id="sums"></dl><p id="nudge"></p>
+<label class="check"><input type="checkbox" id="adult" required> I am 18 or older</label><label class="check"><input type="checkbox" id="terms" required> <span>I agree to the <a href="/policies/terms-of-service/">terms</a></span></label>
+<button class="btn">Order and pay</button><p id="problem" role="alert"></p><p class="hint">You fill in your address and pay on Stripe's secure page. We only deliver in the Netherlands, to someone aged 18 or older. The courier checks ID.</p></form></div>`;
+const DRAWER = `<dialog id="drawer" aria-labelledby="drawer-title"><div class="panel"><div class="top"><h2 id="drawer-title">Your order</h2><button class="close" type="button" aria-label="Close your order" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>${ORDER}</div></dialog>`;
 const NAV = [['/collections/', 'Wines'], ['/producers/', 'Wineries'], ['/pages/about-us/', 'Our story'], ['/blogs/noticias/', 'Blog'], ['/pages/contact/', 'Contact']];
 const LOGO = 'logo-twh-web.webp';
 const written = [];
@@ -90,6 +96,7 @@ ${NEWS_BAR}
 <p class="fine">You must be 18 or older to order. ID is checked on delivery. The Wine Hustle V.O.F., KvK 96200987, BTW NL867510699B01.</p></footer>
 <dialog id="age" aria-labelledby="ageq"><div data-ask><h2 id="ageq">Are you 18 or older?</h2><p>We sell wine, so we have to ask.</p><button class="btn" data-yes>Yes, I'm 18 or older</button><button class="plain" data-no>No, I'm under 18</button></div>
 <div data-sorry hidden><h2>See you in a few years</h2><p>This shop is only for people aged 18 and over.</p></div></dialog>
+${url === '/cart/' ? '' : DRAWER}
 <p class="toast" role="status"></p><script type="module" src="/app.js"></script>${script ? `<script type="module" src="${script}"></script>` : ''}</body></html>`;
   const file = url.endsWith('.html') ? `dist${url}` : `dist${url}index.html`;
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -238,10 +245,7 @@ page('/policies/privacy-policy/', { title: 'Privacy', description: 'How The Wine
 page('/cart/', {
   title: 'Your order', index: false, description: 'Your order at The Wine Hustle.',
   main: `<section class="band top"><h1>Your order</h1><noscript><p>Turn on JavaScript to order.</p></noscript>
-<div id="empty" hidden><p>No bottles yet.</p><a class="btn" href="/collections/">See the wines</a></div>
-<div class="cart" id="cart" hidden><ul id="lines"></ul><form id="pay"><dl id="sums"></dl><p id="nudge"></p>
-<label class="check"><input type="checkbox" id="adult" required> I am 18 or older</label><label class="check"><input type="checkbox" id="terms" required> <span>I agree to the <a href="/policies/terms-of-service/">terms</a></span></label>
-<button class="btn">Order and pay</button><p id="problem" role="alert"></p><p class="hint">You fill in your address and pay on Stripe's secure page. We only deliver in the Netherlands, to someone aged 18 or older. The courier checks ID.</p></form></div></section>`,
+${ORDER}</section>`,
 });
 page('/thank-you/', { title: 'Thank you', index: false, cls: 'thanks', description: 'Your order is in.', main: prose('Thank you, your order is in', `<p>We pack by hand and ship every Tuesday and Saturday. When your parcel leaves, you get a track and trace link.</p><p>Have your ID ready: the courier checks that the person at the door is 18 or older.</p><p><a class="btn" href="/blogs/noticias/">Read about the wineries</a></p>`) });
 page('/404.html', { title: 'Page not found', index: false, description: 'This page does not exist.', main: prose('This bottle is empty', '<p>The page you were looking for does not exist or has moved.</p><p><a class="btn" href="/collections/">See the wines</a></p>') });

@@ -29,6 +29,7 @@ const count = () => {
     $('[data-more]', s).textContent = q ? '+' : 'Add'; s.classList.toggle('on', q > 0);
   }
 };
+let draw = () => {}; // fills in the order list, set further down
 const save = () => { store.set('twh-cart', cart); count(); };
 let timer;
 function toast(message) {
@@ -40,13 +41,13 @@ const left = () => { const o = priceCart(cart, options), l = FREE_SHIPPING_FROM 
 function add(id, quantity) {
   const o = options[id]; if (!o) return;
   const had = cart[id] || 0, max = limitOf(o), next = Math.min(had + quantity, max);
-  cart[id] = next; save();
+  cart[id] = next; save(); draw();
   toast(next === had ? `Your order already has all ${max} we can sell.` : next < had + quantity ? `Only ${max} available, so your order now has ${max}.` : `Added: ${o.name}. ${left()}`);
 }
 document.addEventListener('click', e => {
   const step = e.target.closest('[data-step]'), id = step?.dataset.step;
   if (e.target.closest('[data-more]')) add(id, 1);
-  if (e.target.closest('[data-less]')) { cart[id] -= 1; if (cart[id] < 1) { delete cart[id]; $('[data-more]', step).focus(); } save(); }
+  if (e.target.closest('[data-less]')) { cart[id] -= 1; if (cart[id] < 1) { delete cart[id]; $('[data-more]', step).focus(); } save(); draw(); }
 });
 const order = $('[data-order]');
 if (order) {
@@ -85,22 +86,29 @@ if (filters) {
   apply();
 }
 
-// Order page
+// The order: in the side panel, or on its own page at /cart/
 const pay = $('#pay');
 if (pay) {
-  const draw = () => {
+  const set = (id, quantity) => { cart[id] = quantity; draw(); };
+  draw = () => {
     const o = priceCart(cart, options);
     cart = Object.fromEntries(o.lines.map(l => [l.id, l.quantity])); save();
     $('#empty').hidden = o.lines.length > 0; $('#cart').hidden = !o.lines.length;
     $('#lines').replaceChildren(...o.lines.map(l => {
       const input = el('input', { type: 'number', min: 1, max: limitOf(l), value: l.quantity, id: `q-${l.id}`, inputMode: 'numeric' });
       input.setAttribute('aria-label', `Quantity of ${l.name}`);
-      input.onchange = () => { cart[l.id] = Math.min(Math.max(1, Math.floor(+input.value) || 1), limitOf(l)); draw(); document.getElementById(input.id)?.focus(); };
+      input.onchange = () => { set(l.id, Math.min(Math.max(1, Math.floor(+input.value) || 1), limitOf(l))); document.getElementById(input.id)?.focus(); };
+      const nudge = (by, sign, label) => {
+        const b = el('button', { type: 'button', textContent: sign, id: `${by < 0 ? 'less' : 'more'}-${l.id}`, disabled: l.quantity + by < 1 || l.quantity + by > limitOf(l) });
+        b.setAttribute('aria-label', `${label} ${l.name}`);
+        b.onclick = () => { set(l.id, l.quantity + by); const again = document.getElementById(b.id); (again?.disabled ? document.getElementById(input.id) : again)?.focus(); };
+        return b;
+      };
       const remove = el('button', { type: 'button', className: 'plain', textContent: 'Remove' });
       remove.setAttribute('aria-label', `Remove ${l.name}`);
-      remove.onclick = () => { delete cart[l.id]; draw(); };
+      remove.onclick = () => { delete cart[l.id]; draw(); ($('#lines .plain') || $('#empty .btn')).focus(); };
       return el('li', {}, l.image ? el('img', { src: l.image, alt: '' }) : el('span', { className: 'dot' }),
-        el('div', {}, el('a', { href: l.url, textContent: l.name }), el('small', { textContent: `${euro(l.price)} each` })), input, el('b', { textContent: euro(l.total) }), remove);
+        el('div', {}, el('a', { href: l.url, textContent: l.name }), el('small', { textContent: `${euro(l.price)} each` })), el('div', { className: 'step on' }, nudge(-1, '−', 'One less of'), input, nudge(1, '+', 'One more of')), el('b', { textContent: euro(l.total) }), remove);
     }));
     const row = (k, v) => [el('dt', { textContent: k }), el('dd', { textContent: v })];
     $('#sums').replaceChildren(...row('Subtotal', euro(o.subtotal)), ...o.offers.flatMap(x => row(x.label, '−' + euro(x.off))),
@@ -109,7 +117,10 @@ if (pay) {
     $('#nudge').textContent = left > 0 ? `${euro(left)} more and delivery is free.` : '';
   };
   draw();
-  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+  // Back from the payment page, or changed in another tab: show the order as it is now.
+  const refresh = () => { cart = store.get('twh-cart') || {}; draw(); };
+  window.addEventListener('pageshow', e => { if (!e.persisted) return; refresh(); $('.btn', pay).disabled = false; $('.btn', pay).textContent = 'Order and pay'; });
+  window.addEventListener('storage', e => { if (e.key === 'twh-cart') refresh(); });
   pay.addEventListener('submit', async e => {
     e.preventDefault();
     const button = $('.btn', pay), problem = $('#problem');
@@ -123,8 +134,25 @@ if (pay) {
     button.disabled = false; button.textContent = 'Order and pay';
   });
 }
-if (document.body.classList.contains('thanks')) { cart = {}; save(); }
+if (document.body.classList.contains('thanks')) { cart = {}; save(); draw(); }
 count();
+
+// Side panel: every link to the order opens it, so nobody leaves the page they are on
+const drawer = $('#drawer');
+if (drawer) {
+  const close = async () => {
+    drawer.classList.add('closing');
+    await Promise.allSettled(drawer.getAnimations({ subtree: true }).map(a => a.finished));
+    drawer.classList.remove('closing'); drawer.close();
+  };
+  document.addEventListener('click', e => {
+    if (!e.target.closest('a[href="/cart/"]') || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); $('.toast').classList.remove('on'); draw();
+    if (!drawer.open) drawer.showModal();
+  });
+  drawer.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  drawer.addEventListener('click', e => { if (e.target === drawer || e.target.closest('.close')) close(); });
+}
 
 // Producers: each one fades in as it scrolls into view, picture first and name after. The delays are in the CSS.
 const faces = document.querySelector('.faces');
