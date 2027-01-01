@@ -106,3 +106,20 @@ label.chk input{width:22px;height:22px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:92vw;z-index:20}
 #toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+
+/* Tasks */
+#kTareas{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:#fff;color:var(--wine);font-size:13px;line-height:20px;margin-left:4px}
+#kTareas:empty{display:none}
+.tadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 18px}
+.tadd input{flex:1 1 260px;height:48px;border:2px solid var(--line);border-radius:10px;padding:0 14px;background:var(--rose);font-size:16px;color:var(--ink)}
+.chip.u3[aria-pressed=true]{background:var(--alert);border-color:var(--alert)}
+.tk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tick{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;font-size:20px;color:var(--ok)}
+.tick:hover{border-color:var(--ok)}
+.tk p{margin:0;font-weight:600;overflow-wrap:anywhere}
+.tk small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.tk.done p{font-weight:400;color:var(--mut)}
+.tk.done p span{text-decoration:line-through}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.tag.u3{background:var(--alert);border-color:var(--alert);color:var(--bg)}
+.tgrp{font-size:14px;color:var(--mut);margin:16px 0 4px}

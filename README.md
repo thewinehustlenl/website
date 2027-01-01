@@ -30,6 +30,7 @@ El envío y la oferta del Verdejo están en `lib/pricing.mjs`.  El sumiller reco
 - **Ventas online:** al ir a pagar, las botellas se apartan unos 30 minutos. Si se paga, salen del stock como entrega a "Tienda online". Si no, vuelven. Siempre se pregunta a Stripe, así que no hace falta configurar ningún webhook. Si alguien paga y cierra la página, la venta se apunta en la siguiente visita a la tienda o a `/almacen/` que consulte el stock.
 - **Devoluciones:** un reembolso en Stripe no devuelve botellas. Apunta una entrada.
 - **Pagos de prueba:** con la clave de prueba de Stripe también se restan, con la nota "PRUEBA".
+- **Tareas:** pestaña con lo que hay que hacer, ordenado por urgencia. Al marcar una, pasa al historial con la fecha en que se hizo; se puede volver a pendiente. Van en las copias, y traer un archivo sin tareas no borra las que hay.
 - **Copias:** antes del primer cambio de cada día se guarda una copia (`copias/AAAA-MM-DD` en Blobs). También se puede descargar una desde la página.
 - **Como app:** se puede instalar en el móvil y en el ordenador desde el navegador (`app.webmanifest`).
 - **Vista previa:** las versiones de prueba de Netlify usan un stock aparte.

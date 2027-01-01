@@ -10,7 +10,7 @@ const products = new Set(web.map(p => p.id));
 function view(state, url) {
   const from = url.searchParams.get('desde') || '', to = url.searchParams.get('hasta') || '';
   return {
-    activo: state.activo, web, clientes: state.clientes,
+    activo: state.activo, web, clientes: state.clientes, tareas: state.tareas || [],
     vinos: [...state.vinos].sort((a, b) => a.orden - b.orden).map(v => ({ ...v, reservadas: reserved(state, v.id) })),
     ultimos: state.movimientos.slice(-25).reverse(),
     periodo: from && to ? state.movimientos.filter(m => m.fecha >= from && m.fecha < to) : [],
@@ -24,7 +24,7 @@ export default async (request, context) => {
   try {
     if (request.method === 'GET') {
       const state = await sweep(store, { all: true });
-      if (url.searchParams.has('copia')) return reply(200, { fecha: new Date().toISOString(), vinos: state.vinos, clientes: state.clientes, movimientos: state.movimientos });
+      if (url.searchParams.has('copia')) return reply(200, { fecha: new Date().toISOString(), vinos: state.vinos, clientes: state.clientes, movimientos: state.movimientos, tareas: state.tareas || [] });
       return reply(200, view(state, url));
     }
     if (request.method !== 'POST') return reply(405, { error: 'No permitido.' });

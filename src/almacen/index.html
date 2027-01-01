@@ -32,7 +32,7 @@
     <div class="kpi al"><b id="kAl">–</b><span>vinos bajo mínimo</span></div>
   </div>
 </div></header>
-<nav class="tabs"><div class="wrap"><button class="tab" data-v="stock" aria-pressed="true">Stock</button><button class="tab" data-v="clientes" aria-pressed="false">Clientes</button><button class="tab" data-v="tienda" aria-pressed="false">Tienda online</button></div></nav>
+<nav class="tabs"><div class="wrap"><button class="tab" data-v="stock" aria-pressed="true">Stock</button><button class="tab" data-v="clientes" aria-pressed="false">Clientes</button><button class="tab" data-v="tareas" aria-pressed="false">Tareas <span id="kTareas"></span></button><button class="tab" data-v="tienda" aria-pressed="false">Tienda online</button></div></nav>
 <div class="bar"><div class="wrap">
   <input id="q" type="search" placeholder="Buscar vino o bodega" aria-label="Buscar vino o bodega">
   <div class="chips" role="group" aria-label="Filtro">
@@ -74,6 +74,17 @@
   <h3>Entregas del periodo</h3>
   <div id="sList"></div>
   <form id="cAdd" class="cadd"><input id="cNew" maxlength="100" placeholder="Nombre del nuevo cliente" aria-label="Nombre del nuevo cliente"><button class="btn ghost">Añadir cliente</button></form>
+</section>
+<section id="tareasView" class="wrap" hidden>
+  <h2 class="vh">Tareas pendientes</h2>
+  <form id="kAdd" class="tadd">
+    <input id="kTxt" maxlength="300" autocomplete="off" placeholder="¿Qué hay que hacer?" aria-label="Nueva tarea">
+    <div class="chips" role="group" aria-label="Urgencia"><button type="button" class="chip u3" data-u="3" aria-pressed="false">Urgente</button><button type="button" class="chip" data-u="2" aria-pressed="true">Normal</button><button type="button" class="chip" data-u="1" aria-pressed="false">Cuando se pueda</button></div>
+    <button class="btn">Añadir</button>
+  </form>
+  <div id="kList"></div>
+  <h3>Historial de hechas</h3>
+  <div id="kHist"></div>
 </section>
 <section id="tiendaView" class="wrap" hidden>
   <h2 class="vh" id="tTit"></h2>

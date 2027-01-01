@@ -9,7 +9,7 @@ const press = (list, on) => list.forEach(x => x.setAttribute('aria-pressed', on(
 const int = id => Math.max(0, parseInt($(id).value) || 0);
 const BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
 
-let data = { activo: false, vinos: [], clientes: [], ultimos: [], periodo: [], web: [] };
+let data = { activo: false, vinos: [], clientes: [], ultimos: [], periodo: [], web: [], tareas: [] };
 let filter = 'all', view = 'stock', editing = null, tipo = 'entrada', client = '', mode = 'mes', day = new Date(), only = '', turn = 0;
 
 const cajas = w => Math.floor(w.botellas / w.porCaja), sueltas = w => w.botellas % w.porCaja;
@@ -55,7 +55,7 @@ function render() {
   $('alerts').innerHTML = bad.map(x => `<div class="mv"><b>${esc(x.nombre)}</b> · ${esc(x.bodega)}<small>${amount(x.botellas, x.porCaja)} · mínimo ${x.minCajas} cajas</small></div>`).join('') || '<p class="empty">Ningún vino bajo mínimo.</p>';
   $('bodegas').innerHTML = [...new Set(w.map(x => x.bodega))].map(b => `<option value="${esc(b)}">`).join('');
   $('moves').innerHTML = data.ultimos.map(m => `<div class="mv"><span class="${m.delta >= 0 ? 'in' : 'out'}">${m.delta >= 0 ? '+' : '−'}${amount(Math.abs(m.delta), m.porCaja)}</span> <b>${esc(m.vino)}</b><small>${[m.bodega, m.tipo + (m.cliente ? ` → ${m.cliente}` : ''), m.nota, when(m.fecha)].filter(Boolean).map(esc).join(' · ')}</small></div>`).join('') || '<p class="empty">Aún no hay movimientos.</p>';
-  drawList(); drawStats(); drawShop(); drawPick();
+  drawList(); drawStats(); drawShop(); drawPick(); drawTasks();
 }
 function drawList() {
   const q = norm($('q').value), groups = new Map();
@@ -87,7 +87,7 @@ $('q').addEventListener('input', drawList);
 all('[data-f]').forEach(c => c.onclick = () => { filter = c.dataset.f; press(all('[data-f]'), x => x === c); drawList(); });
 all('.tab').forEach(t => t.onclick = () => {
   view = t.dataset.v; press(all('.tab'), x => x === t);
-  for (const v of ['stock', 'clientes', 'tienda']) $(`${v}View`).hidden = v !== view;
+  for (const v of ['stock', 'clientes', 'tareas', 'tienda']) $(`${v}View`).hidden = v !== view;
   document.querySelector('.bar').hidden = view !== 'stock';
 });
 
@@ -219,6 +219,32 @@ all('[data-p]').forEach(b => b.onclick = () => { mode = b.dataset.p; press(all('
 const step = by => { mode === 'mes' ? day.setMonth(day.getMonth() + by, 1) : day.setFullYear(day.getFullYear() + by); period(); };
 $('pPrev').onclick = () => step(-1); $('pNext').onclick = () => step(1);
 $('cAdd').addEventListener('submit', async e => { e.preventDefault(); if (await run('cliente', { nombre: $('cNew').value }, 'Cliente añadido')) $('cNew').value = ''; });
+
+// ---- Tasks ----
+const URGENCY = { 3: 'Urgente', 2: 'Normal', 1: 'Cuando se pueda' };
+const stamp = d => new Date(d).toLocaleString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+let urgency = 2;
+function drawTasks() {
+  const list = data.tareas || [], open = list.filter(t => !t.hecha).sort((a, b) => b.urgencia - a.urgencia || (a.creada < b.creada ? -1 : 1));
+  const done = list.filter(t => t.hecha).sort((a, b) => a.hecha < b.hecha ? 1 : -1).slice(0, 200);
+  const tag = t => `<span class="tag u${t.urgencia}">${URGENCY[t.urgencia] || ''}</span>`;
+  $('kTareas').textContent = open.length || '';
+  $('kList').innerHTML = open.map(t => `<div class="tk" data-id="${esc(t.id)}"><button class="tick" data-k="1" aria-label="Marcar como hecha: ${esc(t.texto)}"></button><p>${esc(t.texto)}<small>Añadida el ${stamp(t.creada)}</small></p>${tag(t)}</div>`).join('') || '<p class="empty">No hay nada pendiente.</p>';
+  let month = '';
+  $('kHist').innerHTML = done.map(t => {
+    const m = new Date(t.hecha).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }), head = m !== month ? `<p class="tgrp">${m}</p>` : ''; month = m;
+    return `${head}<div class="tk done" data-id="${esc(t.id)}"><button class="tick" data-k="0" aria-label="Volver a pendiente: ${esc(t.texto)}">✓</button><p><span>${esc(t.texto)}</span><small>Hecha el ${stamp(t.hecha)} · añadida el ${stamp(t.creada)}</small></p>${tag(t)}</div>`;
+  }).join('') || '<p class="empty">Aún no se ha completado ninguna tarea.</p>';
+}
+all('[data-u]').forEach(b => b.onclick = () => { urgency = +b.dataset.u; press(all('[data-u]'), x => x === b); });
+$('kAdd').addEventListener('submit', async e => { e.preventDefault(); if (!$('kTxt').value.trim()) return; if (await run('tarea', { texto: $('kTxt').value, urgencia: urgency })) { $('kTxt').value = ''; $('kTxt').focus(); } });
+async function tick(e) {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  b.disabled = true;
+  await run('hecha', { tareaId: b.closest('.tk').dataset.id, hecha: b.dataset.k === '1' }, b.dataset.k === '1' ? 'Hecha: pasa al historial' : 'Vuelve a pendientes');
+  b.disabled = false;
+}
+$('kList').addEventListener('click', tick); $('kHist').addEventListener('click', tick);
 
 // ---- Online shop ----
 let sureShop = false;
