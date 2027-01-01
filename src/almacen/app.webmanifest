@@ -1,7 +1,7 @@
 {
  "id": "/almacen/",
- "name": "Stock de vinos",
- "short_name": "Stock TWH",
+ "name": "STOCK TWH",
+ "short_name": "STOCK TWH",
  "lang": "es",
  "start_url": "/almacen/",
  "scope": "/almacen/",
